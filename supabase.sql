@@ -234,3 +234,22 @@ create policy "media ver"     on storage.objects for select using (bucket_id = '
 create policy "media subir"   on storage.objects for insert to authenticated with check (bucket_id = 'media' and (storage.foldername(name))[1] = auth.uid()::text);
 create policy "media cambiar" on storage.objects for update to authenticated using (bucket_id = 'media' and (storage.foldername(name))[1] = auth.uid()::text);
 create policy "media borrar"  on storage.objects for delete to authenticated using (bucket_id = 'media' and (storage.foldername(name))[1] = auth.uid()::text);
+
+-- Burbuja: iniciar sesión con el nombre de usuario.
+-- Devuelve el correo SOLO si la contraseña es correcta (así nadie puede averiguar correos ajenos).
+create or replace function public.login_email(u text, pw text)
+returns text
+language sql
+security definer
+set search_path = public, extensions, auth
+as $$
+  select au.email::text
+  from auth.users au
+  join public.profiles p on p.id = au.id
+  where p.username = lower(u)
+    and coalesce(au.encrypted_password, '') <> ''
+    and au.encrypted_password = extensions.crypt(pw, au.encrypted_password)
+  limit 1;
+$$;
+revoke all on function public.login_email(text, text) from public;
+grant execute on function public.login_email(text, text) to anon, authenticated;
