@@ -1,0 +1,17 @@
+{
+  "name": "Burbuja",
+  "short_name": "Burbuja",
+  "description": "Red social con fotos, historias y chats al estilo Frutiger Aero.",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#58c8f5",
+  "theme_color": "#2aa8e8",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
