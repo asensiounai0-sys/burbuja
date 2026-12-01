@@ -654,6 +654,7 @@ body.uix.ui-dark,body.uix.ui-dark.m-light{color-scheme:dark}
 .chopt{position:relative}.chopt.lk canvas{opacity:.55;filter:saturate(.6)}.chlock{position:absolute;top:6px;right:6px;display:inline-flex;align-items:center;font-style:normal;font-size:11px;font-weight:900;background:rgba(0,30,60,.7);color:#fff;border-radius:9px;padding:1px 6px}
 .chopt.cx::after{content:"🎁";position:absolute;top:4px;left:6px;font-size:12px}
 .cxhint{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 0 8px;padding:8px 12px;border-radius:12px;background:var(--glass2);font-size:12.5px}
+.puser{margin:-2px 0 6px;font-weight:800;color:var(--a2);font-size:14px;opacity:.9}
 .packh{grid-column:1/-1;font-weight:900;font-size:13px;color:var(--soft);padding:8px 2px 0}
 .mrx .ae,.sreact .ae,.qe .ae{width:30px;height:30px}
 .rchip .ae{width:16px;height:16px;vertical-align:-3px}
@@ -2463,7 +2464,7 @@ function vProfile(k){const me=k==='yo',u=info(k);if(!u||u.name==='?')return '<p 
  const hls=me?`<div class="hls">${S.hl.map(x=>`<button class="hl" data-act="hlview" data-id="${x.id}"><span class="c">${x.items[0]?storyThumb(x.items[0]):''}</span><span>${esc(x.name)}</span></button>`).join('')}<button class="hl" data-act="hlnew"><span class="c">${ic('plus')}</span><span>Nueva</span></button></div>`:'';
  return vbar+`<div class="pwrap ${bg?'hasbg':''}" style="${sty}"><div class="banner">${ban}${deco}</div>
  <div class="phead">${av(k,'xl')}<div class="stats"><div><b>${posts.length}</b><span>publicaciones</span></div><div><b>${fol.toLocaleString('es-ES')}</b><span>seguidores</span></div><div><b>${sig}</b><span>seguidos</span></div></div></div>
- <div class="bio"><h3>${esc(u.name)}</h3>${me?`<p class="muted">@${esc(S.me.user)}</p>`:''}<p>${esc(u.bio)}</p>${ex?`<div class="extra">${ex}</div>`:''}<span class="stpill"><i style="${u.on?'':'background:#9ab0c0'}"></i>${esc(u.status||'')}</span>${me&&S.me.song?` <span class="song"><span class="eqz"><i></i><i></i><i></i></span>${esc(S.me.song)}</span>`:''}</div>
+ <div class="bio"><h3>${esc(u.name)}</h3>${(()=>{const un=me?S.me.user:((CT[k]&&CT[k].user)||(CT[k]&&!NET.isRemote(k)?String(k).toLowerCase():''));return un?`<p class="puser">@${esc(un)}</p>`:''})()}<p>${esc(u.bio)}</p>${ex?`<div class="extra">${ex}</div>`:''}<span class="stpill"><i style="${u.on?'':'background:#9ab0c0'}"></i>${esc(u.status||'')}</span>${me&&S.me.song?` <span class="song"><span class="eqz"><i></i><i></i><i></i></span>${esc(S.me.song)}</span>`:''}</div>
  ${me?`<div class="pbtns four"><button class="btn gh s" data-act="editp">${ic('edit')}Editar</button><button class="btn gh s" data-act="godeco">${ic('palette')}Decorar</button><button class="btn g s" data-act="go" data-v="char">${ic('user')}Mi personaje</button><button class="btn p s" data-act="go" data-v="shop">${ic('shop')}Tienda</button></div>${hls}
   <div class="achs">${ACH.map(a=>`<div class="ach ${S.ach[a.id]?'':'off'}" title="${esc(a.n)}"><div class="medal">${ic(a.i)}</div>${esc(a.n)}<br><span class="muted">${Math.min(S.stats[a.k]||0,a.v)}/${a.v}</span></div>`).join('')}</div>
   <div class="ptabs"><button class="ptab ${S.ptab==='mine'?'on':''}" data-act="ptab" data-v="mine">Publicaciones</button><button class="ptab ${S.ptab==='saved'?'on':''}" data-act="ptab" data-v="saved">Guardadas</button></div>`
