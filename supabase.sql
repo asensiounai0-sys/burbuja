@@ -313,3 +313,18 @@ grant usage, select on all sequences in schema public to anon, authenticated;
 alter default privileges in schema public grant select, insert, update, delete on tables to authenticated;
 alter default privileges in schema public grant select on tables to anon;
 alter default privileges in schema public grant usage, select on sequences to anon, authenticated;
+
+-- Burbuja: guardar en la cuenta lo de cada usuario (perlas, compras, stickers propios, ajustes...)
+create table if not exists public.user_data (
+  user_id    uuid primary key references auth.users(id) on delete cascade,
+  data       jsonb not null default '{}'::jsonb,
+  updated_at timestamptz not null default now()
+);
+alter table public.user_data enable row level security;
+drop policy if exists "ver mis datos" on public.user_data;
+drop policy if exists "crear mis datos" on public.user_data;
+drop policy if exists "cambiar mis datos" on public.user_data;
+create policy "ver mis datos"     on public.user_data for select to authenticated using (user_id = auth.uid());
+create policy "crear mis datos"   on public.user_data for insert to authenticated with check (user_id = auth.uid());
+create policy "cambiar mis datos" on public.user_data for update to authenticated using (user_id = auth.uid()) with check (user_id = auth.uid());
+grant select, insert, update on public.user_data to authenticated;

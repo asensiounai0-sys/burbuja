@@ -1829,11 +1829,44 @@ cxBack=(function(o){ return function(c,ob,t,d){ if(d&&d.nw==='flag'){ const a=d.
 
 
 
+
+/* 🎨 Burbuja: piezas con colores propios (alas, auras, estelas) también se pueden teñir */
+const BZ_FIX={},BZK={hair:'hairC',shoes:'shoeC'};let BZ_OFF=null,BZ_CP=null;
+function bzFixed(cat,v,fn){const k=cat+':'+v;if(k in BZ_FIX)return BZ_FIX[k];BZ_FIX[k]=false;
+ try{const d=col=>{const cv=document.createElement('canvas');cv.width=cv.height=120;const c=cv.getContext('2d');const o=Object.assign({},DEF,{head:'nada',back:'nada',aura:'nada',neck:'nada',face:'nada',hand:'nada',pet:'nada',acc:'#888888',hairC:'#888888',shoeC:'#888888',[cat]:v,[BZK[cat]||cat+'C']:col});const pn=now,pc=ctx;now=1;ctx=c;try{drawChar(c,o,60,100,1.2,1,1,false)}finally{now=pn;ctx=pc}return cv.toDataURL()};
+  BZ_FIX[k]=d('#ff0000')===d('#00ff00')}catch(e){BZ_FIX[k]=false}return BZ_FIX[k]}
+function bzTintDraw(c,col,draw){const cv=c.canvas;if(!cv||!cv.width)return draw(c);
+ BZ_OFF=BZ_OFF||document.createElement('canvas');BZ_CP=BZ_CP||document.createElement('canvas');
+ for(const x of [BZ_OFF,BZ_CP]){if(x.width!==cv.width||x.height!==cv.height){x.width=cv.width;x.height=cv.height}}
+ const oc=BZ_OFF.getContext('2d');oc.setTransform(1,0,0,1,0,0);oc.globalAlpha=1;oc.globalCompositeOperation='source-over';oc.clearRect(0,0,cv.width,cv.height);
+ oc.setTransform(c.getTransform());oc.globalAlpha=c.globalAlpha;const pc=ctx;ctx=oc;let r;try{r=draw(oc)}finally{ctx=pc}
+ oc.setTransform(1,0,0,1,0,0);oc.globalAlpha=1;const cc=BZ_CP.getContext('2d');cc.globalCompositeOperation='copy';cc.drawImage(BZ_OFF,0,0);
+ oc.globalCompositeOperation='color';oc.fillStyle=col;oc.fillRect(0,0,cv.width,cv.height);
+ oc.globalCompositeOperation='multiply';oc.globalAlpha=.45;oc.fillRect(0,0,cv.width,cv.height);oc.globalAlpha=1;
+ oc.globalCompositeOperation='destination-in';oc.drawImage(BZ_CP,0,0);oc.globalCompositeOperation='source-over';
+ c.save();c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.globalCompositeOperation='source-over';c.drawImage(BZ_OFF,0,0);c.restore();return r}
+function bzTintWrap(name,cat){const o=window[name];if(typeof o!=='function')return null;
+ return function(c,ch){const col=ch&&ch[BZK[cat]||cat+'C'],v=ch&&ch[cat];if(!col||!v||v==='nada'||!bzFixed(cat,v))return o.apply(this,arguments);
+  const a=[...arguments],self=this;return bzTintDraw(c,col,oc=>{a[0]=oc;return o.apply(self,a)})}}
+drawBack=bzTintWrap('drawBack','back')||drawBack;
+drawBackFront=bzTintWrap('drawBackFront','back')||drawBackFront;
+drawAura=bzTintWrap('drawAura','aura')||drawAura;
+drawHead=bzTintWrap('drawHead','head')||drawHead;
+drawHelmet=bzTintWrap('drawHelmet','head')||drawHelmet;
+drawNeck=bzTintWrap('drawNeck','neck')||drawNeck;
+drawFaceAcc=bzTintWrap('drawFaceAcc','face')||drawFaceAcc;
+drawHandItem=bzTintWrap('drawHandItem','hand')||drawHandItem;
+drawShoe=bzTintWrap('drawShoe','shoes')||drawShoe;
+function bzParticle(c,p){if(!p.tint)return drawParticle(c,p);const P=Object.getPrototypeOf(c),fd=Object.getOwnPropertyDescriptor(P,'fillStyle'),sd=Object.getOwnPropertyDescriptor(P,'strokeStyle');
+ if(!fd||!sd)return drawParticle(c,p);fd.set.call(c,p.tint);sd.set.call(c,p.tint);
+ Object.defineProperty(c,'fillStyle',{configurable:true,get(){return p.tint},set(){}});Object.defineProperty(c,'strokeStyle',{configurable:true,get(){return p.tint},set(){}});
+ try{drawParticle(c,Object.assign({},p,{col:p.tint}))}finally{delete c.fillStyle;delete c.strokeStyle}}
 ;(function(){ const W=window;
  W.CAAPI={OPTS,DEF,COLORS,COLKEYS,BODY,CX,CX_RAR,FREE,CX_PRICE,
   draw(c,o,x,y,s,t,face,mv,an){now=t;const p=ctx;ctx=c;try{drawChar(c,o,x,y,s,t,face,mv,an)}finally{ctx=p||c}},
   pet(c,type,x,y,s,t,face,spd){now=t;const p=ctx;ctx=c;try{drawPet(c,type,x,y,s,t,face,spd||0)}finally{ctx=p||c}},
-  particle(c,p){const q=ctx;ctx=c;try{drawParticle(c,p)}finally{ctx=q||c}},
+  particle(c,p){const q=ctx;ctx=c;try{bzParticle(c,p)}finally{ctx=q||c}},
+  fixedCol(cat,v){return bzFixed(cat,v)},
   step(a,dt){return stepParticles(a,dt)},
   price(k,v){return priceOf(k,v)},
   clean(o){return cleanCh(o)},
