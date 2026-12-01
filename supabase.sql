@@ -328,3 +328,36 @@ create policy "ver mis datos"     on public.user_data for select to authenticate
 create policy "crear mis datos"   on public.user_data for insert to authenticated with check (user_id = auth.uid());
 create policy "cambiar mis datos" on public.user_data for update to authenticated using (user_id = auth.uid()) with check (user_id = auth.uid());
 grant select, insert, update on public.user_data to authenticated;
+
+-- ---------- Grupos: admins, añadir y echar gente (diciembre 2026) ----------
+alter table public.chats add column if not exists admins uuid[] not null default '{}';
+alter table public.chats add column if not exists allow_add boolean not null default false;
+alter table public.chats add column if not exists photo text;
+alter table public.chats add column if not exists descr text;
+
+create or replace function public.is_group_admin(c uuid) returns boolean
+language sql stable security definer set search_path = public as $$
+  select exists (select 1 from public.chats where id = c and (created_by = auth.uid() or auth.uid() = any(admins)))
+$$;
+create or replace function public.can_add_members(c uuid) returns boolean
+language sql stable security definer set search_path = public as $$
+  select public.is_group_admin(c)
+      or exists (select 1 from public.chats where id = c and is_group and allow_add and public.is_member(c))
+$$;
+create or replace function public.chat_creator(c uuid) returns uuid
+language sql stable security definer set search_path = public as $$
+  select created_by from public.chats where id = c
+$$;
+grant execute on function public.is_group_admin(uuid), public.can_add_members(uuid), public.chat_creator(uuid) to authenticated;
+
+drop policy if exists "añadir miembros" on public.chat_members;
+create policy "añadir miembros" on public.chat_members for insert to authenticated
+  with check (public.can_add_members(chat_id));
+drop policy if exists "salir del chat" on public.chat_members;
+create policy "salir del chat" on public.chat_members for delete to authenticated
+  using (user_id = auth.uid() or (public.is_group_admin(chat_id) and user_id is distinct from public.chat_creator(chat_id)));
+drop policy if exists "editar mis chats" on public.chats;
+create policy "editar mis chats" on public.chats for update to authenticated
+  using (public.is_group_admin(id)) with check (public.is_group_admin(id));
+alter table public.chat_members replica identity full;
+alter table public.chats replica identity full;
