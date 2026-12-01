@@ -986,6 +986,30 @@ input.ovf{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:poin
 .shopsec .item{padding:9px 7px 8px;gap:4px;border-radius:15px;scroll-snap-align:start;min-width:0}.shopsec .item b{font-size:11.5px;line-height:1.2;width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .shopsec .ipv{width:58px;height:58px;border-radius:14px}.shopsec .item .btn.s{padding:5px 10px;min-height:0;font-size:12.5px}.shopsec .ipv .av.l,.shopsec .ipv .avw{transform:scale(.85)}
 .fontw button{font-size:15px}
+.pviews{display:flex;align-items:center;gap:5px;margin:2px 0 4px}.pviews svg{width:15px;height:15px}
+.stbox{margin:8px 10px 4px;padding:10px 0 4px;border-radius:22px;background:linear-gradient(135deg,rgba(255,255,255,.75),rgba(200,240,255,.55));border:1.5px solid rgba(255,255,255,.9);box-shadow:0 6px 20px rgba(0,60,120,.12),inset 0 2px 0 #fff}
+.sthd{display:flex;align-items:center;gap:8px;padding:0 14px 2px}.sthd b{font-size:16px;font-weight:900}.sthd .link{display:inline-flex;align-items:center;gap:4px;font-weight:900}.sthd .link svg{width:15px;height:15px}
+.stnew{font-size:11px;font-weight:900;color:#fff;padding:3px 8px;border-radius:10px;background:linear-gradient(90deg,#ff6fa8,#ff9a3d);box-shadow:0 2px 8px rgba(255,80,140,.4);animation:stpulse 1.6s ease-in-out infinite}@keyframes stpulse{50%{transform:scale(1.08)}}
+.stbox .stories{gap:10px;padding:8px 14px 8px}
+.stc{position:relative;flex:none;width:86px;height:132px;border-radius:18px;overflow:hidden;padding:0;background:linear-gradient(180deg,#9be6fa,#3cb6e6);box-shadow:0 4px 12px rgba(0,60,120,.25);transition:transform .15s}.stc:active{transform:scale(.95)}
+.stc.new{box-shadow:0 0 0 3px #fff,0 0 0 5.5px #ff6fa8,0 6px 16px rgba(255,80,140,.35)}.stc.new::after{content:"";position:absolute;inset:-5px;border-radius:22px;padding:3px;background:conic-gradient(#ff6fa8,#ffd84d,#5ec8f5,#a86bff,#ff6fa8);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 4s linear infinite;pointer-events:none}
+.stc.seen{filter:saturate(.6) brightness(.95);opacity:.85}
+.stpv{position:absolute;inset:0;display:block}.stpv>*{position:absolute!important;inset:0;width:100%!important;height:100%!important}.stpv .scene{position:absolute;inset:0}.stpv .tpost span{font-size:11px}
+.stc::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(0,0,0,.15),transparent 35%,transparent 55%,rgba(0,20,50,.6));pointer-events:none}
+.stav{position:absolute!important;left:6px;top:6px;z-index:2;padding:2px}.stav .av.s{width:30px;height:30px;font-size:12px}
+.stn{position:absolute;left:6px;right:6px;bottom:7px;z-index:2;color:#fff;font-size:11.5px;font-weight:900;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.stcnt{position:absolute;right:6px;top:6px;z-index:2;min-width:20px;height:20px;border-radius:10px;padding:0 5px;display:grid;place-items:center;font-size:11px;font-weight:900;color:#0a3a5c;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.stdot{position:absolute;right:8px;bottom:30px;z-index:2;width:10px;height:10px;border-radius:50%;background:#ff4f86;border:2px solid #fff;box-shadow:0 0 8px #ff4f86}
+.stc.mk .stpv{display:grid;place-items:center;background:linear-gradient(180deg,#e9fbff,#bfefff)}.stc.mk .stpv>*{position:static!important;width:auto!important;height:auto!important}.stc.mk::before{background:linear-gradient(180deg,transparent 55%,rgba(0,60,120,.45))}
+.stplus{position:absolute;left:50%;top:58%;transform:translate(-50%,-50%);z-index:2;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(180deg,#9ff09f,#2a9d3a);border:3px solid #fff;box-shadow:0 2px 8px rgba(0,80,40,.35)}.stplus svg{width:16px;height:16px;stroke-width:3}
+.speople{position:relative;z-index:3;display:flex;justify-content:center;gap:6px;padding:2px 10px 2px;overflow-x:auto;scrollbar-width:none}.speople::-webkit-scrollbar{display:none}.speople button{flex:none;padding:2px;border-radius:50%;opacity:.55;transition:.2s;background:transparent}.speople button .av.s{width:24px;height:24px;font-size:10px}.speople button.past{opacity:.35;filter:grayscale(.6)}.speople button.on{opacity:1;background:conic-gradient(#ff6fa8,#ffd84d,#5ec8f5,#a86bff,#ff6fa8);transform:scale(1.25)}
+#story.turnL .sc{animation:sturnL .55s cubic-bezier(.2,.8,.2,1)}#story.turnR .sc{animation:sturnR .55s cubic-bezier(.2,.8,.2,1)}@keyframes sturnL{from{transform:perspective(900px) rotateY(-70deg) translateX(40%);opacity:.3}}@keyframes sturnR{from{transform:perspective(900px) rotateY(70deg) translateX(-40%);opacity:.3}}
+.sswap{position:absolute;inset:0;z-index:20;display:grid;place-items:center;background:radial-gradient(circle at 50% 45%,rgba(94,200,245,.55),rgba(5,25,55,.85));backdrop-filter:blur(6px);animation:sswin .3s ease;pointer-events:none}.sswap.out{animation:sswout .3s ease forwards}@keyframes sswin{from{opacity:0}}@keyframes sswout{to{opacity:0}}
+.sswapc{display:flex;flex-direction:column;align-items:center;gap:6px;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.4);animation:sswpop .5s cubic-bezier(.2,1.4,.4,1)}.sswapc .ring{padding:4px}.sswapc b{font-size:24px;font-weight:900;margin-top:6px}.sswapc small{font-weight:800;opacity:.9}@keyframes sswpop{from{transform:scale(.6);opacity:0}}
+.sheart{position:absolute;right:14px;bottom:128px;z-index:8;width:54px;height:54px;border-radius:50%;font-size:28px;display:grid;place-items:center;background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.6);backdrop-filter:blur(6px);transition:transform .15s}.sheart:active{transform:scale(.85)}.sheart.on{background:rgba(255,80,120,.35);border-color:#ff9ab8;animation:hbeat .5s}
+@keyframes hbeat{40%{transform:scale(1.3)}}.bigheart{position:absolute;left:50%;top:45%;z-index:30;font-size:120px;transform:translate(-50%,-50%);pointer-events:none;animation:bigh 1s ease forwards;filter:drop-shadow(0 6px 20px rgba(255,60,110,.6))}@keyframes bigh{0%{transform:translate(-50%,-50%) scale(.2);opacity:0}25%{transform:translate(-50%,-50%) scale(1.15);opacity:1}60%{transform:translate(-50%,-50%) scale(.95)}100%{transform:translate(-50%,-60%) scale(1.1);opacity:0}}
+.notebig{display:flex;flex-direction:column;align-items:center;gap:8px;padding:4px 0 14px;text-align:center}.nbig{max-width:300px;padding:12px 16px;border-radius:20px;background:linear-gradient(135deg,#fff,#e6f8ff);box-shadow:0 4px 14px rgba(0,60,110,.15);font-size:17px;font-weight:800}
+.nhc{position:absolute;top:-34px;right:0;z-index:3;font-size:10.5px;font-weight:900;padding:2px 6px;border-radius:10px;background:#fff;box-shadow:0 2px 6px rgba(255,60,110,.35);color:#e0306a}.nhc.mine{padding:1px 4px}
 </style>
 </head>
 <body>
@@ -2394,15 +2418,59 @@ addEventListener('paste',e=>{if(!FINE.matches)return;const t=document.activeElem
 addEventListener('click',e=>{if(!FINE.matches||!chatFocusOk())return;if(String(getSelection()).length)return;const t=e.target;if(t.closest('input,textarea,select,[contenteditable],.epanel input'))return;setTimeout(()=>{if(chatFocusOk()&&!String(getSelection()).length){const a=document.activeElement;if(!a||a===document.body||a.tagName==='BUTTON'||!a.closest('input,textarea,select'))focusCin(true)}},0)},true);
 setTimeout(caLoad,300);
 /* ---------- guardar en tu cuenta lo que antes solo vivía en este aparato ---------- */
-const SYNCK=['set','pearls','owned','lastDaily','stats','ach','custom','cmAdded','outfits','recent','qr','best','hl','meta','voices','onb','wheel','hidden','me','camShots'];
+const SYNCK=['set','pearls','owned','lastDaily','stats','ach','custom','cmAdded','outfits','recent','qr','best','hl','meta','voices','onb','wheel','hidden','me','camShots','rw','rwInit','rwN','sliked','nliked'];
 const MEPROF=['name','user','bio','status','h','frame','banner','photo','bannerImg','avMode'];
 function syncData(){const d={};for(const k of SYNCK){if(S[k]===undefined)continue;if(k==='me'){const m={};for(const x in S.me)if(!MEPROF.includes(x))m[x]=S.me[x];d.me=m}else if(k==='meta'){const m={};for(const c in S.meta)if(!isBot(c))m[c]=S.meta[c];d.meta=m}else d[k]=S[k]}return d}
 async function syncUpRefs(o,path){if(!o||typeof o!=='object')return;for(const k of Object.keys(o)){const v=o[k];if(typeof v==='string'&&isLocalRef(v)&&(IMG[v]||/^data:/.test(v))){try{o[k]=await netUp(v,'sync_'+hsh(v).toString(36))}catch(e){}}else if(v&&typeof v==='object')await syncUpRefs(v)}}
+/* mezcla: parte de lo que hay en el servidor y solo pisa lo que este dispositivo ha cambiado de verdad */
+function syncMerge(base,d,old){const out=JSON.parse(JSON.stringify(base||{}));old=old||{};
+ for(const k of Object.keys(d)){if(JSON.stringify(d[k])===JSON.stringify(old[k]))continue;
+  if((k==='set'||k==='me'||k==='owned'||k==='ach'||k==='meta'||k==='rw'||k==='rwN'||k==='sliked'||k==='nliked'||k==='cmAdded')&&d[k]&&typeof d[k]==='object'&&!Array.isArray(d[k])){out[k]={...(out[k]||{})};const o=old[k]||{};for(const x in d[k])if(JSON.stringify(d[k][x])!==JSON.stringify(o[x]))out[k][x]=d[k][x]}
+  else out[k]=d[k]}
+ return out}
 function syncApply(d){if(!d)return;for(const k of SYNCK){const v=d[k];if(v===undefined)continue;
  if(k==='owned')S.owned={...S.owned,...v};else if(k==='ach')S.ach={...S.ach,...v};else if(k==='cmAdded')S.cmAdded={...S.cmAdded,...v};
  else if(k==='stats'){S.stats=S.stats||{};for(const x in v)S.stats[x]=Math.max(S.stats[x]||0,v[x]||0)}
  else if(k==='custom'){const ids=new Set(v.map(x=>x.id));S.custom=[...v,...(S.custom||[]).filter(x=>!ids.has(x.id))]}
+ else if(k==='rw'){S.rw=S.rw||{};for(const x in v){const a=S.rw[x]||{},b=v[x]||{};S.rw[x]={v:Math.max(a.v||0,b.v||0),l:Math.max(a.l||0,b.l||0),c:Math.max(a.c||0,b.c||0)}}}
+ else if(k==='rwInit'){S.rwInit=S.rwInit||v}
+ else if(k==='rwN'||k==='sliked'||k==='nliked'){S[k]={...(S[k]||{}),...v}}
  else if(k==='me')Object.assign(S.me,v);else if(k==='set')Object.assign(S.set,v);else if(k==='meta')S.meta={...S.meta,...v};else S[k]=v}}
+/* ---------- 💎 perlas por tus publicaciones: +1 por persona que la ve, +5 por comentario, +10 por me gusta ---------- */
+const RWV=1,RWC=5,RWL=10;
+function rwCounts(p){return {v:p.views||0,l:Math.max(0,(p.likes||0)-(p.liked?1:0)),c:(p.com||[]).filter(x=>x.u!=='yo').length}}
+function rwCheck(){if(!S.posts)return;S.rw=S.rw||{};const mine=S.posts.filter(p=>p.u==='yo'&&(p.remote||!ONLINE));
+ if(!S.rwInit){mine.forEach(p=>{S.rw[p.id]=rwCounts(p)});S.rwInit=1;save();return}
+ let dv=0,dl=0,dc=0;for(const p of mine){const n=rwCounts(p),o=S.rw[p.id]||{v:0,l:0,c:0},a={v:Math.max(o.v||0,n.v),l:Math.max(o.l||0,n.l),c:Math.max(o.c||0,n.c)};dv+=a.v-(o.v||0);dl+=a.l-(o.l||0);dc+=a.c-(o.c||0);S.rw[p.id]=a}
+ const tot=dv*RWV+dl*RWL+dc*RWC;if(tot<=0)return;S.pearls+=tot;save();renderTop();snd('coin');
+ const parts=[dl?`${dl} me gusta`:'',dc?`${dc} comentario${dc>1?'s':''}`:'',dv?`${dv} persona${dv>1?'s':''} la ha${dv>1?'n':''} visto`:''].filter(Boolean).join(', ');toast(`+${tot} perlas por tus publicaciones · ${parts}`,1)}
+let rwSeen=null,rwIO=null;
+function rwSeenSet(){const k='burbujaSeen-'+(NET.uid||'');if(!rwSeen||rwSeen.k!==k){rwSeen=new Set(JSON.parse(localStorage.getItem(k)||'[]'));rwSeen.k=k}return rwSeen}
+function rwWatch(){if(!NET.on||!('IntersectionObserver' in window))return;
+ if(!rwIO)rwIO=new IntersectionObserver(es=>{for(const e of es){const el=e.target,id=el.dataset.pid;if(!e.isIntersecting){clearTimeout(el._vt);continue}const p=S.posts.find(x=>x.id===id),seen=rwSeenSet();if(!p||p.u==='yo'||!p.remote||seen.has(id))continue;
+  clearTimeout(el._vt);el._vt=setTimeout(()=>{if(seen.has(id)||!NET.on)return;seen.add(id);try{localStorage.setItem(seen.k,JSON.stringify([...seen].slice(-1500)))}catch(er){}NET.A.ins('post_views',{post_id:id,user_id:NET.uid}).catch(()=>{})},1000)}},{threshold:.5});
+ document.querySelectorAll('.post[data-pid]').forEach(el=>rwIO.observe(el))}
+async function rwViews(){if(!NET.on)return;const ids=S.posts.filter(p=>p.u==='yo'&&p.remote).map(p=>p.id).slice(0,150);if(!ids.length)return;
+ try{const rows=await NET.A.sel('post_views',{in:{post_id:ids},limit:10000});const c={};rows.forEach(r=>{if(r.user_id!==NET.uid)c[r.post_id]=(c[r.post_id]||0)+1});
+  S.posts.forEach(p=>{if(ids.includes(p.id))p.views=c[p.id]||0});rwCheck();if(['profile','home'].includes(S.view))document.querySelectorAll('.pviews').forEach(x=>{const p=S.posts.find(q=>q.id===x.dataset.pid);if(p){const n=Math.max(p.views||0,(S.rw[p.id]||{}).v||0);x.lastChild.textContent=` ${n} ${n===1?'persona la ha visto':'personas la han visto'}`}})}catch(e){}}
+setTimeout(()=>{rwCheck();setInterval(rwCheck,6000);rwViews();setInterval(rwViews,40000)},10000);
+
+/* ---------- ❤️ me gusta en historias (+10 perlas) y notas (+2 perlas) ---------- */
+const HEARTP={slike:10,nlike:2};
+const noteKey=(k,n)=>String(n&&n.t||0);
+function heartsOf(kind,pid){return (S.notifs||[]).filter(n=>n.k===kind&&String(n.pid)===String(pid)).length}
+function heartAward(n){if(!n||!HEARTP[n.k]||!n.u||n.u==='yo')return 0;S.rwN=S.rwN||{};const key=n.k+':'+n.u+':'+n.pid;if(S.rwN[key])return 0;S.rwN[key]=1;S.pearls+=HEARTP[n.k];return HEARTP[n.k]}
+function heartCheckAll(){let tot=0,cnt=0;(S.notifs||[]).forEach(n=>{const w=heartAward(n);if(w){tot+=w;cnt++}});if(tot){save();renderTop();toast(`+${tot} perlas por ${cnt} corazón${cnt>1?'es':''} ❤️`,1);snd('coin')}}
+function heartFly(el){const box=el||$('#story');if(!box)return;const h=document.createElement('span');h.className='bigheart';h.textContent='❤️';box.appendChild(h);setTimeout(()=>h.remove(),1100);for(let i=0;i<6;i++){const f=document.createElement('span');f.className='flyE';f.textContent='❤️';f.style.left=(30+Math.random()*40)+'%';f.style.animationDelay=(i*.08)+'s';box.appendChild(f);setTimeout(()=>f.remove(),1600)}}
+function storyLike(){const s=sList[si];if(!s||s.u==='yo')return;S.sliked=S.sliked||{};if(S.sliked[s.id]){heartFly();return}S.sliked[s.id]=1;save();snd('like');heartFly();
+ const b=$('#story .sheart');if(b){b.classList.add('on');b.textContent='❤️'}if(NET.on&&s.remote)NET.notify(s.u,'slike',{post_id:s.id});else toast(`A ${first(s.u)} le llegará tu corazón`)}
+function noteSheet(k){const n=noteOf(k);if(!n){openChat(k);return}S.nliked=S.nliked||{};const key=k+':'+noteKey(k,n),liked=!!S.nliked[key];
+ sheet('Nota de '+first(k),`<div class="notebig">${av(k,'xl')}<div class="nbig">${fmtText(esc(n.x))}</div><small class="muted">${ago(n.t)}</small></div>
+ <div class="row" style="gap:8px"><button class="btn w ${liked?'gh':'gred'}" data-act="nlike" data-id="${k}" id="nlikeb">${liked?'❤️ Te ha gustado':'❤️ Me gusta'}</button><button class="btn g w" data-act="notereply2" data-id="${k}">${ic('send')}Responder</button></div>`)}
+function noteLike(k){const n=noteOf(k);if(!n)return;S.nliked=S.nliked||{};const key=k+':'+noteKey(k,n);const b=$('#nlikeb');if(S.nliked[key]){heartFly($('#sheet'));return}S.nliked[key]=1;save();snd('like');heartFly($('#sheet'));if(b){b.textContent='❤️ Te ha gustado';b.classList.remove('gred');b.classList.add('gh')}
+ if(NET.on&&!isBot(k))NET.notify(k,'nlike',{post_id:noteKey(k,n),text:n.x.slice(0,60)});refreshLists()}
+setTimeout(()=>{heartCheckAll();setInterval(heartCheckAll,8000)},9000);
+
 /* ---------- 👥 gestión de grupos ---------- */
 const gIsMe=u=>u==='yo'||(NET.uid&&u===NET.uid);
 function gAdmin(k,u){const g=S.groups[k];if(!g)return false;u=u||'yo';if(!g.remote)return gIsMe(u);const id=gIsMe(u)?NET.uid:u;return g.by===id||(g.admins||[]).includes(id)}
@@ -2971,21 +3039,29 @@ function renderTabs(){const n=unreadN(),T=[['home','home','Inicio'],['explore','
  $('#tabs').innerHTML=T.map(([v,i,l])=>`<button class="tab ${cur===v?'on':''} ${v==='create'?'mid':''}" data-act="tab" data-v="${v}" aria-current="${cur===v}">${ic(i)}<span>${l}</span>${v==='chats'&&n?`<span class="badge">${n}</span>`:''}</button>`).join('')}
 function render(keep){const v=$('#view'),y=v.scrollTop;renderTop();renderTabs();
  const V=S.view;v.innerHTML=V==='home'?vHome():V==='explore'?vExplore():V==='create'?vCreate():V==='chats'?vChats():V==='profile'?vProfile('yo'):V==='user'?vProfile(S.arg):V==='notifs'?vNotifs():V==='shop'?vShop():V==='settings'?vSettings():V==='tag'?vTag(S.arg):V==='char'?vChar():V==='people'?vPeople():V==='folist'?vFolist(S.arg):V==='studio'?vStudio():vHome();
- visitCheck();v.scrollTop=keep?y:0;if(!keep){v.classList.remove('enter');void v.offsetWidth;v.classList.add('enter')}if(V==='char')requestAnimationFrame(drawThumbs);if(V==='studio')requestAnimationFrame(stRender);if(V==='settings')permRefresh();requestAnimationFrame(songWatch);if(PSONG.key&&PSONG.key.startsWith('p:')&&!document.querySelector(`.post[data-pid="${PSONG.key.slice(2)}"]`))songStop();save()}
+ visitCheck();v.scrollTop=keep?y:0;if(!keep){v.classList.remove('enter');void v.offsetWidth;v.classList.add('enter')}if(V==='char')requestAnimationFrame(drawThumbs);if(V==='studio')requestAnimationFrame(stRender);if(V==='settings')permRefresh();requestAnimationFrame(songWatch);requestAnimationFrame(rwWatch);if(PSONG.key&&PSONG.key.startsWith('p:')&&!document.querySelector(`.post[data-pid="${PSONG.key.slice(2)}"]`))songStop();save()}
 
 /* ---------- inicio ---------- */
 const liveStories=()=>{const L=S.stories.filter(s=>Date.now()-s.t<D);return[...L.filter(s=>s.u==='yo'),...L.filter(s=>s.u!=='yo').sort((a,b)=>(S.seen[a.id]?1:0)-(S.seen[b.id]?1:0)||b.t-a.t)]};
+/* historias agrupadas por persona: tú primero, luego quien tiene historias sin ver (la más reciente antes) y al final las vistas */
+function storyQueue(){const L=S.stories.filter(s=>Date.now()-s.t<D),by={};L.forEach(s=>{(by[s.u]=by[s.u]||[]).push(s)});
+ const us=Object.keys(by).map(u=>{const a=by[u].sort((x,y)=>x.t-y.t);return {u,a,unseen:a.some(s=>!S.seen[s.id]),last:a[a.length-1].t}});
+ us.sort((x,y)=>(y.u==='yo')-(x.u==='yo')||(y.unseen-x.unseen)||y.last-x.last);return us}
+const storyList=()=>storyQueue().flatMap(g=>g.a);
+function sGroups(){const g=[];sList.forEach((s,i)=>{let G=g[g.length-1];if(!G||G.u!==s.u){G={u:s.u,i0:i,n:0};g.push(G)}G.n++});return g}
 function postHTML(p){const u=info(p.u);
  return `<article class="post" data-pid="${p.id}"${p.song?' data-song="1"':''}><div class="ph"><button class="who" data-act="user" data-id="${p.u}">${av(p.u,'s')}<span><b>${esc(u.name)}</b><small>${p.place?`<span class="place">${ic('location')}${esc(p.place)}</span> · `:''}${ago(p.t)}</small></span></button><button class="ib" data-act="postmenu" data-id="${p.id}" aria-label="Opciones">${ic('more')}</button></div>
  <div class="media" data-dbl="${p.id}" style="${p.ar==='4:5'&&p.kind==='photo'?'aspect-ratio:4/5':''}">${media(p,p.id)}${songChip('p:'+p.id,p.song,'onmedia')}</div>
  <div class="acts"><button class="ib ${p.liked?'liked':''}" data-act="like" data-id="${p.id}" aria-label="Me gusta">${ic('heart')}</button><button class="ib" data-act="comments" data-id="${p.id}" aria-label="Comentar">${ic('comment')}</button><button class="ib" data-act="share" data-id="${p.id}" aria-label="Enviar por chat">${ic('send')}</button><span class="sp"></span><button class="ib ${p.saved?'saved':''}" data-act="save" data-id="${p.id}" aria-label="Guardar">${ic('save')}</button></div>
- <div class="pb"><p><b class="lk">${p.likes.toLocaleString('es-ES')} me gusta</b></p>${p.cap?`<p><b>${esc(first(p.u))}</b> ${rich(p.cap)}</p>`:''}${p.com.length?`<p><b>${esc(first(p.com[p.com.length-1].u))}</b> ${fmtText(p.com[p.com.length-1].x)}</p><button class="link" data-act="comments" data-id="${p.id}">Ver ${p.com.length===1?'el comentario':`los ${p.com.length} comentarios`}</button>`:`<button class="link" data-act="comments" data-id="${p.id}">Añade un comentario…</button>`}</div></article>`}
+ <div class="pb"><p><b class="lk">${p.likes.toLocaleString('es-ES')} me gusta</b></p>${p.u==='yo'&&p.remote?(n=>`<p class="pviews muted esm" data-pid="${p.id}">${ic('eye')} ${n} ${n===1?'persona la ha visto':'personas la han visto'}</p>`)(Math.max(p.views||0,(S.rw&&S.rw[p.id]&&S.rw[p.id].v)||0)):''}${p.cap?`<p><b>${esc(first(p.u))}</b> ${rich(p.cap)}</p>`:''}${p.com.length?`<p><b>${esc(first(p.com[p.com.length-1].u))}</b> ${fmtText(p.com[p.com.length-1].x)}</p><button class="link" data-act="comments" data-id="${p.id}">Ver ${p.com.length===1?'el comentario':`los ${p.com.length} comentarios`}</button>`:`<button class="link" data-act="comments" data-id="${p.id}">Añade un comentario…</button>`}</div></article>`}
 const canDaily=()=>new Date(S.lastDaily).toDateString()!==new Date().toDateString();
 function suggHTML(){const L=Object.keys(CT).filter(k=>!isBot(k)&&!S.follow[k]&&k!==(NET.uid||''));if(!L.length)return '';
  return `<div class="card"><h3>Sugerencias para ti</h3><div class="sugg">${L.map(k=>`<div class="su"><button data-act="user" data-id="${k}">${av(k,'l')}</button><b>${esc(CT[k].name)}</b><small>${CT[k].fol.toLocaleString('es-ES')} seguidores</small><button class="btn s" data-act="follow" data-id="${k}">Seguir</button></div>`).join('')}</div></div>`}
 function vHome(){
  const L=liveStories(),mine=L.some(s=>s.u==='yo');
- const st=`<div class="stories">${mine?'':`<button class="st" data-act="tab" data-v="create" data-m="story"><span class="ring seen">${av('yo','l',{noframe:1})}<span class="plus">${ic('plus')}</span></span><span>Tu historia</span></button>`}${L.filter((s,i)=>L.findIndex(x=>x.u===s.u)===i).map(s=>{const all=L.filter(x=>x.u===s.u),seen=all.every(x=>S.seen[x.id]);return `<button class="st" data-act="story" data-u="${s.u}"><span class="ring ${seen&&s.u!=='yo'?'seen':''}">${av(s.u,'l',{noframe:1})}</span><span>${s.u==='yo'?'Tu historia':esc(first(s.u))}</span></button>`}).join('')}</div>`;
+ const SQ=storyQueue(),nNew=SQ.filter(g=>g.u!=='yo'&&g.unseen).length;
+ const st=`<div class="stbox"><div class="sthd"><b>✨ Historias</b>${nNew?`<span class="stnew">${nNew} nueva${nNew>1?'s':''}</span>`:''}<span class="sp"></span>${SQ.length?`<button class="link" data-act="storyall">${ic('play')}Ver todas</button>`:''}</div><div class="stories">${mine?'':`<button class="stc mk" data-act="tab" data-v="create" data-m="story"><span class="stpv">${av('yo','xl',{noframe:1})}</span><span class="stplus">${ic('plus')}</span><span class="stn">Crear historia</span></button>`}${SQ.map(g=>{const last=g.a[g.a.length-1],seen=!g.unseen&&g.u!=='yo',nu=g.a.filter(s=>!S.seen[s.id]).length;
+  return `<button class="stc ${seen?'seen':'new'}" data-act="story" data-u="${g.u}" aria-label="Historias de ${esc(g.u==='yo'?'ti':info(g.u).name)}"><span class="stpv">${storyThumb(last)}</span><span class="ring stav ${seen?'seen':''}">${av(g.u,'s',{noframe:1})}</span>${g.a.length>1?`<span class="stcnt">${g.a.length}</span>`:''}${nu&&g.u!=='yo'?'<span class="stdot"></span>':''}<span class="stn">${g.u==='yo'?'Tu historia':esc(first(g.u))}</span></button>`}).join('')}</div></div>`;
  const daily=canDaily()?`<div class="card daily"><span class="pearl big"></span><div style="flex:1"><h3>Recompensa diaria</h3><p>Recoge 25 perlas para la tienda.</p></div><button class="btn g s" data-act="daily">Recoger</button></div>`:'';
  const feed=S.posts.filter(p=>!S.hidden[p.id]&&(S.feed==='todos'||p.u==='yo'||S.follow[p.u])).sort((a,b)=>b.t-a.t);
  return st+`<div class="chips"><button class="chip ${S.feed==='todos'?'on':''}" data-act="feed" data-v="todos">Para ti</button><button class="chip ${S.feed==='sig'?'on':''}" data-act="feed" data-v="sig">Siguiendo</button></div>`+installCard()+daily+
@@ -3116,7 +3192,7 @@ function vProfile(k){const me=k==='yo',u=info(k);if(!u||u.name==='?')return '<p 
  ${gridHTML(list,false,me?`c${S.me.cols} gs-${S.me.gshape}`:'',me?S.me.pinned:'')||`<p class="empty">${me?(S.ptab==='mine'?'Aún no has publicado nada. Toca Crear para tu primera foto.':'Guarda publicaciones con el marcador para verlas aquí.'):'Todavía no hay publicaciones.'}</p>`}</div>`}
 
 /* ---------- actividad ---------- */
-function ntxt(n){return{use:`ha usado tu creación «${n.x||''}»`,like:'le ha gustado tu publicación',com:`comentó: ${n.x||''}`,follow:'empezó a seguirte',story:`reaccionó a tu historia ${n.x||''}`,ach:`Logro desbloqueado: ${n.x} (+${n.p} perlas)`,sys:n.x,daily:'Has recogido tu recompensa diaria (+25 perlas)'}[n.k]||''}
+function ntxt(n){return{use:`ha usado tu creación «${n.x||''}»`,like:'le ha gustado tu publicación',com:`comentó: ${n.x||''}`,follow:'empezó a seguirte',story:`reaccionó a tu historia ${n.x||''}`,slike:'le ha gustado tu historia ❤️ (+10 perlas)',nlike:`le ha gustado tu nota «${n.x||''}» ❤️ (+2 perlas)`,ach:`Logro desbloqueado: ${n.x} (+${n.p} perlas)`,sys:n.x,daily:'Has recogido tu recompensa diaria (+25 perlas)'}[n.k]||''}
 function vNotifs(){if(!S.notifs.length)return '<p class="empty">Sin actividad todavía.</p>';
  const row=(n,i)=>{const p=n.pid&&S.posts.find(x=>x.id===n.pid);return `<button class="nt ${n.read?'':'unr'}" data-act="nopen" data-i="${i}">${n.u?av(n.u,'m'):`<span class="nic">${ic(n.k==='ach'?'trophy':'gift')}</span>`}<p>${n.u?`<b>${esc(info(n.u).name)}</b> `:''}${esc(ntxt(n))}<small>${ago(n.t)}</small></p>${p?`<span class="th">${media(p,p.id+'n',1)}</span>`:n.k==='follow'&&!S.follow[n.u]?`<span class="btn s" data-act="follow" data-id="${n.u}">Seguir</span>`:''}</button>`};
  const today=S.notifs.map((n,i)=>[n,i]).filter(([n])=>Date.now()-n.t<D),old=S.notifs.map((n,i)=>[n,i]).filter(([n])=>Date.now()-n.t>=D);
@@ -3138,7 +3214,7 @@ const equipKey={frame:'me.frame',theme:'theme',wall:'wall',bub:'myBub',font:'fon
 const getVal=k=>k.startsWith('me.')?S.me[k.slice(3)]:S.set[k];
 function vShop(){
  const cats=[...new Set(SHOP.map(x=>x.cat))].filter(c=>c!=='wall'&&c!=='theme');fontAll();
- return `<div class="bal glassy"><span class="pearl"></span><div style="flex:1"><b>${S.pearls}</b><small>perlas · gánalas publicando, chateando y con logros</small></div>${canDaily()?'<button class="btn g s" data-act="daily">+25 hoy</button>':''}</div>${caCard()}${gameCard()}
+ return `<div class="bal glassy"><span class="pearl"></span><div style="flex:1"><b>${S.pearls}</b><small>perlas · por cada publicación tuya: +1 por cada persona que la vea, +5 por comentario y +10 por me gusta</small></div>${canDaily()?'<button class="btn g s" data-act="daily">+25 hoy</button>':''}</div>${caCard()}${gameCard()}
  <div class="subnav shopnav"><button class="chip" data-act="shopjump" data-v="cajas">🎁 Cajas sorpresa</button>${cats.map(c=>`<button class="chip" data-act="shopjump" data-v="${c}">${CATN[c]}</button>`).join('')}</div>
  <div class="shopsec" id="shs-cajas"><h3>🎁 Cajas sorpresa de Ciudad Aero</h3>${boxesHTML()}</div>
  <div class="card cacard" style="margin-bottom:14px"><span class="cathumb"><img src="${charImg(S.ch,64)}" alt="" style="position:static;width:100%;transform:none"></span><div style="flex:1;min-width:0"><h3>Ropa y accesorios del personaje</h3><p>Todas las piezas de Ciudad Aero: cuerpos, peinados, gorros, alas, mascotas, auras… Las nuevas se compran con perlas en el vestidor.</p></div><button class="btn g s" data-act="go" data-v="char">Vestidor</button></div>
@@ -3736,14 +3812,16 @@ Object.assign(NET,{A:null,cid:{},key:{},mem:{},lr:{},upc:{},profT:0,lastProf:'',
  async pullData(force){if(!NET.on)return;NET.pullT=Date.now();try{
    if(S.syncUid&&S.syncUid!==NET.uid){const d=DEF();for(const k of SYNCK){if(k==='me'){for(const x in S.me)if(!MEPROF.includes(x))S.me[x]=d.me[x]}else S[k]=JSON.parse(JSON.stringify(d[k]))}S.syncT=0}
    const r=(await NET.A.sel('user_data',{eq:{user_id:NET.uid}}))[0];const st=r?(Date.parse(r.updated_at)||0):0;
-   if(r&&r.data&&(st>(S.syncT||0)||force)){NET.applying=true;syncApply(r.data);S.syncT=st;S.syncUid=NET.uid;try{localStorage.setItem('burbuja-v2',JSON.stringify(S))}catch(e){}NET.lastData=JSON.stringify(syncData());NET.applying=false;try{applyS()}catch(e){}render(true)}
+   if(r&&r.data&&(st>(S.syncT||0)||force)){const cur=syncData(),pend=NET.lastData&&JSON.stringify(cur)!==NET.lastData&&S.syncUid===NET.uid;const nd=pend?syncMerge(r.data,cur,JSON.parse(NET.lastData)):r.data;NET.applying=true;syncApply(nd);S.syncT=st;S.syncUid=NET.uid;try{localStorage.setItem('burbuja-v2',JSON.stringify(S))}catch(e){}NET.lastData=JSON.stringify(r.data);NET.applying=false;try{applyS()}catch(e){}render(true);if(pend)NET.dataDirty(true)}
    else{S.syncUid=NET.uid;NET.dataDirty(true)}}catch(e){NET.applying=false;console.warn('sync',e)}},
  dataDirty(now){if(!NET.on||NET.applying)return;clearTimeout(NET.dT);NET.dT=setTimeout(()=>NET.pushData(),now?300:2500)},
  async pushData(){if(!NET.on||NET.pushing)return;NET.pushing=true;try{
    const d=syncData();await syncUpRefs(d);for(const it of (d.custom||[])){const o=(S.custom||[]).find(x=>x.id===it.id);if(o&&o.img!==it.img&&/^https?:/.test(it.img))o.img=it.img}
    if(d.set){if(/^https?:/.test(d.set.wallImg||''))S.set.wallImg=d.set.wallImg;if(/^https?:/.test(d.set.chatImg||''))S.set.chatImg=d.set.chatImg}if(d.me&&/^https?:/.test(d.me.bgImg||''))S.me.bgImg=d.me.bgImg;
-   const j=JSON.stringify(d);if(j===NET.lastData){NET.pushing=false;return}const t=new Date().toISOString();
-   await NET.A.ups('user_data',{user_id:NET.uid,data:d,updated_at:t},'user_id');NET.lastData=j;S.syncT=Date.parse(t);S.syncUid=NET.uid;try{localStorage.setItem('burbuja-v2',JSON.stringify(S))}catch(e){}
+   let out=d;const j0=JSON.stringify(d);if(j0===NET.lastData){NET.pushing=false;return}
+   try{const r=(await NET.A.sel('user_data',{eq:{user_id:NET.uid}}))[0];const st=r?(Date.parse(r.updated_at)||0):0;if(r&&r.data&&st>(S.syncT||0)){out=syncMerge(r.data,d,NET.lastData?JSON.parse(NET.lastData):{});NET.applying=true;syncApply(out);NET.applying=false;try{applyS()}catch(e){}if(S.view!=='settings')render(true);refreshLists()}}catch(e){NET.applying=false}
+   const j=JSON.stringify(out);const t=new Date().toISOString();
+   await NET.A.ups('user_data',{user_id:NET.uid,data:out,updated_at:t},'user_id');NET.lastData=j;S.syncT=Date.parse(t);S.syncUid=NET.uid;try{localStorage.setItem('burbuja-v2',JSON.stringify(S))}catch(e){}
   }catch(e){console.warn('sync',e)}NET.pushing=false},
  async loadGraph(){try{const [us,fs]=await Promise.all([NET.A.sel('profiles',{order:['name',true],limit:1000}),NET.A.sel('follows',{limit:20000})]);us.filter(r=>r.id!==NET.uid).forEach(NET.putProfile);NET.users=us.filter(r=>r.id!==NET.uid).map(r=>r.id);NET.F=fs;NET.gT=Date.now();if(['people','folist','user','profile'].includes(S.view))render(true)}catch(e){console.warn(e)}},
  async search(q){q=q.replace(/[%,()]/g,'').trim();if(q.length<2)return;try{const rows=await NET.A.sel('profiles',{or:`username.ilike.%${q}%,name.ilike.%${q}%`,limit:20});rows.filter(r=>r.id!==NET.uid).forEach(NET.putProfile);if(S.view==='explore'&&xq.trim()){const el=$('#xres');if(el)el.innerHTML=exploreResults()}}catch(e){}},
@@ -3755,12 +3833,12 @@ Object.assign(NET,{A:null,cid:{},key:{},mem:{},lr:{},upc:{},profT:0,lastProf:'',
   chat_members:{INSERT:r=>{if(r.user_id===me&&!NET.key[r.chat_id])NET.loadChat(r.chat_id);else if(NET.key[r.chat_id]&&S.groups[NET.key[r.chat_id]]&&!(NET.mem[r.chat_id]||[]).includes(r.user_id))gReload(r.chat_id)},DELETE:r=>{if(!r||!r.chat_id||!NET.key[r.chat_id])return;if(r.user_id===me||(NET.mem[r.chat_id]||[]).includes(r.user_id))gReload(r.chat_id)},UPDATE:r=>{if(!NET.lr[r.chat_id])return;NET.lr[r.chat_id][r.user_id]=r.last_read?tms(r.last_read):0;NET.applyRead(r.chat_id);if(open&&NET.cid[open]===r.chat_id)renderChat();refreshLists()}},
   chats:{UPDATE:r=>{const k=NET.key[r.id],g=k&&S.groups[k];if(g){Object.assign(g,gFromRow(r,g.members));save();refreshLists();if(open===k)renderChat()}}},
   posts:{INSERT:()=>NET.feedSoon(),DELETE:r=>{S.posts=S.posts.filter(p=>p.id!==r.id);if(['home','explore','profile','user'].includes(S.view))render(true)}},
-  likes:{INSERT:r=>{if(r.user_id!==me&&S.posts.some(p=>p.id===r.post_id))NET.refreshPost(r.post_id)},DELETE:r=>{if(r.post_id&&S.posts.some(p=>p.id===r.post_id))NET.refreshPost(r.post_id)}},
-  comments:{INSERT:r=>{if(r.user_id!==me&&S.posts.some(p=>p.id===r.post_id))NET.refreshPost(r.post_id).then(()=>{if(comFor===r.post_id)showComments(comFor)})}},
+  likes:{INSERT:r=>{if(r.user_id!==me&&S.posts.some(p=>p.id===r.post_id))NET.refreshPost(r.post_id).then(()=>setTimeout(rwCheck,300))},DELETE:r=>{if(r.post_id&&S.posts.some(p=>p.id===r.post_id))NET.refreshPost(r.post_id)}},
+  comments:{INSERT:r=>{if(r.user_id!==me&&S.posts.some(p=>p.id===r.post_id))NET.refreshPost(r.post_id).then(()=>{if(comFor===r.post_id)showComments(comFor);setTimeout(rwCheck,300)})}},
   poll_votes:{INSERT:r=>NET.refreshPost(r.post_id),UPDATE:r=>NET.refreshPost(r.post_id)},
   stories:{INSERT:async r=>{if(r.user_id===me)return;await NET.loadProfiles([r.user_id]);if(!S.stories.some(s=>s.id===r.id))S.stories.push({...fromW(r.body),id:r.id,u:r.user_id,t:tms(r.created_at),remote:1});if(S.view==='home')render(true)},DELETE:r=>{S.stories=S.stories.filter(s=>s.id!==r.id)}},
   follows:{INSERT:r=>{if(r.followee===me){S.nFol=(S.nFol||0)+1;NET.loadProfiles([r.follower])}},DELETE:r=>{if(r.followee===me)S.nFol=Math.max(0,(S.nFol||0)-1)}},
-  notifications:{INSERT:async r=>{if(r.user_id!==me)return;await NET.loadProfiles([r.from_user]);const n=NET.rowNotif(r);S.notifs.unshift(n);if(n.pid)NET.refreshPost(n.pid).catch(()=>{});notifPop(n.u,info(n.u).name,ntxt(n),()=>go('notifs'));snd('pop');renderTop();if(S.view==='notifs')render(true);save()}},
+  notifications:{INSERT:async r=>{if(r.user_id!==me)return;await NET.loadProfiles([r.from_user]);const n=NET.rowNotif(r);S.notifs.unshift(n);if(HEARTP[n.k]){const w=heartAward(n);if(w){S.pearls=S.pearls;renderTop();snd('coin')}if(n.k==='slike'&&$('#story.open')&&sList[si]&&sList[si].id===n.pid){const hc=$('#story .shc');if(hc)hc.textContent=heartsOf('slike',n.pid)}}else if(n.pid)NET.refreshPost(n.pid).catch(()=>{});notifPop(n.u,info(n.u).name,ntxt(n),()=>go('notifs'));snd('pop');renderTop();if(S.view==='notifs')render(true);save()}},
   profiles:{UPDATE:r=>{if(r.id===me)return;if(CT[r.id]){NET.putProfile(r);refreshLists();if(S.view==='user'&&S.arg===r.id)render(true)}},INSERT:r=>{}},
   stickers:{INSERT:()=>NET.loadCommunity(),UPDATE:()=>NET.loadCommunity(),DELETE:()=>NET.loadCommunity()}})},
  async logout(){secAsked=false;try{rtcStop(true)}catch(e){}try{await NET.A.logout()}catch(e){}NET.on=false;NET.uid=null;for(const o of [NET.cid,NET.key,NET.mem,NET.lr])for(const k in o)delete o[k];
@@ -3932,16 +4010,22 @@ function newGroup(){sheet('Nuevo grupo',`<form id="gform"><label class="lb" for=
 
 /* ---------- historias ---------- */
 let sList=[],si=0,sT=null,sStart=0,sLeft=5000,downAt=0,sMode='live',hlId=null;
+let sPrevU=null;
 function showStory(i){if(i<0)i=0;if(i>=sList.length){closeStory();return}
- si=i;const s=sList[i];S.seen[s.id]=1;save();const own=s.u==='yo';
+ const was=$('#story').classList.contains('open')?sList[si]:null,dir=was&&i<si?-1:1;si=i;const s=sList[i];S.seen[s.id]=1;save();const own=s.u==='yo';
+ const GG=sMode==='live'?sGroups():[{u:s.u,i0:0,n:sList.length}],gi=GG.findIndex(g=>i>=g.i0&&i<g.i0+g.n),G=GG[gi],j=i-G.i0,swap=sMode==='live'&&(!was||was.u!==s.u);
  const bg=s.kind==='video'?`<video src="${esc(src(s.vid))}" poster="${esc(src(s.poster))}" autoplay muted playsinline loop${vAttr(s)}></video>${vCap(s)}`:s.kind==='photo'?`<img src="${esc(src(s.img))}" alt="">`:s.kind==='text'?`<div class="tpost" style="background:linear-gradient(135deg,${(TBG[s.bg]||TBG[0])[0]},${(TBG[s.bg]||TBG[0])[1]})"><span>${esc(s.txt)}</span></div>`:scene(s.sc,s.h,s.id);
- $('#story').innerHTML=`<div class="sc" style="filter:${(((FIL[s.filter]||FIL.normal)[1])+adjF(s)).trim()||'none'}">${bg}</div>${s.sticker?`<span class="pstk" style="bottom:140px">${stk(s.sticker,chOf(s.u))}</span>`:''}<div class="sbars">${sList.map((_,k)=>`<i class="${k<i?'done':k===i?'now':''}"><b></b></i>`).join('')}</div>
- <div class="shd">${av(s.u,'s',{noframe:1})}<b>${own?'Tu historia':esc(info(s.u).name)}</b><small>${ago(s.t)}</small><span class="sp"></span>${s.kind==='video'?`<button class="ib" data-act="svmute" aria-label="Sonido">${ic('mute')}</button>`:''}${own?`<button class="ib" data-act="delstory" data-id="${s.id}" aria-label="Borrar historia">${ic('trash')}</button>`:''}<button class="ib" data-act="closestory" aria-label="Cerrar">${ic('close')}</button></div>
+ $('#story').innerHTML=`<div class="sc" style="filter:${(((FIL[s.filter]||FIL.normal)[1])+adjF(s)).trim()||'none'}">${bg}</div>${s.sticker?`<span class="pstk" style="bottom:140px">${stk(s.sticker,chOf(s.u))}</span>`:''}<div class="sbars">${Array.from({length:G.n},(_,k)=>`<i class="${k<j?'done':k===j?'now':''}"><b></b></i>`).join('')}</div>${sMode==='live'&&GG.length>1?`<div class="speople">${GG.map((g,k)=>`<button class="${k===gi?'on':k<gi?'past':''}" data-act="sjump" data-i="${g.i0}" aria-label="Historias de ${esc(g.u==='yo'?'ti':info(g.u).name)}">${av(g.u,'s',{noframe:1})}</button>`).join('')}</div>`:''}
+ <div class="shd">${av(s.u,'s',{noframe:1})}<b>${own?'Tu historia':esc(info(s.u).name)}</b><small>${ago(s.t)}${G.n>1?` · ${j+1} de ${G.n}`:''}</small><span class="sp"></span>${s.kind==='video'?`<button class="ib" data-act="svmute" aria-label="Sonido">${ic('mute')}</button>`:''}${own?`<button class="ib" data-act="delstory" data-id="${s.id}" aria-label="Borrar historia">${ic('trash')}</button>`:''}<button class="ib" data-act="closestory" aria-label="Cerrar">${ic('close')}</button></div>
  <button class="tapz l" data-act="sprev" aria-label="Anterior"></button><button class="tapz r" data-act="snext" aria-label="Siguiente"></button>
  ${songChip('s:'+s.id,s.song,'onstory')}<p class="stxt">${fmtText(s.x||'')}</p>
- ${own?`<div class="views">${ic('eye')} Vista por ${s.views||0} personas</div>`:`<div class="sreact">${['amor','risa','sorpresa','fuego','estrellas','burbuja'].map(e=>`<button data-act="sreact" data-v="${e}" aria-label="${AE[e]}">${aeHTML(e)}</button>`).join('')}</div><form class="bar" id="srf"><input class="field" id="srin" placeholder="Responder a ${esc(first(s.u))}…" autocomplete="off" aria-label="Responder"><button class="btn g round" aria-label="Enviar">${ic('send')}</button></form>`}`;
+ ${own?`<div class="views">${ic('eye')} Vista por ${s.views||0} personas · ❤️ <b class="shc">${heartsOf('slike',s.id)}</b></div>`:`<button class="sheart ${S.sliked&&S.sliked[s.id]?'on':''}" data-act="slike" aria-label="Me gusta esta historia">${S.sliked&&S.sliked[s.id]?'❤️':'🤍'}</button><div class="sreact">${['amor','risa','sorpresa','fuego','estrellas','burbuja'].map(e=>`<button data-act="sreact" data-v="${e}" aria-label="${AE[e]}">${aeHTML(e)}</button>`).join('')}</div><form class="bar" id="srf"><input class="field" id="srin" placeholder="Responder a ${esc(first(s.u))}…" autocomplete="off" aria-label="Responder"><button class="btn g round" aria-label="Enviar">${ic('send')}</button></form>`}`;
  if(s.song)songPlay('s:'+s.id,s.song,true);else if(PSONG.key&&PSONG.key.startsWith('s:'))songStop();
- $('#story').classList.add('open');sLeft=s.kind==='video'?Math.min(30,Math.max(3,s.dur||5))*1000:5000;const nb=$('#story .sbars i.now b');if(nb)nb.style.animationDuration=sLeft+'ms';sRun()}
+ const ST=$('#story');ST.classList.add('open');sLeft=s.kind==='video'?Math.min(30,Math.max(3,s.dur||5))*1000:5000;const nb=$('#story .sbars i.now b');if(nb)nb.style.animationDuration=sLeft+'ms';
+ if(swap){const n=G.n,nu=sList.slice(G.i0,G.i0+n).filter(x=>x.u!=='yo'&&!S.seen[x.id]).length+(s.u!=='yo'&&j===0?1:0);const c=document.createElement('div');c.className='sswap';c.innerHTML=`<div class="sswapc"><span class="ring">${av(s.u,'xxl',{noframe:1})}</span><b>${own?'Tus historias':esc(info(s.u).name)}</b><small>${n} historia${n>1?'s':''}${!own&&gi>0?` · ${gi+1}.ª persona de ${GG.length}`:''}</small></div>`;ST.appendChild(c);
+  ST.classList.remove('turnL','turnR');void ST.offsetWidth;ST.classList.add(dir>0?'turnL':'turnR');clearTimeout(sT);ST.classList.add('paused');const tk=Date.now();ST.dataset.tk=tk;
+  setTimeout(()=>{if(ST.dataset.tk!=tk)return;c.classList.add('out');setTimeout(()=>c.remove(),300);ST.classList.remove('turnL','turnR');if(ST.classList.contains('open'))sRun()},was?850:650);return}
+ sRun()}
 function sRun(){sStart=Date.now();clearTimeout(sT);sT=setTimeout(()=>showStory(si+1),sLeft);$('#story').classList.remove('paused')}
 function sPause(){clearTimeout(sT);sLeft=Math.max(300,sLeft-(Date.now()-sStart));$('#story').classList.add('paused')}
 function hlSheet(){const mine=S.stories.filter(s=>s.u==='yo');if(!mine.length){sheet('Nueva destacada','<p class="empty">Sube primero una historia desde Crear y luego guárdala aquí para siempre.</p>');return}
@@ -4107,7 +4191,7 @@ function pptPlayR(m,v){const g=m.ppt;g.picks=g.picks||{};if(g.picks.yo)return;g.
 const NOTES=['De camino a la playa :sol:','Escuchando música :musica:','¿Alguien para jugar? :mando:','Hoy pizza :pizza:','Estudiando a tope :bombilla:','Necesito vacaciones :sol:','Feliz feliz :feliz:','¡Burbujas everywhere! :burbuja:','Pensando en el finde :fiesta:','Modo siesta :dormido:','Viendo una peli :palomitas:','¡Lo he conseguido! :estrella:'];
 function noteOf(k){if(k==='yo')return S.note&&Date.now()-S.note.t<864e5?S.note:null;if(!isBot(k)){const c=CT[k];return c&&c.note&&Date.now()-c.noteT<864e5?{x:c.note,t:c.noteT}:null}const d=new Date().toDateString(),r=rng(seed(k+d));return r()<.75?{x:NOTES[Math.floor(r()*NOTES.length)],t:Date.now()-Math.floor(r()*36e6)}:null}
 function notesHTML(){const fr=Object.keys(CT).filter(k=>vis(k)&&noteOf(k));const mine=noteOf('yo');
- return `<div class="notes">${[`<button class="note me" data-act="noteme"><span class="nb ${mine?'':'empty'}">${mine?fmtText(esc(mine.x)):'+ Nota'}</span>${av('yo','l',{noframe:1})}<small>Tu nota</small></button>`,...fr.map(k=>`<button class="note" data-act="notereply" data-id="${k}"><span class="nb">${fmtText(esc(noteOf(k).x))}</span>${av(k,'l',{dot:1})}<small>${esc(first(k))}</small></button>`)].join('')}</div>`}
+ return `<div class="notes">${[`<button class="note me" data-act="noteme"><span class="nb ${mine?'':'empty'}">${mine?fmtText(esc(mine.x)):'+ Nota'}</span>${mine&&heartsOf('nlike',String(mine.t))?`<span class="nhc">❤️ ${heartsOf('nlike',String(mine.t))}</span>`:''}${av('yo','l',{noframe:1})}<small>Tu nota</small></button>`,...fr.map(k=>`<button class="note" data-act="notereply" data-id="${k}"><span class="nb">${fmtText(esc(noteOf(k).x))}</span>${S.nliked&&S.nliked[k+':'+noteKey(k,noteOf(k))]?'<span class="nhc mine">❤️</span>':''}${av(k,'l',{dot:1})}<small>${esc(first(k))}</small></button>`)].join('')}</div>`}
 
 /* ---------- rachas ---------- */
 function streak(id){const L=S.chats[id];if(!L||!L.length||info(id).group)return 0;const days={};for(const m of L){if(m.sys)continue;const d=new Date(m.t).toDateString();(days[d]=days[d]||{})[m.f==='yo'?'a':'b']=1}
@@ -4785,11 +4869,14 @@ document.addEventListener('click',e=>{
   const was=d.mode;S.draft=NEWDRAFT();snd('coin');
   toast(was==='story'?'Historia subida · +5 perlas':'¡Publicado! · +10 perlas',1);go('home');setTimeout(()=>flyPearls(6),120)}
  /* historias */
- else if(a==='story'){sMode='live';sList=liveStories();const i=sList.findIndex(s=>s.u===b.dataset.u&&(!S.seen[s.id]||s.u==='yo'));showStory(i<0?sList.findIndex(s=>s.u===b.dataset.u):i)}
+ else if(a==='story'){sMode='live';sList=storyList();const i=sList.findIndex(s=>s.u===b.dataset.u&&(!S.seen[s.id]||s.u==='yo'));sPrevU=null;showStory(i<0?sList.findIndex(s=>s.u===b.dataset.u):i)}
+ else if(a==='storyall'){sMode='live';sList=storyList();sPrevU=null;const i=sList.findIndex(s=>!S.seen[s.id]&&s.u!=='yo');showStory(i<0?0:i)}
+ else if(a==='sjump'){sPrevU=sList[si]&&sList[si].u;showStory(+b.dataset.i)}
  else if(a==='snext'){if(Date.now()-downAt<350)showStory(si+1)}
  else if(a==='sprev'){if(Date.now()-downAt<350)showStory(si-1)}
  else if(a==='closestory')closeStory();
  else if(a==='delstory'){if(sMode==='hl'){S.hl=S.hl.filter(x=>x.id!==hlId);closeStory();toast('Destacada borrada');render(true);return}const ds=S.stories.find(s=>s.id===id);if(NET.on&&ds&&ds.remote)NET.delStory(id);S.stories=S.stories.filter(s=>s.id!==id);closeStory();toast('Historia borrada')}
+ else if(a==='slike'){storyLike()}
  else if(a==='sreact'){const s=sList[si];pushMsg(s.u,{f:'yo',x:`Reaccionó a tu historia: :${v}:`});stat('msgs');snd('like');const f=document.createElement('span');f.className='flyE';f.innerHTML=aeHTML(v);f.style.left=(20+Math.random()*60)+'%';$('#story').appendChild(f);setTimeout(()=>f.remove(),1400);autoReply(s.u,null)}
  /* chats */
  else if(a==='cf'){S.cf=v;render(true)}
@@ -4856,7 +4943,9 @@ document.addEventListener('click',e=>{
  else if(a==='notesave'){const x=($('#notein').value||'').trim();if(!x){toast('Escribe algo primero');return}S.note={x,t:Date.now()};save();closeSheet();snd('pop');render(true);toast('Nota compartida');
   if(botsOn())setTimeout(()=>{const k=rnd(BOTK());if(!k)return;const m=pushMsg(k,{f:k,x:`Respondiendo a tu nota «${x}»: ${rnd(['¡jajaja me encanta!','¿en serio? :sorpresa:','yo igual :feliz:','¡qué guay! :chispas:'])}`});if(open!==k)S.unread[k]=(S.unread[k]||0)+1;notifPop(k,info(k).name,m.x,()=>openChat(k));snd('msg');refreshLists()},6000)}
  else if(a==='notedel'){S.note=null;save();closeSheet();render(true)}
- else if(a==='notereply'){const n=noteOf(id);openChat(id);const i=$('#cin');if(i&&n){drafts[id]=`Sobre tu nota «${n.x}»: `;i.value=drafts[id];i.focus();const cb=$('#cbtn');if(cb)cb.innerHTML=ic('send')}}
+ else if(a==='notereply'){noteSheet(id)}
+ else if(a==='nlike'){noteLike(id)}
+ else if(a==='notereply2'){closeSheet();const n=noteOf(id);openChat(id);const i=$('#cin');if(i&&n){drafts[id]=`Sobre tu nota «${n.x}»: `;i.value=drafts[id];i.focus();const cb=$('#cbtn');if(cb)cb.innerHTML=ic('send')}}
  else if(a==='wheel'){wheelOpen()}
  else if(a==='wspin'){wheelSpin()}
  else if(a==='edtab'){E.tab=v;edRender()}
