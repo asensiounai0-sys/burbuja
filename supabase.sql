@@ -304,3 +304,12 @@ revoke all on function public.has_recovery() from public;
 grant execute on function public.has_recovery() to authenticated;
 revoke all on function public.reset_password(text, text, text) from public;
 grant execute on function public.reset_password(text, text, text) to anon, authenticated;
+
+-- Burbuja: permisos básicos para la app (la seguridad fila a fila la siguen dando las políticas RLS).
+grant usage on schema public to anon, authenticated;
+grant select, insert, update, delete on all tables in schema public to authenticated;
+grant select on all tables in schema public to anon;
+grant usage, select on all sequences in schema public to anon, authenticated;
+alter default privileges in schema public grant select, insert, update, delete on tables to authenticated;
+alter default privileges in schema public grant select on tables to anon;
+alter default privileges in schema public grant usage, select on sequences to anon, authenticated;
