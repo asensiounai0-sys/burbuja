@@ -377,3 +377,29 @@ create policy "ver visitas" on public.post_views for select to authenticated
 create policy "marcar visto" on public.post_views for insert to authenticated
   with check (user_id = auth.uid());
 grant select, insert on public.post_views to authenticated;
+
+-- ---------- Avisos con la app cerrada (Web Push, diciembre 2026) ----------
+-- Solo la función "push" (con la clave de servicio) lee y escribe estas tablas.
+create table if not exists public.push_subs (
+  endpoint   text primary key,
+  user_id    uuid not null references public.profiles(id) on delete cascade,
+  p256dh     text not null,
+  auth       text not null,
+  ua         text,
+  created_at timestamptz default now()
+);
+create index if not exists push_subs_user on public.push_subs (user_id);
+alter table public.push_subs enable row level security;
+create table if not exists public.push_config (
+  id      int primary key default 1,
+  pub     text not null,
+  priv    text not null,
+  subject text not null
+);
+alter table public.push_config enable row level security;
+revoke all on public.push_subs from anon, authenticated;
+revoke all on public.push_config from anon, authenticated;
+-- la función push (clave de servicio) puede leer y escribir sus tablas
+grant select, insert, update, delete on public.push_subs to service_role;
+grant select, insert, update, delete on public.push_config to service_role;
+grant select on public.profiles, public.messages, public.chats, public.chat_members, public.notifications to service_role;

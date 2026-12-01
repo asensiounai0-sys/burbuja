@@ -1010,6 +1010,8 @@ input.ovf{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:poin
 @keyframes hbeat{40%{transform:scale(1.3)}}.bigheart{position:absolute;left:50%;top:45%;z-index:30;font-size:120px;transform:translate(-50%,-50%);pointer-events:none;animation:bigh 1s ease forwards;filter:drop-shadow(0 6px 20px rgba(255,60,110,.6))}@keyframes bigh{0%{transform:translate(-50%,-50%) scale(.2);opacity:0}25%{transform:translate(-50%,-50%) scale(1.15);opacity:1}60%{transform:translate(-50%,-50%) scale(.95)}100%{transform:translate(-50%,-60%) scale(1.1);opacity:0}}
 .notebig{display:flex;flex-direction:column;align-items:center;gap:8px;padding:4px 0 14px;text-align:center}.nbig{max-width:300px;padding:12px 16px;border-radius:20px;background:linear-gradient(135deg,#fff,#e6f8ff);box-shadow:0 4px 14px rgba(0,60,110,.15);font-size:17px;font-weight:800}
 .nhc{position:absolute;top:-34px;right:0;z-index:3;font-size:10.5px;font-weight:900;padding:2px 6px;border-radius:10px;background:#fff;box-shadow:0 2px 6px rgba(255,60,110,.35);color:#e0306a}.nhc.mine{padding:1px 4px}
+.pushcard{display:flex;gap:12px;align-items:flex-start;background:linear-gradient(135deg,rgba(255,255,255,.9),rgba(255,230,245,.75))}.pushic{font-size:34px;line-height:1;filter:drop-shadow(0 3px 6px rgba(255,120,60,.4));animation:bellw 2.4s ease-in-out infinite}@keyframes bellw{0%,70%,100%{transform:rotate(0)}75%{transform:rotate(14deg)}85%{transform:rotate(-12deg)}92%{transform:rotate(6deg)}}
+.pushask{text-align:center;padding:4px 4px 2px}.pushask h3{margin:8px 0 6px;font-size:20px}.pushask p{margin:0;line-height:1.45}.pushic.big{display:inline-block;font-size:56px}
 </style>
 </head>
 <body>
@@ -2471,6 +2473,49 @@ function noteLike(k){const n=noteOf(k);if(!n)return;S.nliked=S.nliked||{};const 
  if(NET.on&&!isBot(k))NET.notify(k,'nlike',{post_id:noteKey(k,n),text:n.x.slice(0,60)});refreshLists()}
 setTimeout(()=>{heartCheckAll();setInterval(heartCheckAll,8000)},9000);
 
+/* ---------- 🔔 avisos con la app cerrada (Web Push con la función "push" de Supabase) ---------- */
+const pushSup=()=>'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
+const pushKeyLS=()=>'burbujaPush-'+(NET.uid||'');
+const pushOn=()=>pushSup()&&localStorage.getItem(pushKeyLS())==='1'&&Notification.permission==='granted';
+function b64u(s){const p='='.repeat((4-s.length%4)%4),b=atob((s+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(b,c=>c.charCodeAt(0))}
+function pushSend(body){if(!NET.on||!NET.A.fn)return;NET.A.fn('push',body).catch(()=>{})}
+async function pushEnable(silent){const say=m=>{if(!silent)toast(m,0)};
+ if(!pushSup()){say(isIOS&&!isStandalone()?'En iPhone: primero instala Burbuja en la pantalla de inicio (Compartir → Añadir a pantalla de inicio) y ábrela desde su icono.':'Este navegador no puede recibir avisos con la app cerrada.');return false}
+ if(!NET.on||!NET.A.fn){say('Inicia sesión para activar los avisos');return false}
+ try{let perm=Notification.permission;if(perm!=='granted'){if(silent)return false;perm=await Notification.requestPermission()}
+  if(perm!=='granted'){say('Has bloqueado las notificaciones. Actívalas en los ajustes del navegador para esta web.');renderSetApp();return false}
+  const reg=await navigator.serviceWorker.ready;const {key}=await NET.A.fn('push',{a:'key'});if(!key)throw new Error('El servidor no ha dado la clave');
+  let sub=await reg.pushManager.getSubscription();if(sub&&localStorage.getItem('burbujaPushKey')!==key){try{await sub.unsubscribe()}catch(e){}sub=null}
+  if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(key)});
+  await NET.A.fn('push',{a:'sub',sub:sub.toJSON(),ua:navigator.userAgent});localStorage.setItem('burbujaPushKey',key);localStorage.setItem(pushKeyLS(),'1');
+  if(!silent){toast('¡Listo! Te llegarán avisos aunque cierres Burbuja 🔔',1);snd('coin')}renderSetApp();return true}
+ catch(e){say('No se han podido activar los avisos: '+(e.message||e));return false}}
+async function pushDisable(silent){try{const reg=await navigator.serviceWorker.ready;const sub=await reg.pushManager.getSubscription();if(sub){if(NET.on&&NET.A.fn)await NET.A.fn('push',{a:'unsub',endpoint:sub.endpoint}).catch(()=>{});if(!silent)await sub.unsubscribe().catch(()=>{})}}catch(e){}
+ localStorage.removeItem(pushKeyLS());if(!silent){toast('Avisos con la app cerrada desactivados');renderSetApp()}}
+function pushState(){if(!pushSup())return isIOS&&!isStandalone()?'En iPhone funcionan con Burbuja instalada: Compartir → «Añadir a pantalla de inicio», y ábrela desde su icono (iOS 16.4 o más nuevo).':'Este navegador no puede recibir avisos con la app cerrada. Prueba con Chrome, Edge, Firefox o Safari.';
+ if(Notification.permission==='denied')return 'Las notificaciones están bloqueadas para esta web. Toca el candado junto a la dirección (o los ajustes del móvil) y permítelas.';
+ if(!NET.on)return 'Inicia sesión para activarlos.';
+ return pushOn()?'Te llegan mensajes, llamadas, me gusta, comentarios y corazones aunque cierres Burbuja.':'Actívalos para enterarte de mensajes, llamadas y me gusta aunque Burbuja esté cerrada.'}
+function pushBlock(){const on=pushOn();return `<span class="lb">Avisos con Burbuja cerrada</span><div class="acrow"><span class="vbad nbig">${ic('bell')}</span><div style="flex:1"><b>${on?'Activados en este dispositivo':'Desactivados en este dispositivo'}</b><small class="muted">${esc(pushState())}</small></div></div>
+ <div class="upl">${on?`<button class="btn s" data-act="pushtest">${ic('bell')}Enviarme un aviso de prueba</button><button class="btn gh s" data-act="pushoff">${ic('mute')}Desactivar</button>`:pushSup()&&Notification.permission!=='denied'?`<button class="btn g s" data-act="pushon">${ic('bell')}Activar avisos con la app cerrada</button>`:''}</div>${on?'<p class="muted esm">Para probarlo: toca «Enviarme un aviso de prueba» y cierra Burbuja enseguida.</p>':''}`}
+function renderSetApp(){const b=$('#pushblk');if(b)b.innerHTML=pushBlock();if(S.view==='home'){const c=$('.pushcard');if(c&&pushOn())c.remove()}}
+function pushCard(){if(!NET.on||!NET.A.fn||!pushSup()||pushOn()||S.set.pushAsk||Notification.permission==='denied')return '';
+ return `<div class="card pushcard"><span class="pushic">🔔</span><div style="flex:1;min-width:0"><h3>Entérate aunque cierres Burbuja</h3><p>Te avisaremos de mensajes, llamadas y me gusta con la app cerrada.</p><div class="row" style="gap:8px;margin-top:8px"><button class="btn g s" data-act="pushon">Activar avisos</button><button class="btn gh s" data-act="pushask">Ahora no</button></div></div></div>`}
+/* cada vez que entras con tu cuenta y no tienes los avisos activados, te lo pregunta */
+function pushAskLogin(tries){tries=tries||0;if(!NET.on||!NET.A.fn||pushOn())return;const k='burbujaPushAsk-'+NET.uid;if(sessionStorage.getItem(k))return;
+ const busy=document.querySelector('#shade.open,#auth.open,#call.open,#ringov,#story.open,#cam,#game.open,#edt.open');if(busy){if(tries<30)setTimeout(()=>pushAskLogin(tries+1),2000);return}
+ sessionStorage.setItem(k,'1');const ios=isIOS&&!isStandalone(),denied=pushSup()&&Notification.permission==='denied';
+ sheet('Notificaciones',`<div class="pushask"><span class="pushic big">🔔</span><h3>¿Quieres activar las notificaciones?</h3><p>${ios?'Para recibir avisos en el iPhone con Burbuja cerrada, primero instálala: toca <b>Compartir</b> → <b>«Añadir a pantalla de inicio»</b> y ábrela desde su icono. Después podrás activarlas aquí.':denied?'Ahora mismo las notificaciones están bloqueadas para esta web. Toca el candado junto a la dirección (o los ajustes del móvil), permítelas y vuelve a entrar.':'Te avisaremos de mensajes, llamadas, me gusta, comentarios y corazones aunque tengas Burbuja cerrada.'}</p>
+ <div class="row" style="gap:8px;margin-top:12px">${ios||denied||!pushSup()?`<button class="btn g w" data-act="closesheet">Entendido</button>`:`<button class="btn gh w" data-act="pushno">Ahora no</button><button class="btn g w" data-act="pushyes">${ic('bell')}Sí, activar</button>`}</div>
+ <p class="muted esm" style="margin-top:10px">Siempre puedes cambiarlo en Ajustes → Notificaciones.</p></div>`)}
+function pushAct(a){if(a==='pushyes'){closeSheet();pushEnable(false).then(ok=>{if(ok&&S.view==='home')render(true)});return true}
+ if(a==='pushno'){closeSheet();toast('Vale. Puedes activarlas cuando quieras en Ajustes');return true}
+if(a==='pushon'){pushEnable(false).then(ok=>{if(ok&&S.view==='home')render(true)});return true}
+ if(a==='pushoff'){pushDisable(false);return true}
+ if(a==='pushtest'){if(!NET.A.fn)return true;toast('Enviando… cierra Burbuja para verlo fuera');setTimeout(()=>NET.A.fn('push',{a:'test'}).then(r=>{if(!r||!r.sent)toast('No se encontró este dispositivo; vuelve a activar los avisos',0)}).catch(e=>toast('Error: '+(e.message||e),0)),3000);return true}
+ if(a==='pushask'){S.set.pushAsk=1;save();const c=$('.pushcard');if(c)c.remove();return true}
+ return false}
+
 /* ---------- 👥 gestión de grupos ---------- */
 const gIsMe=u=>u==='yo'||(NET.uid&&u===NET.uid);
 function gAdmin(k,u){const g=S.groups[k];if(!g)return false;u=u||'yo';if(!g.remote)return gIsMe(u);const id=gIsMe(u)?NET.uid:u;return g.by===id||(g.admins||[]).includes(id)}
@@ -3064,7 +3109,7 @@ function vHome(){
   return `<button class="stc ${seen?'seen':'new'}" data-act="story" data-u="${g.u}" aria-label="Historias de ${esc(g.u==='yo'?'ti':info(g.u).name)}"><span class="stpv">${storyThumb(last)}</span><span class="ring stav ${seen?'seen':''}">${av(g.u,'s',{noframe:1})}</span>${g.a.length>1?`<span class="stcnt">${g.a.length}</span>`:''}${nu&&g.u!=='yo'?'<span class="stdot"></span>':''}<span class="stn">${g.u==='yo'?'Tu historia':esc(first(g.u))}</span></button>`}).join('')}</div></div>`;
  const daily=canDaily()?`<div class="card daily"><span class="pearl big"></span><div style="flex:1"><h3>Recompensa diaria</h3><p>Recoge 25 perlas para la tienda.</p></div><button class="btn g s" data-act="daily">Recoger</button></div>`:'';
  const feed=S.posts.filter(p=>!S.hidden[p.id]&&(S.feed==='todos'||p.u==='yo'||S.follow[p.u])).sort((a,b)=>b.t-a.t);
- return st+`<div class="chips"><button class="chip ${S.feed==='todos'?'on':''}" data-act="feed" data-v="todos">Para ti</button><button class="chip ${S.feed==='sig'?'on':''}" data-act="feed" data-v="sig">Siguiendo</button></div>`+installCard()+daily+
+ return st+`<div class="chips"><button class="chip ${S.feed==='todos'?'on':''}" data-act="feed" data-v="todos">Para ti</button><button class="chip ${S.feed==='sig'?'on':''}" data-act="feed" data-v="sig">Siguiendo</button></div>`+installCard()+pushCard()+daily+
   (feed.length?feed.map((p,i)=>postHTML(p)+(i===1?suggHTML():'')).join(''):'<p class="empty">Aún no sigues a nadie que haya publicado. Mira en Explorar.</p>');
 }
 
@@ -3676,6 +3721,7 @@ function supaAPI(cfg){let sb=null;const W=(r)=>{if(r.error)throw r.error;return 
   async logout(){await sb.auth.signOut();Object.values(chans).forEach(c=>{try{sb.removeChannel(c)}catch(e){}});for(const k in chans)delete chans[k]},
   async changeEmail(email){const r=await sb.auth.updateUser({email});if(r.error)throw r.error},
   async sel(t,o){return W(await q(t,o))||[]},
+  async fn(name,body){const r=await sb.functions.invoke(name,{body});if(r.error){let m=r.error.message;try{const j=await r.error.context.json();m=j.error||m}catch(e){}throw new Error(m)}return r.data},
   async count(t,o){const r=await q(t,{...o,count:true});if(r.error)throw r.error;return r.count||0},
   async ins(t,row){return W(await sb.from(t).insert(row))},
   async upd(t,patch,eq){let x=sb.from(t).update(patch);for(const k in eq)x=x.eq(k,eq[k]);return W(await x)},
@@ -3726,6 +3772,7 @@ Object.assign(NET,{A:null,cid:{},key:{},mem:{},lr:{},upc:{},profT:0,lastProf:'',
   NET.on=true;NET.applyMe(me);authClose();
   if(!S.netInit){S.netInit=1;S.posts=[];S.stories=[];S.notifs=S.notifs.filter(n=>n.k==='sys')}
   await Promise.allSettled([NET.A.sel('profiles',{order:['updated_at',false],limit:24}).then(r=>r.filter(x=>x.id!==NET.uid).forEach(NET.putProfile)),NET.loadFollows(),NET.loadChats(),NET.loadFeed(),NET.loadStories(),NET.loadNotifs(),NET.loadCommunity(),NET.pullData()]);
+  setTimeout(()=>{if(pushOn())pushEnable(true);else pushAskLogin()},4000);if(S.view==='home')setTimeout(()=>render(true),1500);
   NET.watch();NET.A.presence(NET.uid,ids=>{Object.keys(CT).forEach(k=>{if(!isBot(k))CT[k].on=ids.includes(k)?1:0});refreshLists();if(open)renderChat()});
   NET.A.chan('u:'+NET.uid,NET.onSig);save();render(true);refreshLists();if(!S.onb)setTimeout(onboard,500)},
  applyMe(p){S.me.name=p.name||S.me.name;S.me.user=p.username;S.me.bio=p.bio??S.me.bio;S.me.status=p.status??S.me.status;if(p.h!=null)S.me.h=p.h;if(p.frame!=null)S.me.frame=p.frame;
@@ -3763,7 +3810,7 @@ Object.assign(NET,{A:null,cid:{},key:{},mem:{},lr:{},upc:{},profT:0,lastProf:'',
  async createGroup(name,h,members){const id=uuid();await NET.A.ins('chats',{id,is_group:true,name,h,created_by:NET.uid});
   await NET.A.ins('chat_members',[NET.uid,...members].map(u=>({chat_id:id,user_id:u})));NET.cid[id]=id;NET.key[id]=id;NET.mem[id]=members;NET.lr[id]={};S.groups[id]={name,h,members,remote:1,by:NET.uid,admins:[],allowAdd:false,photo:'',descr:''};NET.loadProfiles(members.filter(u=>!CT[u])).catch(()=>{});return id},
  async sendMsg(k,m){m.pend=1;try{const cid=NET.cid[k]||await NET.ensureDM(k);const o=msgToW(m);if(o.stk&&/^(cu_|cm_)/.test(o.stk)){o.stu=stkUrl(o.stk)}if(o.x){const em=emoMap(o.x);if(em)o.emo=em}
-   await netMedia(o,m.id);await NET.A.ins('messages',{id:m.id,chat_id:cid,sender:NET.uid,body:o});delete m.pend;m.r=1;NET.applyRead(cid);['img','vid','poster','aud'].forEach(x=>{if(o[x]&&isLocalRef(m[x])){m[x]=o[x]}});save();if(open===k)renderChat();refreshLists()}
+   await netMedia(o,m.id);await NET.A.ins('messages',{id:m.id,chat_id:cid,sender:NET.uid,body:o});pushSend({a:'msg',id:m.id,text:msgPreview(m,k)});delete m.pend;m.r=1;NET.applyRead(cid);['img','vid','poster','aud'].forEach(x=>{if(o[x]&&isLocalRef(m[x])){m[x]=o[x]}});save();if(open===k)renderChat();refreshLists()}
   catch(e){delete m.pend;m.err=1;toast('No se pudo enviar: '+(e.message||e),0);if(open===k)renderChat()}},
  async updMsg(k,m){if(!NET.isRemote(k))return;try{const o=msgToW(m);await netMedia(o,m.id);await NET.A.upd('messages',{body:o},{id:m.id})}catch(e){toast('No se pudo actualizar el mensaje',0)}},
  markRead(k){const cid=NET.cid[k];if(!cid||!NET.on)return;const t=Date.now();NET.lr[cid][NET.uid]=t;clearTimeout(NET['mr'+cid]);NET['mr'+cid]=setTimeout(()=>NET.A.upd('chat_members',{last_read:isoT(t)},{chat_id:cid,user_id:NET.uid}).catch(()=>{}),600)},
@@ -3801,7 +3848,7 @@ Object.assign(NET,{A:null,cid:{},key:{},mem:{},lr:{},upc:{},profT:0,lastProf:'',
  async comment(id,x){const p=S.posts.find(q=>q.id===id);try{const cid=nid('c')+Math.random().toString(36).slice(2,6);await NET.A.ins('comments',{id:cid,post_id:id,user_id:NET.uid,text:x});const c=p&&p.com.find(c=>c.u==='yo'&&c.x===x&&!c.cid);if(c)c.cid=cid;if(p&&p.u!=='yo')NET.notify(p.u,'com',{post_id:id,text:x.slice(0,120)})}catch(e){toast('No se pudo comentar',0)}},
  async vote(id,i){try{await NET.A.ups('poll_votes',{post_id:id,user_id:NET.uid,opt:i},'post_id,user_id')}catch(e){console.warn(e)}},
  async follow(uid,on){try{if(on){await NET.A.ins('follows',{follower:NET.uid,followee:uid});NET.notify(uid,'follow',{})}else await NET.A.del('follows',{follower:NET.uid,followee:uid});if(CT[uid])CT[uid].fol=Math.max(0,(CT[uid].fol||0)+(on?1:-1))}catch(e){if(String(e.code)!=='23505')toast('No se pudo seguir',0)}},
- notify(to,kind,o){if(!to||to==='yo'||isBot(to))return;NET.A.ins('notifications',{id:uuid(),user_id:to,from_user:NET.uid,kind,post_id:o.post_id||null,text:o.text||null}).catch(()=>{})},
+ notify(to,kind,o){if(!to||to==='yo'||isBot(to))return;const id=uuid();NET.A.ins('notifications',{id,user_id:to,from_user:NET.uid,kind,post_id:o.post_id||null,text:o.text||null}).then(()=>pushSend({a:'notif',id,kind,text:ntxt({k:kind,x:o.text||''})})).catch(()=>{})},
  async loadNotifs(){const rows=await NET.A.sel('notifications',{eq:{user_id:NET.uid},order:['created_at',false],limit:60});await NET.loadProfiles(rows.map(r=>r.from_user));
   S.notifs=[...rows.map(NET.rowNotif),...S.notifs.filter(n=>!n.rid&&!n.u)].sort((a,b)=>b.t-a.t).slice(0,120)},
  rowNotif(r){return {k:r.kind,u:loc(r.from_user),pid:r.post_id||undefined,x:r.text||undefined,t:tms(r.created_at),read:r.read?1:0,rid:r.id}},
@@ -3841,7 +3888,7 @@ Object.assign(NET,{A:null,cid:{},key:{},mem:{},lr:{},upc:{},profT:0,lastProf:'',
   notifications:{INSERT:async r=>{if(r.user_id!==me)return;await NET.loadProfiles([r.from_user]);const n=NET.rowNotif(r);S.notifs.unshift(n);if(HEARTP[n.k]){const w=heartAward(n);if(w){S.pearls=S.pearls;renderTop();snd('coin')}if(n.k==='slike'&&$('#story.open')&&sList[si]&&sList[si].id===n.pid){const hc=$('#story .shc');if(hc)hc.textContent=heartsOf('slike',n.pid)}}else if(n.pid)NET.refreshPost(n.pid).catch(()=>{});notifPop(n.u,info(n.u).name,ntxt(n),()=>go('notifs'));snd('pop');renderTop();if(S.view==='notifs')render(true);save()}},
   profiles:{UPDATE:r=>{if(r.id===me)return;if(CT[r.id]){NET.putProfile(r);refreshLists();if(S.view==='user'&&S.arg===r.id)render(true)}},INSERT:r=>{}},
   stickers:{INSERT:()=>NET.loadCommunity(),UPDATE:()=>NET.loadCommunity(),DELETE:()=>NET.loadCommunity()}})},
- async logout(){secAsked=false;try{rtcStop(true)}catch(e){}try{await NET.A.logout()}catch(e){}NET.on=false;NET.uid=null;for(const o of [NET.cid,NET.key,NET.mem,NET.lr])for(const k in o)delete o[k];
+ async logout(){secAsked=false;try{sessionStorage.removeItem('burbujaPushAsk-'+NET.uid)}catch(e){}try{if(pushOn())await pushDisable(true)}catch(e){}try{rtcStop(true)}catch(e){}try{await NET.A.logout()}catch(e){}NET.on=false;NET.uid=null;for(const o of [NET.cid,NET.key,NET.mem,NET.lr])for(const k in o)delete o[k];
   Object.keys(S.chats).forEach(k=>{if(!isBot(k)&&!(S.groups[k]&&!S.groups[k].remote))delete S.chats[k]});Object.keys(S.groups).forEach(g=>{if(S.groups[g].remote)delete S.groups[g]});Object.keys(CT).forEach(k=>{if(!isBot(k)){delete CT[k];delete CHP[k]}});
   S.posts=[];S.stories=[];S.notifs=[];S.acct=null;S.netInit=0;save();render();refreshLists();authOpen()}
 });
@@ -3863,7 +3910,7 @@ async function rtcStart(uid,video){RTC.peer=uid;const inc=RTC.inc;RTC.ls=await r
  const pc=RTC.pc=rtcPC(uid);if(RTC.ls)RTC.ls.getTracks().forEach(t=>pc.addTrack(t,RTC.ls));
  if(inc){RTC.inc=null;RTC.id=inc.id;await pc.setRemoteDescription(inc.sdp);RTC.iceQ.splice(0).forEach(c=>pc.addIceCandidate(c).catch(()=>{}));const ans=await pc.createAnswer();await pc.setLocalDescription(ans);NET.sig(uid,{t:'answer',id:RTC.id,sdp:pc.localDescription.toJSON?pc.localDescription.toJSON():pc.localDescription});$('#cstat').textContent='Conectando…'}
  else{RTC.id=nid('call');const off=await pc.createOffer();await pc.setLocalDescription(off);NET.sig(uid,{t:'call',id:RTC.id,video:!!video,sdp:pc.localDescription.toJSON?pc.localDescription.toJSON():pc.localDescription});
-  RTC.caller=true;ringStart('out');
+  RTC.caller=true;ringStart('out');pushSend({a:'call',to:uid,video:!!video});clearInterval(RTC.rsT);RTC.rsT=setInterval(()=>{if(!call||call.on||!RTC.pc||!RTC.id){clearInterval(RTC.rsT);return}NET.sig(uid,{t:'call',id:RTC.id,video:!!video,sdp:sdJ(RTC.pc.localDescription)})},3000);
   call.to=setTimeout(()=>{if(call&&!call.on){toast(`${info(uid).name} no contesta`);NET.sig(uid,{t:'hangup',id:RTC.id});hangup()}},35000)}}
 function rtcStop(silent){ringStop();if(RTC.fx){RTC.fx.stop();RTC.fx=null}RTC.caller=false;RTC.rst=0;if(RTC.peer&&!silent&&RTC.id)NET.sig(RTC.peer,{t:'hangup',id:RTC.id});try{RTC.pc&&RTC.pc.close()}catch(e){}if(RTC.ls)RTC.ls.getTracks().forEach(t=>t.stop());clearInterval(RTC.lvT);RTC.pc=RTC.ls=RTC.rs=RTC.peer=null;RTC.id=null;RTC.iceQ=[];const r=$('#rvid');if(r)r.remove()}
 /* ---------- 📞 llamadas: tono, filtros en vídeo, cambiar de cámara y reconexión ---------- */
@@ -3936,7 +3983,7 @@ async function grStart(cid,video){GR.g=cid;GR.video=!!video;GR.peers={};GR.an={}
  if(RTC.ls)grMeter('yo',RTC.ls);
  if(inc){RTC.ginc=null;GR.id=inc.id;GR.joined=true;grMembers().forEach(u=>NET.sig(u,{t:'gjoin',id:GR.id,g:cid}));$('#cstat').textContent='Conectando…';
   call.to=setTimeout(()=>{if(call&&call.grp&&!Object.keys(GR.peers).length){toast('La llamada ya había terminado');hangup('solo')}},15000)}
- else{GR.id=nid('gcall');GR.joined=true;ringStart('out');grMembers().forEach(u=>NET.sig(u,{t:'gring',id:GR.id,g:cid,video:!!video}));
+ else{GR.id=nid('gcall');GR.joined=true;ringStart('out');pushSend({a:'call',chat:cid,video:!!video,gname:info(cid).name});clearInterval(GR.rsT);GR.rsT=setInterval(()=>{if(!call||!call.grp||!GR.id||Object.keys(GR.peers).length){clearInterval(GR.rsT);return}grMembers().forEach(u=>NET.sig(u,{t:'gring',id:GR.id,g:cid,video:!!video}))},4000);grMembers().forEach(u=>NET.sig(u,{t:'gring',id:GR.id,g:cid,video:!!video}));
   call.to=setTimeout(()=>{if(call&&call.grp&&!Object.keys(GR.peers).length){toast('Nadie del grupo ha contestado');hangup('solo')}},40000)}
  grStat()}
 function grStop(){ringStop();if(RTC.fx){RTC.fx.stop();RTC.fx=null}const ids=Object.keys(GR.peers);if(GR.id){ids.forEach(u=>NET.sig(u,{t:'gleave',id:GR.id}));if(!ids.length)grMembers().forEach(u=>NET.sig(u,{t:'gend',id:GR.id}))}
@@ -3947,9 +3994,9 @@ function gringShow(p){RTC.ginc={id:p.id,g:p.g,from:p.from,video:p.video};const o
  $('#app').appendChild(o);ringStart('in',info(p.g).name);
  setTimeout(()=>{if(RTC.ginc&&RTC.ginc.id===p.id)gringEnd(false,true)},40000)}
 function gringEnd(ok,missed){clearInterval(RTC.ring);ringStop();const o=$('#ringov');if(o)o.remove();const inc=RTC.ginc;if(!inc)return;
- if(ok){if(!S.chats[inc.g])S.chats[inc.g]=[];startCall(inc.g,inc.video)}else{RTC.ginc=null;pushMsg(inc.g,{f:inc.from,sys:1,call:1,x:missed?'Llamada de grupo perdida':'Has rechazado la llamada de grupo'});refreshLists()}}
+ if(ok){if(!S.chats[inc.g])S.chats[inc.g]=[];startCall(inc.g,inc.video)}else{(RTC.gdecl=RTC.gdecl||new Set()).add(inc.id);RTC.ginc=null;pushMsg(inc.g,{f:inc.from,sys:1,call:1,x:missed?'Llamada de grupo perdida':'Has rechazado la llamada de grupo'});refreshLists()}}
 async function grSig(p){const from=p.from;
- if(p.t==='gring'){if(call||RTC.inc||RTC.ginc)return true;if(!S.groups[p.g])try{await NET.loadChat(p.g)}catch(e){}if(!S.groups[p.g])return true;if(!CT[from])try{await NET.loadProfiles([from])}catch(e){}gringShow(p);return true}
+ if(p.t==='gring'){if(call||RTC.inc||RTC.ginc||(RTC.gdecl&&RTC.gdecl.has(p.id)))return true;if(!S.groups[p.g])try{await NET.loadChat(p.g)}catch(e){}if(!S.groups[p.g])return true;if(!CT[from])try{await NET.loadProfiles([from])}catch(e){}gringShow(p);return true}
  if(p.t==='gend'){if(RTC.ginc&&RTC.ginc.id===p.id){clearInterval(RTC.ring);ringStop();const o=$('#ringov');if(o)o.remove();pushMsg(RTC.ginc.g,{f:from,sys:1,call:1,x:'Llamada de grupo perdida'});RTC.ginc=null;refreshLists()}return true}
  if(p.t==='gjoin'){if(call&&call.grp&&GR.id===p.id&&GR.joined){const P=grPeer(from);if(P.pc.signalingState==='stable'&&!P.pc.remoteDescription){const off=await P.pc.createOffer();await P.pc.setLocalDescription(off);NET.sig(from,{t:'goffer',id:GR.id,sdp:sdJ(P.pc.localDescription)})}}return true}
  if(p.t==='goffer'){if(!(call&&call.grp&&GR.id===p.id))return true;const P=grPeer(from);
@@ -3965,9 +4012,9 @@ function ringShow(p){RTC.inc={id:p.id,sdp:p.sdp,from:p.from,video:p.video};const
  $('#app').appendChild(o);ringStart('in',info(p.from).name);sysMsg(p.from,p.from,info(p.from).name,p.video?'Videollamada entrante':'Llamada entrante');
  setTimeout(()=>{if(RTC.inc&&RTC.inc.id===p.id)ringEnd(false,true)},35000)}
 function ringEnd(ok,missed){clearInterval(RTC.ring);ringStop();const o=$('#ringov');if(o)o.remove();const inc=RTC.inc;if(!inc)return;
- if(ok){if(!S.chats[inc.from])S.chats[inc.from]=S.chats[inc.from]||[];startCall(inc.from,inc.video)}else{RTC.inc=null;NET.sig(inc.from,{t:missed?'missed':'reject',id:inc.id});pushMsg(inc.from,{f:inc.from,sys:1,call:1,x:missed?'Llamada perdida':'Llamada rechazada'});refreshLists()}}
+ if(ok){if(!S.chats[inc.from])S.chats[inc.from]=S.chats[inc.from]||[];startCall(inc.from,inc.video)}else{RTC.declined=inc.id;RTC.inc=null;NET.sig(inc.from,{t:missed?'missed':'reject',id:inc.id});pushMsg(inc.from,{f:inc.from,sys:1,call:1,x:missed?'Llamada perdida':'Llamada rechazada'});refreshLists()}}
 async function rtcSig(p){const from=p.from;if(/^g/.test(p.t)||p.t==='react'&&call&&call.grp){if(await grSig(p))return}
- if(p.t==='call'){if(call||RTC.inc||S.meta[from]?.blk){NET.sig(from,{t:'busy',id:p.id});return}if(!CT[from])await NET.loadProfiles([from]);ringShow(p);return}
+ if(p.t==='call'){if(RTC.inc&&RTC.inc.id===p.id){RTC.inc.sdp=p.sdp;return}if(call&&RTC.id===p.id)return;if(RTC.declined===p.id)return;if(call||RTC.inc||S.meta[from]?.blk){NET.sig(from,{t:'busy',id:p.id});return}if(!CT[from])await NET.loadProfiles([from]);ringShow(p);return}
  if(p.t==='ice'){const c=p.c;if(RTC.pc&&RTC.pc.remoteDescription)RTC.pc.addIceCandidate(c).catch(()=>{});else RTC.iceQ.push(c);return}
  if(p.id&&RTC.id&&p.id!==RTC.id&&!(RTC.inc&&RTC.inc.id===p.id))return;
  if(p.t==='reoffer'&&RTC.pc){try{await RTC.pc.setRemoteDescription(p.sdp);const a=await RTC.pc.createAnswer();await RTC.pc.setLocalDescription(a);NET.sig(from,{t:'answer',id:RTC.id,sdp:sdJ(RTC.pc.localDescription)})}catch(e){}return}
@@ -4230,10 +4277,11 @@ function badgeSync(){const n=unreadN();if(n===badgeSync.n)return;badgeSync.n=n;
  try{if(n&&navigator.setAppBadge)navigator.setAppBadge(n);else if(navigator.clearAppBadge)navigator.clearAppBadge()}catch(e){}document.title=(n?`(${n}) `:'')+'Burbuja · red social'}
 setInterval(badgeSync,2500);
 if('serviceWorker' in navigator&&!IN_CLAUDE&&/^https?:$/.test(location.protocol)){navigator.serviceWorker.register('sw.js').then(r=>{SWR=r}).catch(()=>{});
- navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.openChat){if(S.view!=='chats')go('chats');openChat(e.data.openChat)}})}
+ navigator.serviceWorker.addEventListener('message',e=>{const d=e.data||{};if(d.openChat){deepOpen(d.openChat)}else if(d.goView==='notifs')go('notifs');else if(d.pushRenew&&pushOn())pushEnable(true)})}
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;if(['settings','home','profile'].includes(S.view))render(true)});
 window.addEventListener('appinstalled',()=>{instEv=null;toast('¡Burbuja instalada!')});
-setTimeout(()=>{const m=/#chat=([^&]+)/.exec(location.hash);if(m&&S.chats[decodeURIComponent(m[1])]){go('chats');openChat(decodeURIComponent(m[1]))}},2500);
+function deepOpen(k,tries){tries=tries||0;if(S.chats[k]||S.groups[k]||CT[k]){if(!S.chats[k])S.chats[k]=[];if(S.view!=='chats')go('chats');openChat(k);return}if(tries<20)setTimeout(()=>deepOpen(k,tries+1),700)}
+setTimeout(()=>{const m=/#chat=([^&]+)/.exec(location.hash);if(m){deepOpen(decodeURIComponent(m[1]));history.replaceState(null,'',location.pathname)}else if(location.hash==='#notifs'){go('notifs');history.replaceState(null,'',location.pathname)}},1500);
 function nState(){if(!NSUP())return isIOS&&!isStandalone()?'ios':'nosup';const p=Notification.permission;return p==='granted'?(S.set.sysn?'on':'off'):p==='denied'?'denied':'ask'}
 function aiSecHTML(){const avail=!!SAMPLE;return `<div class="setsec" id="s-ia"><h3>${ic('sparkle')}Amigos que responden</h3>
  <button class="tgl" role="switch" aria-checked="${S.set.ai!==false}" data-act="aiset"><span>Respuestas inteligentes con Claude</span><i class="switch"></i></button>
@@ -4251,6 +4299,7 @@ function appSecHTML(){const st=nState(),inst=isStandalone();
  <div class="acrow"><span class="vbad nbig">${ic('bell')}</span><div style="flex:1"><b>Notificaciones de mensajes</b><small class="muted">${msg}</small></div></div>
  <div class="upl">${st==='on'?`<button class="btn gh s" data-act="sysn" data-v="off">${ic('mute')}Desactivar</button><button class="btn s" data-act="ntest">${ic('bell')}Probar</button>`:st==='off'||st==='ask'?`<button class="btn g s" data-act="sysn" data-v="on">${ic('bell')}Activar notificaciones</button>`:''}</div>
  ${st==='on'?'<p class="muted esm">Al tocar «Probar», cambia de ventana o de app: en 5 segundos te escribirá un amigo.</p>':''}
+ <div id="pushblk">${pushBlock()}</div>
  <span class="lb">Instalar Burbuja</span>
  ${inst?'<p class="muted esm">Ya estás usando Burbuja instalada. ¡Genial!</p>':`<div class="upl"><button class="btn g s" data-act="install">${ic('plus')}${instEv?'Instalar en este dispositivo':'Cómo descargar la app'}</button></div>`}
  <p class="muted esm">Los avisos llegan mientras Burbuja está abierta o en segundo plano. Con la app cerrada del todo haría falta un servidor de notificaciones.</p>
@@ -4761,6 +4810,7 @@ document.addEventListener('click',e=>{
  if(a[0]==='g'&&a[1]!=='o'&&gAct(a,b))return;
  if(a==='permask'){permAsk(v);return}
  if(a==='musx'){musAct(v,b);return}
+ if(a.startsWith('push')&&pushAct(a))return;
  if(a.startsWith('song')&&songAct(a,b))return;
  if(a==='tab'){if(v==='create'&&b.dataset.m)S.draft.mode=b.dataset.m;if(open)closeChat();go(v)}
  else if(a==='go'){if(open&&v!=='shop'&&v!=='settings'){} if(open)closeChat();go(v,b.dataset.a||null)}
