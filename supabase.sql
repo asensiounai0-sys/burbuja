@@ -253,3 +253,54 @@ as $$
 $$;
 revoke all on function public.login_email(text, text) from public;
 grant execute on function public.login_email(text, text) to anon, authenticated;
+
+-- Burbuja: recuperar la contraseña con una palabra secreta (sin correos).
+create table if not exists public.recovery (
+  user_id    uuid primary key references auth.users(id) on delete cascade,
+  word_hash  text not null,
+  updated_at timestamptz default now()
+);
+alter table public.recovery enable row level security;  -- sin políticas: nadie puede leerla directamente
+
+create or replace function public.set_recovery(word text) returns void
+language plpgsql security definer set search_path = public, extensions as $$
+begin
+  if auth.uid() is null then raise exception 'not logged in'; end if;
+  if length(trim(coalesce(word, ''))) < 4 then raise exception 'short word'; end if;
+  insert into public.recovery(user_id, word_hash, updated_at)
+  values (auth.uid(), extensions.crypt(lower(trim(word)), extensions.gen_salt('bf')), now())
+  on conflict (user_id) do update set word_hash = excluded.word_hash, updated_at = now();
+end $$;
+
+create or replace function public.has_recovery() returns boolean
+language sql security definer set search_path = public as $$
+  select exists(select 1 from public.recovery where user_id = auth.uid());
+$$;
+
+create or replace function public.reset_password(ident text, word text, newpw text) returns boolean
+language plpgsql security definer set search_path = public, extensions, auth as $$
+declare target uuid;
+begin
+  if length(coalesce(newpw, '')) < 6 then return false; end if;
+  select au.id into target
+  from auth.users au left join public.profiles p on p.id = au.id
+  where (position('@' in ident) > 0 and lower(au.email) = lower(trim(ident)))
+     or p.username = lower(trim(ident))
+  limit 1;
+  if target is null then return false; end if;
+  if not exists (select 1 from public.recovery r
+                 where r.user_id = target
+                   and r.word_hash = extensions.crypt(lower(trim(word)), r.word_hash)) then
+    return false;
+  end if;
+  update auth.users set encrypted_password = extensions.crypt(newpw, extensions.gen_salt('bf')), updated_at = now()
+  where id = target;
+  return true;
+end $$;
+
+revoke all on function public.set_recovery(text) from public;
+grant execute on function public.set_recovery(text) to authenticated;
+revoke all on function public.has_recovery() from public;
+grant execute on function public.has_recovery() to authenticated;
+revoke all on function public.reset_password(text, text, text) from public;
+grant execute on function public.reset_password(text, text, text) to anon, authenticated;
