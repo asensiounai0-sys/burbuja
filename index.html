@@ -2186,7 +2186,7 @@ const NEWDRAFT=()=>({song:null,vid:'',poster:'',dur:0,mode:'post',kind:'scene',s
 const DEF=()=>{const n=Date.now();const P=(id,u,o,ago)=>({id,u,kind:'scene',sc:'colinas',h:195,img:'',filter:'normal',sticker:'',txt:'',bg:0,cap:'',place:'',likes:20,liked:false,saved:false,com:[],t:n-ago,...o});
  const m=(f,x,ago,o={})=>({id:nid('m'),f,x,t:n-ago,...o});
  return{v:2,me:{avMode:'personaje',name:'Tu nombre',user:'tu_usuario',bio:'Cielos azules, burbujas y buena onda.',status:'Disponible',h:190,shape:'circ',frame:'',icon:'',banner:'colinas',photo:'',pron:'',loc:'',link:'',song:'',bannerImg:'',bgImg:'',decor:[{s:'estrella',x:80,y:16}],cols:'3',gshape:'cuadrado',pinned:'',accent:''},
- set:{theme:'cielo',mode:'auto',wall:'nubes',chatWall:'cristal',myBub:'verde',bubShape:'redonda',cursor:'normal',curC:'#1eaee6',ui:'',trail:'ninguno',tapFx:true,font:'Nunito',fs:16,gl:62,anim:true,float:'burbujas',qty:16,sound:true,ticks:true,life:true,online:true,petShow:true,chatChars:true,haptics:true,c1:'#1eaee6',cbg1:'#62c6f2',cbg2:'#dff8ff',wallImg:'',wallBlur:0,wallDim:10,chatImg:'',chatDim:55,bubC:'#ffb6d6',bubR:18,bubGloss:true,cfs:15,tb:'cristal',cs:'cristal',rd:'redondo',dn:'normal',appName:'Burbu-JA',heart:'#ff4f8b',fspd:10,fsz:10,fa:true,glow:false,sheen:true},
+ set:{theme:'cielo',mode:'auto',wall:'nubes',chatWall:'cristal',myBub:'verde',bubShape:'redonda',cursor:'flecha',curC:'#1eaee6',ui:'',trail:'ninguno',tapFx:true,font:'Nunito',fs:16,gl:62,anim:true,float:'burbujas',qty:16,sound:true,ticks:true,life:true,online:true,petShow:true,chatChars:true,haptics:true,c1:'#1eaee6',cbg1:'#62c6f2',cbg2:'#dff8ff',wallImg:'',wallBlur:0,wallDim:10,chatImg:'',chatDim:55,bubC:'#ffb6d6',bubR:18,bubGloss:true,cfs:15,tb:'cristal',cs:'cristal',rd:'redondo',dn:'normal',appName:'Burbu-JA',heart:'#ff4f8b',fspd:10,fsz:10,fa:true,glow:false,sheen:true},
  pearls:150,owned:{},lastDaily:0,stats:{},ach:{},fol:0,
  follow:{lucia:1,iker:1,marta:1,noa:1},hidden:{},
  posts:[P('p1','lucia',{sc:'mar',h:192,filter:'aero',sticker:'pez',cap:'Agua tan clara que se ven hasta los peces #mar #verano',place:'Cala Azul',likes:128,com:[{u:'iker',x:'¡Qué pasada de agua!'},{u:'marta',x:'Llévame la próxima vez'}]},25*M),
@@ -5138,7 +5138,7 @@ function islaDraw(now){const cv=$('#islcv');if(!cv)return;const rc=cv.getBoundin
  if(ev){if(IEV[ev.type].draw)IEV[ev.type].draw(c,ev,evI,el,t);iEvFx(c,ev,el,t,cam,W,H)}
  if(ISL.edit){c.save();const lw=2/z;for(let ty=y0;ty<y1;ty++)for(let tx=x0;tx<x1;tx++){if(!iCanEdit(tx,ty))continue;c.strokeStyle='rgba(255,255,255,.35)';c.lineWidth=lw;c.strokeRect(tx*IST,ty*IST,IST,IST)}const h=ISL.hover;if(h){const ok=ISL.edit.tool==='del'?(()=>{const q=iDelTarget(h.tx,h.ty);return q&&q.t!=='other'})():iCanEdit(h.tx,h.ty,ISL.edit.tool==='ob');c.fillStyle=ok?'rgba(30,174,230,.35)':'rgba(255,60,80,.35)';c.fillRect(h.tx*IST,h.ty*IST,IST,IST)}
   const f=ISL.flash;if(f&&now-f.t<600){c.strokeStyle=`rgba(255,255,255,${1-(now-f.t)/600})`;c.lineWidth=6/z;c.strokeRect(f.tx*IST-4,f.ty*IST-4,IST+8,IST+8)}c.restore()}
- c.setTransform(D,0,0,D,0,0);if(inight(T)){c.fillStyle='rgba(20,30,90,.34)';c.fillRect(0,0,rc.width,rc.height)}if(ev&&IEV[ev.type].screen)try{IEV[ev.type].screen(c,ev,evI,el,t,rc.width,rc.height)}catch(e){}
+ c.setTransform(D,0,0,D,0,0);if(inight(T)){c.fillStyle='rgba(20,30,90,.34)';c.fillRect(0,0,rc.width,rc.height)}if(ev&&IEV[ev.type].screen)try{IEV[ev.type].screen(c,ev,evI,el,t,rc.width,rc.height)}catch(e){}try{iCurSim();iCurDraw(c)}catch(e){}
  if(ISL.mm)islaMinimap(T);if(now-(ISL.uiT||0)>1000){ISL.uiT=now;islaHud(T);if(ISL.sel)islaPanel(true)}}
 /* ----- interfaz ----- */
 function islaHud(T){const p=$('#ilpts');if(p){const P=islaPts();p.innerHTML=`⭐ <b>${P.p}</b>/30`}const e=$('#iledpts');if(e){const P=islaPts();e.textContent=P.p>=30?'¡Puntos al máximo!':`+5 en ${mmss(islaPtsLeft())}`}
@@ -5153,7 +5153,7 @@ async function islaOpen(){if(open)closeChat();closeSheet();const el=$('#isla');
  <div class="ilzoom"><button class="ib ilb" data-act="islzoom" data-v="1.2" aria-label="Acercar">${ic('plus')}</button><button class="ib ilb" data-act="islzoom" data-v=".83" aria-label="Alejar"><b style="font-size:22px;line-height:0">−</b></button></div>
  <div class="ilpanel" id="ilpanel" hidden></div><div class="iledit" id="iledit" hidden></div><div class="ilload" id="ilload">Cargando la isla…</div>`;
  el.classList.add('open');document.body.classList.add('isla-full');try{if(!CAL.ready)caLoad()}catch(e){}ISL.on=true;ISL.sel=null;ISL.edit=null;ISL.mm=false;ISL.snd=!!S.islaSnd;ISL.ped=null;ISL.fol=null;ISL.day=0;islaReset();
- const cv=$('#islcv'),r=cv.getBoundingClientRect();ISL.W=r.width;ISL.H=r.height;iPtr(cv);cancelAnimationFrame(ISL.raf);
+ const cv=$('#islcv'),r=cv.getBoundingClientRect();ISL.W=r.width;ISL.H=r.height;iPtr(cv);try{ISL.curs={};iCurBind(cv);iCurChan()}catch(e){}cancelAnimationFrame(ISL.raf);
  await islaLoadResidents();islaHouses();await islaFetch(true);try{iMigrateAbots()}catch(e){}const ld=$('#ilload');if(ld)ld.remove();if(!ISL.on)return;
  if(!ISL.R.length)el.insertAdjacentHTML('beforeend',`<div class="ilempty"><h3>La isla está vacía</h3><p>Los personajes de quienes hayan publicado al menos una cosa se mudan aquí. ¡Publica algo para ser el primero!</p><button class="btn g" data-act="islpub">${ic('plus')}Crear publicación</button></div>`);
  else if(!ISL.rid.yo)el.insertAdjacentHTML('beforeend','<div class="ilnote">Tu personaje se mudará a la isla cuando publiques algo <button class="link" data-act="islpub">Publicar</button></div>');
@@ -5781,6 +5781,21 @@ function iFreeSay(s,T){if(!s||s.hidden||s.say||s.walking||s.talking||(s.p&&s.p.p
 /* ----- seguir a un personaje ----- */
 function iFolUI(){const d=$('#ilfol');if(!d)return;const k=ISL.fol;if(!k||!ISL.res[k]){d.hidden=true;return}d.hidden=false;d.innerHTML=`${iav(k,'s')}<span>Siguiendo a <b>${esc(iname(k))}</b></span><button data-act="islunfol">Dejar de seguir</button>`}
 function iFollow(k){ISL.fol=k;ISL.follow=true;ISL.sel=k;iFolUI();if(k)toast(`📍 Siguiendo a ${iname(k)}. La cámara irá con él aunque cierres su ficha`)}
+
+/* ----- ratones de los demás jugadores en la isla ----- */
+const ICURIMG={};
+function iCurImg(k,cc){const key=k+'|'+cc;let o=ICURIMG[key];if(!o){const svg=k&&k!=='normal'?curSVG(k,cc):'';const src=svg||'<svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 30 30"><path d="M5 3v20l5-5 4 9 3-1-4-9h7z" fill="#fff" stroke="#16233a" stroke-width="1.6" stroke-linejoin="round"/></svg>';o=ICURIMG[key]=new Image();o.src='data:image/svg+xml,'+encodeURIComponent(src)}return o.complete&&o.naturalWidth?o:null}
+function iCurHot(k){const h=(k&&k!=='normal'&&CURHOT[k])||(k&&k!=='normal'?'15 15':'5 3');return h.split(' ').map(Number)}
+function iCurChan(){if(!NET.on||!NET.A||!NET.A.chan)return null;if(!ISL.cch)ISL.cch=NET.A.chan('isla-cursores',p=>{if(!ISL.on||!p||!p.u||p.u===NET.uid)return;const C=ISL.curs=ISL.curs||{};if(p.gone){if(C[p.u])C[p.u].gone=performance.now();return}const o=C[p.u]||(C[p.u]={x:p.x,y:p.y});Object.assign(o,{tx:p.x,ty:p.y,k:p.k,cc:p.cc,n:p.n,tm:performance.now(),gone:0})});return ISL.cch}
+function iCurBind(cv){if(cv._cur)return;cv._cur=1;let last=0;const send=(e,gone)=>{const ch=iCurChan();if(!ch)return;if(gone){ch.send({u:NET.uid,gone:1});return}const now=performance.now();if(now-last<70)return;last=now;const r=cv.getBoundingClientRect(),c=ISL.cam;ch.send({u:NET.uid,x:Math.round(c.x+(e.clientX-r.left)/c.z),y:Math.round(c.y+(e.clientY-r.top)/c.z),k:S.set.cursor||'flecha',cc:S.set.curC||'#1eaee6',n:(info('yo').name||'Alguien').split(' ')[0]})};
+ cv.addEventListener('pointermove',e=>send(e));cv.addEventListener('pointerdown',e=>send(e));cv.addEventListener('pointerleave',e=>send(e,1))}
+function iCurSim(){if(NET.on)return;const now=performance.now(),C=ISL.curs=ISL.curs||{},cam=ISL.cam,W=ISL.W/cam.z,H=ISL.H/cam.z;const L=ISL.R.filter(r=>r.k!=='yo').slice(0,3);
+ L.forEach((r,i)=>{const o=C['sim'+i]||(C['sim'+i]={x:cam.x+W/2,y:cam.y+H/2});const t=now/1000,s=ISL.st[r.k];const tx=s&&s.x>cam.x&&s.x<cam.x+W&&s.y>cam.y&&s.y<cam.y+H&&Math.sin(t*.3+i)>0?s.x+20:cam.x+W*(.5+.38*Math.sin(t*.37+i*2.1)),ty=s&&tx===s.x+20?s.y-60:cam.y+H*(.5+.32*Math.cos(t*.29+i*1.7));
+  Object.assign(o,{tx,ty,k:['flecha','burbuja','estrella','mariposa','corazon'][(ih('cs',r.id)%5)],cc:['#ff5d8f','#1eaee6','#7be08a','#b48cff'][i%4],n:iname(r.k),tm:now,gone:0})})}
+function iCurDraw(c){const C=ISL.curs;if(!C)return;const now=performance.now(),cam=ISL.cam;
+ for(const u in C){const o=C[u];if(now-o.tm>8000||(o.gone&&now-o.gone>300)){delete C[u];continue}o.x+=(o.tx-o.x)*.25;o.y+=(o.ty-o.y)*.25;const sx=(o.x-cam.x)*cam.z,sy=(o.y-cam.y)*cam.z;if(sx<-40||sy<-40||sx>ISL.W+40||sy>ISL.H+40)continue;
+  const a=Math.min(1,(8000-(now-o.tm))/1500);c.save();c.globalAlpha=a;const im=iCurImg(o.k,o.cc),[hx,hy]=iCurHot(o.k);if(im)c.drawImage(im,sx-hx,sy-hy,30,30);
+  const t=o.n||'';c.font='800 12px Nunito,sans-serif';const w=c.measureText(t).width+14;const lx=sx-hx+4,ly=sy-hy-8;c.fillStyle=o.cc||'#1eaee6';iRR(c,lx-w/2+10,ly-17,w,18,9);c.fill();c.fillStyle='#fff';c.textAlign='center';c.textBaseline='middle';c.fillText(t,lx+10,ly-8);c.restore()}}
 
 /* ---------- ruleta de la suerte ---------- */
 const WHEEL=[[5,'#5ec8f5'],[10,'#ffd23f'],[3,'#a8f05a'],[25,'#ff6fa8'],[8,'#9b74ee'],[50,'#ff8a3d'],[15,'#3fe0d0'],[5,'#ffe14d']];
