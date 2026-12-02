@@ -403,3 +403,11 @@ revoke all on public.push_config from anon, authenticated;
 grant select, insert, update, delete on public.push_subs to service_role;
 grant select, insert, update, delete on public.push_config to service_role;
 grant select on public.profiles, public.messages, public.chats, public.chat_members, public.notifications to service_role;
+
+-- ===== Momento Burbu-JA (aviso diario a todos a una hora sorpresa) =====
+alter table public.push_config add column if not exists moment text;
+create extension if not exists pg_net;
+create extension if not exists pg_cron;
+select cron.unschedule('burbuja-momento') where exists (select 1 from cron.job where jobname = 'burbuja-momento');
+select cron.schedule('burbuja-momento', '* 9-21 * * *',
+  $$select net.http_post(url := 'https://bkwdltvhouqmfautxblk.supabase.co/functions/v1/push', headers := '{"Content-Type":"application/json"}'::jsonb, body := '{"a":"moment"}'::jsonb)$$);

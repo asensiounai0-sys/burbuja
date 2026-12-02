@@ -1,4 +1,4 @@
-// Burbuja · función "push": guarda los dispositivos y envía avisos aunque la app esté cerrada.
+// Burbu-JA · función "push": guarda los dispositivos y envía avisos aunque la app esté cerrada.
 // Las claves VAPID se crean solas la primera vez y se guardan en la tabla privada push_config.
 import webpush from "npm:web-push@3.6.7";
 import { createClient } from "npm:@supabase/supabase-js@2";
@@ -55,6 +55,20 @@ async function sendTo(uids: string[], payload: Record<string, unknown>) {
   return n;
 }
 
+// Momento Burbu-JA: misma hora sorpresa que calcula la app (entre las 9:00 y las 20:59 UTC)
+function momHash(t: string) { let h = 2166136261; for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+const momT = (d: string) => Date.parse(d + "T00:00:00Z") + (9 * 60 + momHash("burbuja-momento-" + d) % (12 * 60)) * 60000;
+async function moment() {
+  const now = Date.now(), d = new Date(now).toISOString().slice(0, 10), T = momT(d);
+  if (now < T || now > T + 5 * 60000) return { sent: 0, wait: true };
+  const r = await db.from("push_config").update({ moment: d }).eq("id", 1).or("moment.is.null,moment.neq." + d).select("id");
+  if (r.error) throw new Error("momento: " + r.error.message);
+  if (!r.data?.length) return { sent: 0, done: true };
+  const { data: subs } = await db.from("push_subs").select("user_id");
+  const uids = [...new Set((subs || []).map((x) => x.user_id))];
+  return { sent: await sendTo(uids, { title: "⏰ ¡Es el Momento Burbu-JA!", body: "Tienes 5 minutos para subir tu foto con el filtro del día 📸", tag: "momento-" + d, url: "#momento", kind: "moment", urgent: true, ttl: 300 }) };
+}
+
 const clip = (t: unknown, n = 140) => String(t ?? "").slice(0, n);
 
 Deno.serve(async (req) => {
@@ -63,6 +77,7 @@ Deno.serve(async (req) => {
     const b = await req.json().catch(() => ({}));
     const k = await keys();
     if (b.a === "key") return J({ key: k.pub });
+    if (b.a === "moment") return J(await moment());
 
     const jwt = (req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "");
     const { data: u } = await db.auth.getUser(jwt);
