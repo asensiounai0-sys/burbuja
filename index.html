@@ -1185,6 +1185,7 @@ img.sta[data-snd]{cursor:pointer}
 body.isla-full .app{width:100vw!important;height:100vh!important;height:100dvh!important;max-width:none!important;border-radius:0!important;border:0!important;box-shadow:none!important}
 body.isla-full .about{display:none!important}
 @media(min-width:700px){body.isla-full .ilsheet,body.isla-full .iledit{left:50%;right:auto;width:min(640px,100%);margin-left:calc(min(640px,100%) / -2)}body.isla-full .iltk{left:50%;right:auto;width:min(640px,calc(100% - 20px));transform:translateX(-50%)}body.isla-full .ildock{left:50%;right:auto;width:min(860px,100%);transform:translateX(-50%)}}body.isla-full .app>.status{display:none!important}
+.phelp{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;font-size:14px;line-height:1.35}.phelp b{color:#0a4f80}
 </style>
 </head>
 <body>
@@ -2678,16 +2679,32 @@ const pushOn=()=>pushSup()&&localStorage.getItem(pushKeyLS())==='1'&&Notificatio
 function b64u(s){const p='='.repeat((4-s.length%4)%4),b=atob((s+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(b,c=>c.charCodeAt(0))}
 function pushSend(body){if(!NET.on||!NET.A.fn)return;NET.A.fn('push',body).catch(()=>{})}
 async function pushEnable(silent){const say=m=>{if(!silent)toast(m,0)};
- if(!pushSup()){say(isIOS&&!isStandalone()?'En iPhone: primero instala Burbu-JA en la pantalla de inicio (Compartir → Añadir a pantalla de inicio) y ábrela desde su icono.':'Este navegador no puede recibir avisos con la app cerrada.');return false}
+ if(!pushSup()){if(!silent)pushHelp('nosup');return false}
  if(!NET.on||!NET.A.fn){say('Inicia sesión para activar los avisos');return false}
  try{let perm=Notification.permission;if(perm!=='granted'){if(silent)return false;perm=await Notification.requestPermission()}
-  if(perm!=='granted'){say('Has bloqueado las notificaciones. Actívalas en los ajustes del navegador para esta web.');renderSetApp();return false}
+  if(perm!=='granted'){if(!silent)pushHelp(perm==='denied'?'denied':'quiet');renderSetApp();return false}
   const reg=await navigator.serviceWorker.ready;const {key}=await NET.A.fn('push',{a:'key'});if(!key)throw new Error('El servidor no ha dado la clave');
   let sub=await reg.pushManager.getSubscription();if(sub&&localStorage.getItem('burbujaPushKey')!==key){try{await sub.unsubscribe()}catch(e){}sub=null}
   if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(key)});
   await NET.A.fn('push',{a:'sub',sub:sub.toJSON(),ua:navigator.userAgent});localStorage.setItem('burbujaPushKey',key);localStorage.setItem(pushKeyLS(),'1');
   if(!silent){toast('¡Listo! Te llegarán avisos aunque cierres Burbu-JA 🔔',1);snd('coin')}renderSetApp();return true}
- catch(e){say('No se han podido activar los avisos: '+(e.message||e));return false}}
+ catch(e){if(!silent)pushHelp('error',String(e&&e.message||e).slice(0,140));return false}}
+/* ----- ayuda cuando el móvil no deja activar los avisos ----- */
+function pushHelp(kind,msg){const ua=navigator.userAgent,and=/Android/i.test(ua),inapp=/; wv\)|FBAN|FBAV|Instagram|WhatsApp|Line\/|TikTok|Snapchat|GSA\//i.test(ua),moto=/moto|motorola|XT\d{4}/i.test(ua),perm=('Notification' in window)?Notification.permission:'no disponible',inst=isStandalone();
+ const st={granted:'✅ permitido',denied:'⛔ bloqueado',default:'❔ sin decidir'}[perm]||'❌ este navegador no tiene notificaciones';
+ const why=inapp?'Estás usando el navegador de dentro de otra app (WhatsApp, Instagram…), y ese navegador no puede dar avisos.':kind==='nosup'?'Este navegador no puede recibir avisos con la app cerrada.':kind==='denied'||perm==='denied'?'El permiso de notificaciones está bloqueado para esta web.':kind==='quiet'?'Chrome ha escondido la pregunta del permiso (sale una campanita tachada en la barra de direcciones).':kind==='error'?'El móvil no ha dejado apuntarse a los avisos'+(msg?': '+msg:'.'):'Sigue estos pasos para activarlos.';
+ const steps=and?[
+  inapp?`<b>Ábrela en Google Chrome.</b> Toca los tres puntos ⋮ arriba y elige «Abrir en Chrome» o «Abrir en el navegador». También puedes copiar el enlace y pegarlo en Chrome.`:`Usa <b>Google Chrome</b> actualizado (en Play Store → Chrome → Actualizar).`,
+  `En Chrome, toca el icono que hay a la izquierda de la dirección (🔒 o ⚙️) → <b>Permisos</b> o <b>Notificaciones</b> → <b>Permitir</b>. Si pone «Bloqueado», cámbialo y luego toca «Restablecer permisos».`,
+  moto?`En el Motorola: <b>Ajustes → Apps → Ver todas las apps → Chrome → Notificaciones</b> y actívalas todas. Comprueba también que «No molestar» está apagado.`:`En el móvil: <b>Ajustes → Aplicaciones → Chrome → Notificaciones</b> y actívalas.`,
+  moto?`Para que lleguen con el móvil bloqueado: <b>Ajustes → Batería → Uso de batería de las apps → Chrome → Sin restricciones</b>.`:`Para que lleguen con el móvil bloqueado: en <b>Ajustes → Batería</b>, quita las restricciones de batería a Chrome.`,
+  inst?`Ya tienes Burbu-JA instalada como app. Si aun así no deja, desinstálala, vuelve a abrir la web en Chrome e instálala otra vez.`:`<b>Instala Burbu-JA como app:</b> en Chrome, menú ⋮ → «Añadir a pantalla de inicio» o «Instalar aplicación». Ábrela desde su icono y activa los avisos desde ahí.`]
+ :isIOS?[`En iPhone hace falta iOS 16.4 o más nuevo.`,`Abre la web en <b>Safari</b>, toca Compartir → <b>Añadir a pantalla de inicio</b>.`,`Abre Burbu-JA desde su icono nuevo y activa los avisos desde Ajustes.`,`Si no deja: Ajustes del iPhone → Notificaciones → Burbu-JA → Permitir.`]
+ :[`Usa Chrome, Edge o Firefox actualizado.`,`Toca el candado 🔒 de la barra de direcciones → Notificaciones → Permitir.`,`Recarga la página y vuelve a probar.`];
+ sheet('🔔 Ayuda con los avisos',`<p style="margin:0 0 8px;font-weight:800">${esc(why)}</p><p class="muted esm" style="margin:0 0 10px">Estado del permiso: <b>${st}</b>${inst?' · instalada como app':''}${inapp?' · navegador de otra app':''}</p>
+  <ol class="phelp">${steps.map(x=>`<li>${x}</li>`).join('')}</ol>
+  <div class="row" style="gap:8px;margin-top:12px;flex-wrap:wrap">${inapp?`<button class="btn gh s" data-act="pushcopy">📋 Copiar enlace</button>`:''}<button class="btn g s" data-act="pushretry">🔁 Probar otra vez</button></div>`)}
+
 async function pushDisable(silent){try{const reg=await navigator.serviceWorker.ready;const sub=await reg.pushManager.getSubscription();if(sub){if(NET.on&&NET.A.fn)await NET.A.fn('push',{a:'unsub',endpoint:sub.endpoint}).catch(()=>{});if(!silent)await sub.unsubscribe().catch(()=>{})}}catch(e){}
  localStorage.removeItem(pushKeyLS());if(!silent){toast('Avisos con la app cerrada desactivados');renderSetApp()}}
 function pushState(){if(!pushSup())return isIOS&&!isStandalone()?'En iPhone funcionan con Burbu-JA instalada: Compartir → «Añadir a pantalla de inicio», y ábrela desde su icono (iOS 16.4 o más nuevo).':'Este navegador no puede recibir avisos con la app cerrada. Prueba con Chrome, Edge, Firefox o Safari.';
@@ -2695,7 +2712,7 @@ function pushState(){if(!pushSup())return isIOS&&!isStandalone()?'En iPhone func
  if(!NET.on)return 'Inicia sesión para activarlos.';
  return pushOn()?'Te llegan mensajes, llamadas, me gusta, comentarios y corazones aunque cierres Burbu-JA.':'Actívalos para enterarte de mensajes, llamadas y me gusta aunque Burbu-JA esté cerrada.'}
 function pushBlock(){const on=pushOn();return `<span class="lb">Avisos con Burbu-JA cerrada</span><div class="acrow"><span class="vbad nbig">${ic('bell')}</span><div style="flex:1"><b>${on?'Activados en este dispositivo':'Desactivados en este dispositivo'}</b><small class="muted">${esc(pushState())}</small></div></div>
- <div class="upl">${on?`<button class="btn s" data-act="pushtest">${ic('bell')}Enviarme un aviso de prueba</button><button class="btn gh s" data-act="pushoff">${ic('mute')}Desactivar</button>`:pushSup()&&Notification.permission!=='denied'?`<button class="btn g s" data-act="pushon">${ic('bell')}Activar avisos con la app cerrada</button>`:''}</div>${on?'<p class="muted esm">Para probarlo: toca «Enviarme un aviso de prueba» y cierra Burbu-JA enseguida.</p>':''}`}
+ <div class="upl">${on?`<button class="btn s" data-act="pushtest">${ic('bell')}Enviarme un aviso de prueba</button><button class="btn gh s" data-act="pushoff">${ic('mute')}Desactivar</button>`:pushSup()&&Notification.permission!=='denied'?`<button class="btn g s" data-act="pushon">${ic('bell')}Activar avisos con la app cerrada</button>`:''}${on?'':`<button class="btn gh s" data-act="pushhelp">❓ ¿No te deja activarlos?</button>`}</div>${on?'<p class="muted esm">Para probarlo: toca «Enviarme un aviso de prueba» y cierra Burbu-JA enseguida.</p>':''}`}
 function renderSetApp(){const b=$('#pushblk');if(b)b.innerHTML=pushBlock();if(S.view==='home'){const c=$('.pushcard');if(c&&pushOn())c.remove()}}
 function pushCard(){if(!NET.on||!NET.A.fn||!pushSup()||pushOn()||S.set.pushAsk||Notification.permission==='denied')return '';
  return `<div class="card pushcard"><span class="pushic">🔔</span><div style="flex:1;min-width:0"><h3>Entérate aunque cierres Burbu-JA</h3><p>Te avisaremos de mensajes, llamadas y me gusta con la app cerrada.</p><div class="row" style="gap:8px;margin-top:8px"><button class="btn g s" data-act="pushon">Activar avisos</button><button class="btn gh s" data-act="pushask">Ahora no</button></div></div></div>`}
@@ -2710,6 +2727,9 @@ function pushAct(a){if(a==='pushyes'){closeSheet();pushEnable(false).then(ok=>{i
  if(a==='pushno'){closeSheet();toast('Vale. Puedes activarlas cuando quieras en Ajustes');return true}
 if(a==='pushon'){pushEnable(false).then(ok=>{if(ok&&S.view==='home')render(true)});return true}
  if(a==='pushoff'){pushDisable(false);return true}
+ if(a==='pushhelp'){pushHelp('');return true}
+ if(a==='pushretry'){closeSheet();pushEnable(false).then(ok=>{if(ok&&S.view==='home')render(true)});return true}
+ if(a==='pushcopy'){try{navigator.clipboard.writeText(location.href.split('#')[0]);toast('Enlace copiado: pégalo en Chrome')}catch(e){toast(location.href)}return true}
  if(a==='pushtest'){if(!NET.A.fn)return true;toast('Enviando… cierra Burbu-JA para verlo fuera');setTimeout(()=>NET.A.fn('push',{a:'test'}).then(r=>{if(!r||!r.sent)toast('No se encontró este dispositivo; vuelve a activar los avisos',0)}).catch(e=>toast('Error: '+(e.message||e),0)),3000);return true}
  if(a==='pushask'){S.set.pushAsk=1;save();const c=$('.pushcard');if(c)c.remove();return true}
  return false}
@@ -4205,11 +4225,18 @@ Object.assign(NET,{A:null,cid:{},key:{},mem:{},lr:{},upc:{},profT:0,lastProf:'',
 });
 /* ---------- llamadas reales (WebRTC) ---------- */
 const RTC={pc:null,ls:null,rs:null,peer:null,id:null,inc:null,iceQ:[],ring:null,an:null};
-const ICE={iceServers:[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302']},...((window.BURBUJA_CONFIG&&BURBUJA_CONFIG.turn)||[])]};
-async function rtcMedia(video){try{return await navigator.mediaDevices.getUserMedia({audio:true,video:video?{facingMode:'user',width:{ideal:640},height:{ideal:480}}:false})}catch(e){toast('Sin permiso para el micrófono'+(video?' o la cámara':''),0);return null}}
+const ICE0=[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302']},{urls:'stun:stun.cloudflare.com:3478'},...((window.BURBUJA_CONFIG&&BURBUJA_CONFIG.turn)||[])];
+const ICE={iceServers:ICE0.slice()};
+/* servidores TURN: hacen falta para llamar entre redes distintas (datos móviles, otra casa…) */
+const ICEL={t:0,p:null,turn:!!((window.BURBUJA_CONFIG&&BURBUJA_CONFIG.turn)||[]).length};
+function iceLoad(){const cfg=window.BURBUJA_CONFIG||{};if(Date.now()-ICEL.t<(ICEL.turn?5*3600e3:10*60e3))return Promise.resolve();if(ICEL.p)return ICEL.p;
+ const tm=new Promise(r=>setTimeout(()=>r(null),3500));
+ const get=(async()=>{try{if(cfg.turnUrl){const r=await fetch(cfg.turnUrl);const j=await r.json();return Array.isArray(j)?j:(j.iceServers||[])}if(NET.on&&NET.A&&NET.A.fn){const j=await NET.A.fn('turn',{});return (j&&j.iceServers)||[]}}catch(e){}return []})();
+ ICEL.p=Promise.race([get,tm]).then(L=>{L=(L||[]).filter(x=>x&&x.urls);if(L.length){ICE.iceServers=ICE0.concat(L);ICEL.turn=true}ICEL.t=Date.now();ICEL.p=null});return ICEL.p}
+async function rtcMedia(video){try{await iceLoad()}catch(e){}try{return await navigator.mediaDevices.getUserMedia({audio:true,video:video?{facingMode:'user',width:{ideal:640},height:{ideal:480}}:false})}catch(e){toast('Sin permiso para el micrófono'+(video?' o la cámara':''),0);return null}}
 function rtcPC(uid){const pc=new RTCPeerConnection(ICE);pc.onicecandidate=e=>{if(e.candidate)NET.sig(uid,{t:'ice',id:RTC.id,c:e.candidate.toJSON?e.candidate.toJSON():e.candidate})};
  pc.ontrack=e=>{RTC.rs=e.streams[0];rtcAttach()};pc.onconnectionstatechange=()=>{const s=pc.connectionState;if(s==='connected'){RTC.rst=0;rtcConnected();const st=$('#cstat');if(st&&call&&call.on&&/Reconect/.test(st.textContent))st.textContent='Conectado'}
-  else if(s==='failed'){if((RTC.rst||0)<2&&call&&call.on){if(RTC.caller)rtcRestart();setTimeout(()=>{if(RTC.pc===pc&&pc.connectionState==='failed'){toast('Se ha cortado la llamada',0);hangup()}},9000)}else{toast('No se pudo conectar la llamada. Puede que vuestra red lo bloquee.',0);hangup()}}
+  else if(s==='failed'){if((RTC.rst||0)<2&&call&&call.on){if(RTC.caller)rtcRestart();setTimeout(()=>{if(RTC.pc===pc&&pc.connectionState==='failed'){toast('Se ha cortado la llamada',0);hangup()}},9000)}else{toast(ICEL.turn?'No se pudo conectar la llamada. Puede que vuestra red lo bloquee.':'No se pudo conectar: para llamar entre redes distintas (datos móviles, otra casa) la web necesita un servidor TURN.',0);hangup()}}
   else if(s==='disconnected'){const st=$('#cstat');if(st&&call&&call.on)st.textContent='Reconectando…';setTimeout(()=>{if(RTC.pc===pc&&pc.connectionState==='disconnected'){if((RTC.rst||0)<2&&RTC.caller)rtcRestart();else if(!RTC.caller)setTimeout(()=>{if(RTC.pc===pc&&pc.connectionState!=='connected')hangup(true)},8000);else hangup(true)}},4000)}};return pc}
 function rtcAttach(){if(!call)return;const v=call.video;let el=$('#rvid');if(!el){el=document.createElement(v?'video':'audio');el.id='rvid';el.autoplay=true;el.playsInline=true;if(v){el.className='rvid';const bg=$('#call .cbg');if(bg){bg.innerHTML='';bg.appendChild(el)}const cv=$('#ccv');if(cv)cv.style.visibility='hidden'}else $('#call').appendChild(el)}
  el.srcObject=RTC.rs;el.play&&el.play().catch(()=>callTapToHear());rtcLevels()}
@@ -6592,8 +6619,8 @@ document.addEventListener('click',e=>{
  else if(a==='botset'){S.set.bots=!botsOn();save();toast(botsOn()?'Amigos bot activados':'Amigos bot desactivados');render(true);refreshLists()}
  else if(a==='aiset'){S.set.ai=S.set.ai===false;save();toast(S.set.ai?'Respuestas inteligentes activadas':'Respuestas inteligentes desactivadas');render(true)}
  else if(a==='sysn'){if(v==='off'){S.set.sysn=false;save();toast('Notificaciones desactivadas');render(true);return}
-  if(!NSUP()){toast('Este navegador no permite notificaciones');return}
-  Notification.requestPermission().then(p=>{if(p==='granted'){S.set.sysn=true;save();toast('¡Notificaciones activadas!');try{const o={body:'Así te avisaremos cuando te escriban.',icon:'icon-192.png',tag:'burbuja-ok'};if(SWR&&SWR.showNotification)SWR.showNotification('Burbu-JA',o);else new Notification('Burbu-JA',o)}catch(e){}}else toast(p==='denied'?'Has bloqueado las notificaciones':'No se activaron las notificaciones');render(true)}).catch(()=>toast('No se pudo pedir el permiso'))}
+  if(!NSUP()){pushHelp('nosup');return}
+  Notification.requestPermission().then(p=>{if(p==='granted'){S.set.sysn=true;save();toast('¡Notificaciones activadas!');try{const o={body:'Así te avisaremos cuando te escriban.',icon:'icon-192.png',tag:'burbuja-ok'};if(SWR&&SWR.showNotification)SWR.showNotification('Burbu-JA',o);else new Notification('Burbu-JA',o)}catch(e){}}else pushHelp(p==='denied'?'denied':'quiet');render(true)}).catch(()=>toast('No se pudo pedir el permiso'))}
  else if(a==='ntest'){toast('Cambia de ventana: en 5 segundos te escriben');setTimeout(()=>{const u=rnd(BOTK())||rnd(Object.keys(CT).filter(vis));if(!u){sysMsg('yo','yo','Burbu-JA','¡Así se ven las notificaciones!');return}const m=pushMsg(u,{f:u,x:rnd(['¡Hola! ¿Te llegó la notificación? :burbuja:','Esto es una prueba de aviso :chispas:','¡Toc toc! :feliz:'])});if(open!==u)S.unread[u]=(S.unread[u]||0)+1;S._ntest=document.visibilityState==='visible'&&document.hasFocus();sysMsg(u,u,info(u).name,m.x);if(open!==u)notifPop(u,info(u).name,m.x,()=>openChat(u));snd('msg');refreshLists()},5000)}
  else if(a==='install'||a==='install2'){doInstall()}
  else if(a==='insthide'){S.set.instHide=1;save();render(true)}

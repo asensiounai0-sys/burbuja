@@ -132,3 +132,8 @@ Y abre <http://localhost:8000>.
   (activa el tiempo real) y recarga.
 - **Sigue apareciendo la versión de prueba sin usuarios reales:** `config.js` todavía
   tiene los textos de ejemplo.
+
+## Llamadas desde lejos (servidor TURN)
+Para llamar entre redes distintas (datos móviles, otra casa) hace falta un servidor TURN:
+- Fácil: cuenta gratis en metered.ca → Open Relay → copia la dirección de credenciales y pégala en `turnUrl` dentro de `config.js`.
+- Alternativa: Cloudflare (1000 GB gratis) con la función `supabase-funcion-turn.ts` (función "turn" con los secretos CF_TURN_KEY_ID y CF_TURN_API_TOKEN).
