@@ -1186,6 +1186,14 @@ body.isla-full .app{width:100vw!important;height:100vh!important;height:100dvh!i
 body.isla-full .about{display:none!important}
 @media(min-width:700px){body.isla-full .ilsheet,body.isla-full .iledit{left:50%;right:auto;width:min(640px,100%);margin-left:calc(min(640px,100%) / -2)}body.isla-full .iltk{left:50%;right:auto;width:min(640px,calc(100% - 20px));transform:translateX(-50%)}body.isla-full .ildock{left:50%;right:auto;width:min(860px,100%);transform:translateX(-50%)}}body.isla-full .app>.status{display:none!important}
 .phelp{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;font-size:14px;line-height:1.35}.phelp b{color:#0a4f80}
+
+.ilfol{gap:4px!important;padding:4px!important}.ilfol .ilfa{width:30px;height:30px;border-radius:50%;background:#e0f4ff;color:#0a6fb0;font-size:13px;font-weight:900;flex:none}.ilfol .ilfx{width:26px;height:26px;border-radius:50%;background:#ffe3ec;color:#c02a5a;font-weight:900;flex:none}.ilfol span{padding:0 2px}
+.ilview{position:absolute;right:10px;top:calc(60px + env(safe-area-inset-top));z-index:2;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.ilvb{display:flex;align-items:center;gap:6px;padding:4px 8px 4px 10px;border-radius:18px;background:rgba(255,255,255,.95);box-shadow:0 4px 14px rgba(0,60,120,.2);font-size:13px;color:#0a4f80}.ilvf{display:flex}.ilvf>*{margin-left:-6px;border:2px solid #fff;border-radius:50%}
+.ilvi{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#5ec8f5;color:#fff;font-size:11px;font-weight:900}
+.ilvl{background:rgba(255,255,255,.97);border-radius:16px;box-shadow:0 6px 20px rgba(0,60,120,.22);padding:8px 10px;min-width:150px;max-height:240px;overflow-y:auto}.ilvl[hidden]{display:none}.ilvl small{display:block;font-weight:900;color:#5a7a94;margin-bottom:4px;font-size:11px;text-transform:uppercase}.ilvl p{display:flex;align-items:center;gap:8px;margin:4px 0;font-weight:800;font-size:13px;color:#16304a}
+.ilmvp{margin:8px;font-size:14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+@media(max-width:600px){.ilview{top:calc(104px + env(safe-area-inset-top))}}
 </style>
 </head>
 <body>
@@ -5163,10 +5171,10 @@ function islaDraw(now){const cv=$('#islcv');if(!cv)return;const rc=cv.getBoundin
  if(ev)items.push({y:IEV[ev.type].obj==='globo'||IEV[ev.type].obj==='arco'?1e9:(evI.P?evI.P.y:0),f:()=>iEvObj(c,ev,evI,el,t,T)});
  items.sort((p,q)=>p.y-q.y);for(const it of items)it.f();
  if(ev){if(IEV[ev.type].draw)IEV[ev.type].draw(c,ev,evI,el,t);iEvFx(c,ev,el,t,cam,W,H)}
- if(ISL.edit){c.save();const lw=2/z;for(let ty=y0;ty<y1;ty++)for(let tx=x0;tx<x1;tx++){if(!iCanEdit(tx,ty))continue;c.strokeStyle='rgba(255,255,255,.35)';c.lineWidth=lw;c.strokeRect(tx*IST,ty*IST,IST,IST)}const h=ISL.hover;if(h){const ok=ISL.edit.tool==='del'?(()=>{const q=iDelTarget(h.tx,h.ty);return q&&q.t!=='other'})():iCanEdit(h.tx,h.ty,ISL.edit.tool==='ob');c.fillStyle=ok?'rgba(30,174,230,.35)':'rgba(255,60,80,.35)';c.fillRect(h.tx*IST,h.ty*IST,IST,IST)}
-  const f=ISL.flash;if(f&&now-f.t<600){c.strokeStyle=`rgba(255,255,255,${1-(now-f.t)/600})`;c.lineWidth=6/z;c.strokeRect(f.tx*IST-4,f.ty*IST-4,IST+8,IST+8)}c.restore()}
+ if(ISL.edit){c.save();const lw=2/z;for(let ty=y0;ty<y1;ty++)for(let tx=x0;tx<x1;tx++){if(!iCanEdit(tx,ty))continue;c.strokeStyle='rgba(255,255,255,.35)';c.lineWidth=lw;c.strokeRect(tx*IST,ty*IST,IST,IST)}const h=ISL.hover;if(h){const ok=ISL.edit.tool==='mv'?(ISL.edit.pick?iCanEdit(h.tx,h.ty,true)&&!ISL.ed.obj[h.tx+','+h.ty]:!!iFindObj(h.tx,h.ty,true)):ISL.edit.tool==='del'?(()=>{const q=iDelTarget(h.tx,h.ty);return q&&q.t!=='other'})():iCanEdit(h.tx,h.ty,ISL.edit.tool==='ob');c.fillStyle=ok?'rgba(30,174,230,.35)':'rgba(255,60,80,.35)';c.fillRect(h.tx*IST,h.ty*IST,IST,IST)}
+  const pk=ISL.edit.pick;if(pk){const a=.5+.5*Math.sin(now/150);c.strokeStyle=`rgba(255,210,60,${.6+.4*a})`;c.lineWidth=5/z;c.strokeRect(pk.tx*IST-3,pk.ty*IST-3,IST+6,IST+6)}const f=ISL.flash;if(f&&now-f.t<600){c.strokeStyle=`rgba(255,255,255,${1-(now-f.t)/600})`;c.lineWidth=6/z;c.strokeRect(f.tx*IST-4,f.ty*IST-4,IST+8,IST+8)}c.restore()}
  c.setTransform(D,0,0,D,0,0);if(inight(T)){c.fillStyle='rgba(20,30,90,.34)';c.fillRect(0,0,rc.width,rc.height)}if(ev&&IEV[ev.type].screen)try{IEV[ev.type].screen(c,ev,evI,el,t,rc.width,rc.height)}catch(e){}try{iCurSim();iCurDraw(c)}catch(e){}
- if(ISL.mm)islaMinimap(T);if(now-(ISL.uiT||0)>1000){ISL.uiT=now;islaHud(T);if(ISL.sel)islaPanel(true)}}
+ if(ISL.mm)islaMinimap(T);if(now-(ISL.uiT||0)>1000){ISL.uiT=now;islaHud(T);try{iViewBeat();iViewUI()}catch(e){}if(ISL.sel)islaPanel(true)}}
 /* ----- interfaz ----- */
 function islaHud(T){const p=$('#ilpts');if(p){const P=islaPts();p.innerHTML=`⭐ <b>${P.p}</b>/30`}const e=$('#iledpts');if(e){const P=islaPts();e.textContent=P.p>=30?'¡Puntos al máximo!':`+5 en ${mmss(islaPtsLeft())}`}
  const tk=$('#isltk');if(tk){const N=ISL.news,last=N[N.length-1];const h=last?`<span class="iltic">${last.ic}</span><span class="iltx">${esc(last.x)}</span><small>${ago(last.t)}</small>`:'<span class="iltic">📰</span><span class="iltx">Aquí saldrán las noticias de la isla</span>';if(tk.dataset.h!==h){tk.innerHTML=h;tk.dataset.h=h}}}
@@ -5174,7 +5182,7 @@ function islaCard(){const n=(ISL.R&&ISL.R.length)||new Set(S.posts.map(p=>p.u)).
 async function islaOpen(){if(open)closeChat();closeSheet();const el=$('#isla');
  el.innerHTML=`<canvas id="islcv" class="islcv" aria-label="Isla Burbu-JA"></canvas>
  <div class="ilhud"><button class="ib ilb" data-act="islclose" aria-label="Salir">${ic('close')}</button><b class="ilt">🏝️ Isla Burbu-JA</b><span class="sp"></span><span class="ilpts" id="ilpts"></span></div>
- <div class="ilfol" id="ilfol" hidden></div><div class="ildock" id="ildock">${iDockHTML()}</div>
+ <div class="ilfol" id="ilfol" hidden></div><div class="ilview" id="ilview"></div><div class="ildock" id="ildock">${iDockHTML()}</div>
  <canvas id="ilmm" class="ilmm" width="480" height="392" hidden></canvas>
  <button class="iltk" id="isltk" data-act="islnews"></button>
  <div class="ilzoom"><button class="ib ilb" data-act="islzoom" data-v="1.2" aria-label="Acercar">${ic('plus')}</button><button class="ib ilb" data-act="islzoom" data-v=".83" aria-label="Alejar"><b style="font-size:22px;line-height:0">−</b></button></div>
@@ -5186,7 +5194,7 @@ async function islaOpen(){if(open)closeChat();closeSheet();const el=$('#isla');
  else if(!ISL.rid.yo)el.insertAdjacentHTML('beforeend','<div class="ilnote">Tu personaje se mudará a la isla cuando publiques algo <button class="link" data-act="islpub">Publicar</button></div>');
  ISL.res={};ISL.R.forEach(x=>ISL.res[x.k]=x);const T=inow();const me=ISL.rid.yo&&ISL.res.yo?iState(ISL.res.yo,T):null;const fx=me?me.x:IFOUNT.x,fy=me?me.y:IFOUNT.y;ISL.cam.z=1;ISL.cam.x=fx-ISL.W/2;ISL.cam.y=fy-40-ISL.H/2;ISL.camT=null;
  clearInterval(ISL.poll);ISL.poll=setInterval(()=>{if(ISL.on)islaFetch(false)},12000);ISL.raf=requestAnimationFrame(islaLoop);try{if(typeof musStart==='function')musStart()}catch(e){}}
-function islaClose(){ISL.on=false;document.body.classList.remove('isla-full');try{IVO.q=[];speechSynthesis.cancel()}catch(e){}clearInterval(ISL.poll);cancelAnimationFrame(ISL.raf);ISL.sel=null;ISL.edit=null;const el=$('#isla');el.classList.remove('open');el.innerHTML='';if(S.view==='home'||S.view==='explore')render(true)}
+function islaClose(){try{if(ISL.cch)ISL.cch.send({u:NET.uid,bye:1})}catch(e){}ISL.vb=0;ISL.view={};ISL.on=false;document.body.classList.remove('isla-full');try{IVO.q=[];speechSynthesis.cancel()}catch(e){}clearInterval(ISL.poll);cancelAnimationFrame(ISL.raf);ISL.sel=null;ISL.edit=null;const el=$('#isla');el.classList.remove('open');el.innerHTML='';if(S.view==='home'||S.view==='explore')render(true)}
 function iPtr(cv){const P=ISL.ptr={};const pt=e=>{const r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]};
  cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);P[e.pointerId]=pt(e);const ids=Object.keys(P);if(ids.length===1)ISL.drag={x:P[e.pointerId][0],y:P[e.pointerId][1],cx:ISL.cam.x,cy:ISL.cam.y,moved:0};else if(ids.length===2){const [a,b]=ids.map(i=>P[i]);ISL.pinch={d:Math.hypot(a[0]-b[0],a[1]-b[1]),z:ISL.cam.z}}});
  cv.addEventListener('pointermove',e=>{const q=pt(e);if(ISL.edit){const c=ISL.cam;ISL.hover={tx:Math.floor((c.x+q[0]/c.z)/IST),ty:Math.floor((c.y+q[1]/c.z)/IST)}}if(!P[e.pointerId])return;P[e.pointerId]=q;const ids=Object.keys(P);
@@ -5227,7 +5235,7 @@ function islaAct(a,b){const s=ISL.st&&ISL.st[ISL.sel],T=inow(),n=Math.floor(T/IS
  if(a==='islpub'){islaClose();S.draft=S.draft||NEWDRAFT();go('create');return true}
  if(a==='isledit'){ISL.edit=ISL.edit?null:{tool:'fl',v:'cesped'};$('#isla').classList.toggle('editing',!!ISL.edit);ISL.sel=null;$('#ilpanel').hidden=true;islaEditUI();if(ISL.edit&&ISL.cam.z>1)iZoom(.8);return true}
  if(a==='isledx'){ISL.edit=null;$('#isla').classList.remove('editing');ISL.hover=null;islaEditUI();return true}
- if(a==='isledt'){ISL.edit.tool=b.dataset.v;ISL.edit.v=b.dataset.v==='ob'?'bubbletree':b.dataset.v==='fl'?'cesped':null;islaEditUI();return true}
+ if(a==='isledt'){if(ISL.edit)ISL.edit.pick=null;ISL.edit.tool=b.dataset.v;ISL.edit.v=b.dataset.v==='ob'?'bubbletree':b.dataset.v==='fl'?'cesped':null;islaEditUI();return true}
  if(a==='isledv'){ISL.edit.v=b.dataset.v;b.parentElement.querySelectorAll('.on').forEach(x=>x.classList.remove('on'));b.classList.add('on');return true}
  if(a==='islev'){const cur=iEvAt(n)||iEvAt(n+1);if(cur){toast(`Ya está pasando algo: ${IEV[cur.type].n} ${IEV[cur.type].e}`);return true}if(Date.now()-(S.islaEvT||0)<90000){toast(`Espera ${Math.ceil((90000-(Date.now()-S.islaEvT))/1000)} s para otra locura`);return true}if(!ISL.R.length){toast('Aún no vive nadie en la isla');return true}
   const night=inight((n+1)*ISLT),L=Object.keys(IEV).filter(k=>{const w=IEV[k].when;return night?w==='night'||w==='any':w!=='night'}),type=L[Math.floor(Math.random()*L.length)];S.islaEvT=Date.now();save();islaSend('islaev',{a:'ev',type,s:n+1});toast(`¡Algo va a pasar en la isla! ${IEV[type].e}`);return true}
@@ -5428,11 +5436,11 @@ function iThumb(k){if(ITHUMB[k])return ITHUMB[k];const cv=document.createElement
 function islaEditUI(){const box=$('#iledit');if(!box)return;const e=ISL.edit;if(!e){box.hidden=true;return}const P=islaPts();const cats=iObjCats();if(!e.cat)e.cat='isla';const cat=cats.find(c=>c.id===e.cat)||cats[0];
  const pal=e.tool==='ob'?cat.L.map(k=>`<button class="${e.v===k?'on':''}" data-act="isledv" data-v="${esc(k)}" title="${esc(iObjName(k))}"><img data-th="${esc(k)}" alt=""><small>${esc(iObjName(k))}</small></button>`).join('')
   :e.tool==='fl'?IFLR.map(([k,n,a,b])=>`<button class="${e.v===k?'on':''}" data-act="isledv" data-v="${k}"><i style="background:${k==='chuche'?'linear-gradient(135deg,#ffb6d9,#fff3a8,#b8f5c8,#b8e8ff)':`linear-gradient(135deg,${a} 50%,${b} 50%)`}">${k==='flores'?'🌼':k==='lava'?'🫠':''}</i><small>${esc(n)}</small></button>`).join('')
-  :'<p class="muted esm" style="margin:8px">Toca algo que hayas puesto tú, o un árbol o planta de fuera de la zona central, para quitarlo. No cuesta puntos ni te los devuelve.</p>';
+  :e.tool==='mv'?(e.pick?`<p class="ilmvp">📦 Moviendo <b>${esc(iObjName(e.pick.o.o))}</b>: toca el sitio nuevo. <button class="btn gh s" data-act="islmvx">Cancelar</button></p>`:'<p class="muted esm" style="margin:8px">Toca un objeto que hayas puesto tú y luego el sitio nuevo. Mover es gratis, no gasta puntos.</p>'):'<p class="muted esm" style="margin:8px">Toca algo que hayas puesto tú, o un árbol o planta de fuera de la zona central, para quitarlo. No cuesta puntos ni te los devuelve.</p>';
  box.innerHTML=`<div class="iledh"><b>✏️ Editar la isla</b><span class="ilpts2">⭐ <b>${P.p}</b>/30 · <small id="iledpts"></small></span><button class="ib sm" data-act="isledx" aria-label="Terminar">${ic('close')}</button></div>
- <div class="seg"><button class="${e.tool==='fl'?'on':''}" data-act="isledt" data-v="fl">Suelos</button><button class="${e.tool==='ob'?'on':''}" data-act="isledt" data-v="ob">Objetos</button><button class="${e.tool==='del'?'on':''}" data-act="isledt" data-v="del">Quitar</button></div>
+ <div class="seg"><button class="${e.tool==='fl'?'on':''}" data-act="isledt" data-v="fl">Suelos</button><button class="${e.tool==='ob'?'on':''}" data-act="isledt" data-v="ob">Objetos</button><button class="${e.tool==='mv'?'on':''}" data-act="isledt" data-v="mv">Mover</button><button class="${e.tool==='del'?'on':''}" data-act="isledt" data-v="del">Quitar</button></div>
  ${e.tool==='ob'?`<div class="ilcats">${cats.map(c=>`<button class="${c.id===cat.id?'on':''}" data-act="islcat" data-v="${c.id}">${esc(c.n)} <small>${c.L.length}</small></button>`).join('')}</div>`:''}
- ${e.tool!=='del'?`<div class="iledp" id="iledp">${pal}</div>`:pal}<p class="muted esm" style="margin:4px 2px 0">Cada cosa cuesta 1 punto. Ganas 5 cada 10 minutos (máximo 30). Se puede cambiar el bosque nuevo; la arena de la playa y lo de antes no.</p>`;box.hidden=false;islaHud(inow());
+ ${e.tool!=='del'&&e.tool!=='mv'?`<div class="iledp" id="iledp">${pal}</div>`:pal}<p class="muted esm" style="margin:4px 2px 0">Cada cosa cuesta 1 punto. Ganas 5 cada 10 minutos (máximo 30). Se puede cambiar el bosque nuevo; la arena de la playa y lo de antes no.</p>`;box.hidden=false;islaHud(inow());
  const sc=$('#iledp');if(sc){sc.addEventListener('wheel',ev=>{if(Math.abs(ev.deltaY)>Math.abs(ev.deltaX)){sc.scrollLeft+=ev.deltaY;ev.preventDefault()}},{passive:false});const on=sc.querySelector('.on');if(on)on.scrollIntoView({inline:'center',block:'nearest'})}
  if(e.tool==='ob'){const imgs=[...box.querySelectorAll('img[data-th]')];let i=0;const step=()=>{if(!ISL.edit||!document.body.contains(box))return;const t0=performance.now();while(i<imgs.length&&performance.now()-t0<14){const im=imgs[i++];im.src=iThumb(im.dataset.th)||'data:,'}if(i<imgs.length)requestAnimationFrame(step)};requestAnimationFrame(step)}}
 function iFindObj(tx,ty,mine){const cand=[[0,0],[0,1],[0,2],[-1,1],[1,1],[0,3],[-1,0],[1,0],[-1,2],[1,2]];for(const [dx,dy] of cand){const key=(tx+dx)+','+(ty+dy),o=ISL.ed.obj[key];if(o&&(!mine||o.by==='yo'))return {key,o,tx:tx+dx,ty:ty+dy}}return null}
@@ -5529,7 +5537,7 @@ function iDelTarget(tx,ty){const f=iFindObj(tx,ty,true);if(f)return {t:'own',f};
  const px=tx*IST+32,py=ty*IST+32;let best=null,bd=1e9;for(const o of ISL.items){if(inCore(o.x,o.y,10)||iCutO(o))continue;const tr=o.kind==='tree';
   if(tr?(Math.abs(px-o.x)<44&&py>o.y-170&&py<o.y+40):(Math.abs(px-o.x)<40&&Math.abs(py-o.y)<46)){const d=Math.hypot(px-o.x,py-(o.y-(tr?60:0)));if(d<bd){bd=d;best=o}}}
  return best?{t:'nat',o:best}:null}
-async function islaPlace(tx,ty){const e=ISL.edit;if(!e)return;const key=tx+','+ty;
+async function islaPlace(tx,ty){const e=ISL.edit;if(!e)return;const key=tx+','+ty;if(e.tool==='mv'){iMovePlace(tx,ty);return}
  if(e.tool==='del'){const d=iDelTarget(tx,ty);if(!d){toast('Aquí no hay nada que quitar');return}if(d.t==='other'){toast('Eso lo ha puesto otra persona: solo puedes quitar lo tuyo');return}
   if(d.t==='own'){const ok=await islaSend('islaed',{a:'del',x:d.f.tx,y:d.f.ty});if(ok){snd('pop');ISL.flash={tx:d.f.tx,ty:d.f.ty,t:performance.now()};toast('Quitado')}return}
   const o=d.o,ox=Math.floor(o.x/IST),oy=Math.floor(o.y/IST);const ok=await islaSend('islaed',{a:'cut',x:ox,y:oy});if(ok){snd('pop');ISL.flash={tx:ox,ty:oy,t:performance.now()};toast(o.kind==='tree'?'Árbol quitado 🪓':'Planta quitada 🌱')}return}
@@ -5720,6 +5728,10 @@ function iPedUI(){const e=ISL.ped;if(!e)return;const O=CHR.OPTS||{},C=CHR.COLORS
 function iSl(k,n,a,b,mn,mx,v){return `<div class="ipdsl"><div class="ipdlbl">${n}</div><div class="ipdslr"><small>${a}</small><input type="range" min="${mn}" max="${mx}" step="0.05" value="${v}" data-k="${k}" aria-label="${n}"><small>${b}</small></div></div>`}
 function iPedAct(a,b){const e=ISL.ped;
  if(a==='islme'){if(!ISL.rid.yo){toast('Tu personaje se mudará a la isla cuando publiques algo');return true}ISL.pedScroll=0;iPedNew('me');return true}
+ if(a==='islfolp'){iFolStep(-1);return true}
+ if(a==='islfoln'){iFolStep(1);return true}
+ if(a==='islmvx'){if(ISL.edit){ISL.edit.pick=null;islaEditUI()}return true}
+ if(a==='islview'){ISL.viewOpen=!ISL.viewOpen;const l=$('#ilview .ilvl');if(l)l.hidden=!ISL.viewOpen;return true}
  if(a==='islfol'&&ISL.sel){if(ISL.fol===ISL.sel){ISL.fol=null;iFolUI()}else iFollow(ISL.sel);islaPanel();return true}
  if(a==='islunfol'){ISL.fol=null;iFolUI();try{islaPanel()}catch(e){}return true}
  if(a==='islsnd'){iTTSUnlock();const md=S.islaSndMode||'palabras',O=[['off','🔇','Sin sonido','No se oye a nadie'],['propia','🎭','Como cada personaje','Cada uno con la voz que ha elegido (hablada o burbujeo)'],['palabras','🗣️','Con palabras','Todos hablan y se entienden las frases'],['burbu','🫧','Solo burbujeo','Todos hablan con sonidos, sin palabras']];
@@ -5813,7 +5825,7 @@ function iFollow(k){ISL.fol=k;ISL.follow=true;ISL.sel=k;iFolUI();if(k)toast(`�
 const ICURIMG={};
 function iCurImg(k,cc){const key=k+'|'+cc;let o=ICURIMG[key];if(!o){const svg=k&&k!=='normal'?curSVG(k,cc):'';const src=svg||'<svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 30 30"><path d="M5 3v20l5-5 4 9 3-1-4-9h7z" fill="#fff" stroke="#16233a" stroke-width="1.6" stroke-linejoin="round"/></svg>';o=ICURIMG[key]=new Image();o.src='data:image/svg+xml,'+encodeURIComponent(src)}return o.complete&&o.naturalWidth?o:null}
 function iCurHot(k){const h=(k&&k!=='normal'&&CURHOT[k])||(k&&k!=='normal'?'15 15':'5 3');return h.split(' ').map(Number)}
-function iCurChan(){if(!NET.on||!NET.A||!NET.A.chan)return null;if(!ISL.cch)ISL.cch=NET.A.chan('isla-cursores',p=>{if(!ISL.on||!p||!p.u||p.u===NET.uid)return;const C=ISL.curs=ISL.curs||{};if(p.gone){if(C[p.u])C[p.u].gone=performance.now();return}const o=C[p.u]||(C[p.u]={x:p.x,y:p.y});Object.assign(o,{tx:p.x,ty:p.y,k:p.k,cc:p.cc,n:p.n,tm:performance.now(),gone:0})});return ISL.cch}
+function iCurChan(){if(!NET.on||!NET.A||!NET.A.chan)return null;if(!ISL.cch)ISL.cch=NET.A.chan('isla-cursores',p=>{if(!ISL.on||!p||!p.u||p.u===NET.uid)return;const C=ISL.curs=ISL.curs||{};ISL.view=ISL.view||{};if(p.bye){delete ISL.view[p.u];delete C[p.u];return}if(p.hb){ISL.view[p.u]={n:p.n,t:performance.now()};if(!ISL.vb2||performance.now()-ISL.vb2>3000){ISL.vb2=performance.now();ISL.vb=0;iViewBeat()}return}if(p.n)ISL.view[p.u]={n:p.n,t:performance.now()};if(p.gone){if(C[p.u])C[p.u].gone=performance.now();return}const o=C[p.u]||(C[p.u]={x:p.x,y:p.y});Object.assign(o,{tx:p.x,ty:p.y,k:p.k,cc:p.cc,n:p.n,tm:performance.now(),gone:0})});return ISL.cch}
 function iCurBind(cv){if(cv._cur)return;cv._cur=1;let last=0;const send=(e,gone)=>{const ch=iCurChan();if(!ch)return;if(gone){ch.send({u:NET.uid,gone:1});return}const now=performance.now();if(now-last<70)return;last=now;const r=cv.getBoundingClientRect(),c=ISL.cam;ch.send({u:NET.uid,x:Math.round(c.x+(e.clientX-r.left)/c.z),y:Math.round(c.y+(e.clientY-r.top)/c.z),k:S.set.cursor||'flecha',cc:S.set.curC||'#1eaee6',n:(info('yo').name||'Alguien').split(' ')[0]})};
  cv.addEventListener('pointermove',e=>send(e));cv.addEventListener('pointerdown',e=>send(e));cv.addEventListener('pointerleave',e=>send(e,1))}
 function iCurSim(){if(NET.on)return;const now=performance.now(),C=ISL.curs=ISL.curs||{},cam=ISL.cam,W=ISL.W/cam.z,H=ISL.H/cam.z;const L=ISL.R.filter(r=>r.k!=='yo').slice(0,3);
@@ -5823,6 +5835,37 @@ function iCurDraw(c){const C=ISL.curs;if(!C)return;const now=performance.now(),c
  for(const u in C){const o=C[u];if(now-o.tm>8000||(o.gone&&now-o.gone>300)){delete C[u];continue}o.x+=(o.tx-o.x)*.25;o.y+=(o.ty-o.y)*.25;const sx=(o.x-cam.x)*cam.z,sy=(o.y-cam.y)*cam.z;if(sx<-40||sy<-40||sx>ISL.W+40||sy>ISL.H+40)continue;
   const a=Math.min(1,(8000-(now-o.tm))/1500);c.save();c.globalAlpha=a;const im=iCurImg(o.k,o.cc),[hx,hy]=iCurHot(o.k);if(im)c.drawImage(im,sx-hx,sy-hy,30,30);
   const t=o.n||'';c.font='800 12px Nunito,sans-serif';const w=c.measureText(t).width+14;const lx=sx-hx+4,ly=sy-hy-8;c.fillStyle=o.cc||'#1eaee6';iRR(c,lx-w/2+10,ly-17,w,18,9);c.fill();c.fillStyle='#fff';c.textAlign='center';c.textBaseline='middle';c.fillText(t,lx+10,ly-8);c.restore()}}
+
+/* ----- un clic: seguir · doble clic: ficha · flechas para cambiar · quién mira la isla · mover objetos gratis ----- */
+function iFollow(k){ISL.fol=k;ISL.follow=false;if(k&&ISL.sel&&ISL.sel!==k){ISL.sel=null;const p=$('#ilpanel');if(p)p.hidden=true}iFolUI()}
+function iFolList(){return ISL.R.filter(r=>ISL.st&&ISL.st[r.k]).map(r=>r.k).sort((a,b)=>(a==='yo'?-1:b==='yo'?1:iname(a).localeCompare(iname(b))))}
+function iFolStep(d){const L=iFolList();if(!L.length)return;let i=L.indexOf(ISL.fol);if(i<0){const me=L.indexOf('yo');i=d>0?(me>=0?me:-1):(me>=0?me+1:0)}i=(i+d+L.length)%L.length;iFollow(L[i]);snd('pop');if(ISL.sel){ISL.sel=L[i];islaPanel()}}
+function iFolUI(){const d=$('#ilfol');if(!d)return;const k=ISL.fol;if(!k||!ISL.res[k]){d.hidden=true;return}d.hidden=false;
+ d.innerHTML=`<button class="ilfa" data-act="islfolp" aria-label="Seguir al anterior">◀</button>${iav(k,'s')}<span>Siguiendo a <b>${esc(iname(k))}</b></span><button class="ilfa" data-act="islfoln" aria-label="Seguir al siguiente">▶</button><button class="ilfx" data-act="islunfol" aria-label="Dejar de seguir">✕</button>`}
+function iTap(sx,sy){const c=ISL.cam,wx=c.x+sx/c.z,wy=c.y+sy/c.z;if(ISL.edit){const tx=Math.floor(wx/IST),ty=Math.floor(wy/IST);ISL.hover={tx,ty};islaPlace(tx,ty);return}
+ let best=null,bd=60;for(const s of Object.values(ISL.st||{})){if(s.hidden||(s.act==='sleep'&&!s.walking))continue;const d=Math.hypot(s.x-wx,s.y-50-(s.z||0)-wy);if(d<bd){bd=d;best=s}}
+ if(!best)for(const h of Object.values(ISL.houses)){if(Math.hypot(h.x-wx,h.y-40-wy)<60){best=ISL.st[h.k];break}}
+ const now=performance.now();
+ if(best){const L=ISL.lastTap;if(L&&L.k===best.k&&now-L.t<420){ISL.lastTap=null;ISL.sel=best.k;iFollow(best.k);snd('pop');islaPanel();return}
+  ISL.lastTap={k:best.k,t:now};if(ISL.fol!==best.k){iFollow(best.k);snd('pop');if(!S.islaTip2){S.islaTip2=1;save();toast('📍 Un clic: le sigues · Doble clic: ves su ficha')}}return}
+ ISL.lastTap=null;ISL.sel=null;const p=$('#ilpanel');if(p)p.hidden=true}
+document.addEventListener('keydown',e=>{if(!ISL.on||ISL.edit||e.altKey||e.ctrlKey||e.metaKey)return;if(e.target&&e.target.closest&&e.target.closest('input,textarea,select,[contenteditable]'))return;if($('#ilsheet'))return;
+ if(e.key==='ArrowRight'){e.preventDefault();iFolStep(1)}else if(e.key==='ArrowLeft'){e.preventDefault();iFolStep(-1)}else if(e.key==='Escape'&&ISL.fol){ISL.fol=null;iFolUI()}});
+/* quién está mirando la isla */
+function iViewBeat(){const ch=iCurChan&&iCurChan();if(!ch)return;const now=performance.now();if(now-(ISL.vb||0)<8000)return;ISL.vb=now;ch.send({u:NET.uid,hb:1,n:(info('yo').name||'Alguien').split(' ')[0]})}
+function iViewUI(){const d=$('#ilview');if(!d)return;const now=performance.now(),V=[];const C=ISL.curs||{},H=ISL.view||{};
+ for(const u in H){if(now-H[u].t>26000){delete H[u];continue}V.push({u,n:H[u].n})}for(const u in C){if(!H[u]&&!C[u].gone&&now-C[u].tm<8000)V.push({u,n:C[u].n,sim:u.startsWith('sim')})}
+ const L=[{u:'yo',n:'Tú'}].concat(V);const key=L.map(x=>x.u+x.n).join();if(d.dataset.k===key)return;d.dataset.k=key;
+ const face=x=>x.u==='yo'?iav('yo','xs'):CT[x.u]?av(x.u,'xs',{noframe:1}):`<span class="ilvi">${esc(ini(x.n||'?'))}</span>`;
+ d.innerHTML=`<button class="ilvb" data-act="islview" aria-label="Quién está mirando la isla"><b>👀 ${L.length}</b><span class="ilvf">${L.slice(0,4).map(face).join('')}</span></button><div class="ilvl" ${ISL.viewOpen?'':'hidden'}><small>Mirando la isla ahora</small>${L.map(x=>`<p>${face(x)}<span>${esc(x.n||'Alguien')}</span></p>`).join('')}</div>`}
+/* mover objetos sin gastar puntos */
+async function iMovePlace(tx,ty){const e=ISL.edit,key=tx+','+ty;
+ if(!e.pick){const f=iFindObj(tx,ty,true);if(!f){toast(iFindObj(tx,ty,false)?'Solo puedes mover lo que has puesto tú':'Toca un objeto que hayas puesto tú para moverlo');return}e.pick=f;ISL.flash={tx:f.tx,ty:f.ty,t:performance.now()};snd('pop');islaEditUI();return}
+ const f=e.pick;if(f.tx===tx&&f.ty===ty){e.pick=null;islaEditUI();return}
+ const cx=tx*IST+32,cy=ty*IST+32;if(!iCanEdit(tx,ty,true)){toast(isSand(cx,cy)?'La arena de la playa no se puede cambiar':ISL.treeGrid&&ISL.treeGrid[key]&&!(ISL.cut&&ISL.cut[key])?'Ahí hay un árbol: quítalo primero':'Ahí no se puede poner');return}
+ if(ISL.ed.obj[key]){toast('Ahí ya hay algo');return}
+ const o=ISL.ed.obj[f.key];if(!o||o.by!=='yo'){e.pick=null;islaEditUI();return}
+ const ok=await islaSend('islaed',{a:'ob',x:tx,y:ty,o:o.o,m:o.m||'aero'});if(ok){await islaSend('islaed',{a:'del',x:f.tx,y:f.ty});snd('pop');ISL.flash={tx,ty,t:performance.now()};toast('Movido ✨ (gratis)')}e.pick=null;islaEditUI()}
 
 /* ---------- ruleta de la suerte ---------- */
 const WHEEL=[[5,'#5ec8f5'],[10,'#ffd23f'],[3,'#a8f05a'],[25,'#ff6fa8'],[8,'#9b74ee'],[50,'#ff8a3d'],[15,'#3fe0d0'],[5,'#ffe14d']];
