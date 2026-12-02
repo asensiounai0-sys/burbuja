@@ -1227,6 +1227,14 @@ body.isla-full .about{display:none!important}
 <input type="file" id="vfile" accept="video/*" hidden>
 <script src="config.js"></script>
 <script>
+window.__bootErrs=[];addEventListener('error',e=>{try{__bootErrs.push((e.message||'')+' @'+(e.lineno||'')+':'+(e.colno||''))}catch(x){}});addEventListener('unhandledrejection',e=>{try{__bootErrs.push('promesa: '+((e.reason&&e.reason.message)||e.reason))}catch(x){}});
+function bootFail(e,soft){try{(window.__bootErrs=window.__bootErrs||[]).push(String(e&&e.stack||e).slice(0,300));console.error(e)}catch(x){}if(soft)return;bootShow()}
+function bootShow(){if(document.getElementById('bootfix'))return;const sp=document.getElementById('splash');if(sp)sp.classList.add('hide');const d=document.createElement('div');d.id='bootfix';d.style.cssText='position:fixed;inset:0;z-index:99999;display:grid;place-items:center;background:rgba(10,60,110,.55);font-family:Nunito,sans-serif;padding:16px';
+ d.innerHTML='<div style="max-width:420px;background:#fff;border-radius:22px;padding:20px;box-shadow:0 20px 60px rgba(0,0,0,.3);color:#16304a"><h2 style="margin:0 0 8px">😵 Burbu-JA no ha podido arrancar</h2><p style="margin:0 0 10px;font-weight:700">Prueba «Reparar»: borra solo la copia guardada de la web (no tus datos) y la vuelve a cargar.</p><pre style="white-space:pre-wrap;font-size:11px;background:#f2f6fa;border-radius:10px;padding:8px;max-height:140px;overflow:auto">'+String((window.__bootErrs||[]).join('\n')||'Sin detalles').replace(/</g,'&lt;')+'</pre><div style="display:flex;gap:8px;margin-top:12px"><button id="bfr" style="flex:1;padding:12px;border-radius:14px;border:0;background:#1eaee6;color:#fff;font-weight:900;font-size:15px">🔧 Reparar</button><button id="bfa" style="flex:1;padding:12px;border-radius:14px;border:0;background:#e6f2fa;color:#0a4f80;font-weight:900;font-size:15px">🔁 Reintentar</button></div></div>';
+ document.body.appendChild(d);document.getElementById('bfa').onclick=()=>location.reload();document.getElementById('bfr').onclick=async()=>{try{const R=await navigator.serviceWorker.getRegistrations();for(const r of R)await r.unregister()}catch(x){}try{for(const k of await caches.keys())await caches.delete(k)}catch(x){}location.reload()}}
+setTimeout(()=>{const sp=document.getElementById('splash');if(sp&&!sp.classList.contains('hide'))bootShow()},9000);
+</script>
+<script>
 {
 const ONLINE=!!(window.BURBUJA_CONFIG&&BURBUJA_CONFIG.supabaseUrl&&BURBUJA_CONFIG.supabaseKey&&!/TU-PROYECTO|PEGA/.test(BURBUJA_CONFIG.supabaseUrl+BURBUJA_CONFIG.supabaseKey));
 const NET={uid:null,on:false};
@@ -6817,10 +6825,10 @@ setInterval(()=>{if(!S.set.life||!botsOn()||document.hidden||call)return;const r
  refreshLists()},42000);
 const clk=()=>{$('#clock').textContent=new Date().toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'})};clk();setInterval(clk,15000);
 $('#splashn').textContent=S.set.appName||'Burbu-JA';
-idbOpen().then(()=>{applyS();
+idbOpen().then(()=>{try{applyS()}catch(e){bootFail(e,1)}
  if(!TABV[S.view])S.view=S.tab||'home';
  S.tab=TABV[S.view]?S.view:'home';
- render();setTimeout(()=>{$('#splash').classList.add('hide');if(ONLINE)NET.boot();else if(!IN_CLAUDE&&(!S.acct||!S.acct.verified))authOpen();else if(!S.onb)setTimeout(onboard,500)},650)});
+ try{render()}catch(e){bootFail(e,1);try{S.view='home';S.tab='home';render()}catch(e2){bootFail(e2)}}setTimeout(()=>{$('#splash').classList.add('hide');if(ONLINE)NET.boot();else if(!IN_CLAUDE&&(!S.acct||!S.acct.verified))authOpen();else if(!S.onb)setTimeout(onboard,500)},650)});
 }
 </script>
 </body>
