@@ -1194,6 +1194,8 @@ body.isla-full .about{display:none!important}
 .ilvl{background:rgba(255,255,255,.97);border-radius:16px;box-shadow:0 6px 20px rgba(0,60,120,.22);padding:8px 10px;min-width:150px;max-height:240px;overflow-y:auto}.ilvl[hidden]{display:none}.ilvl small{display:block;font-weight:900;color:#5a7a94;margin-bottom:4px;font-size:11px;text-transform:uppercase}.ilvl p{display:flex;align-items:center;gap:8px;margin:4px 0;font-weight:800;font-size:13px;color:#16304a}
 .ilmvp{margin:8px;font-size:14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 @media(max-width:600px){.ilview{top:calc(104px + env(safe-area-inset-top))}}
+.chedbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 12px;padding:10px 12px;border-radius:16px;background:linear-gradient(#fff6c8,#ffe98a);box-shadow:0 4px 14px rgba(160,120,0,.25);font-weight:800;color:#5a4300}.chedbar span{flex:1;min-width:150px}
+.cwgr{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.cwgr .cwsw{height:54px;border-radius:12px;border:3px solid transparent;display:flex;align-items:flex-end;justify-content:center;padding:4px}.cwgr .cwsw span{font-size:11px;font-weight:900;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.4)}.cwgr .cwsw.on{border-color:#1eaee6}
 </style>
 </head>
 <body>
@@ -2231,7 +2233,7 @@ try{S=JSON.parse(localStorage.getItem('burbuja-v2'))}catch(e){}
 if(!S||S.v!==2)S=DEF();
 {const d=DEF();for(const k in d)if(S[k]===undefined)S[k]=d[k];for(const k in d.set)if(S.set[k]===undefined)S.set[k]=d.set[k];for(const k in d.me)if(S.me[k]===undefined)S.me[k]=k==='avMode'?(S.me.photo?'foto':'personaje'):d.me[k];S.ch={...CHR.DEF,...S.ch};if(!S.draft||!S.draft.imgs)S.draft=NEWDRAFT();if(!S.posts.some(p=>p.id==='p9'))S.posts.push(d.posts.find(p=>p.id==='p9'));if(S.chats.darko){delete S.chats.darko;delete S.unread.darko}if(S.set.bots===undefined)S.set.bots=!ONLINE;S.posts=S.posts.filter(p=>!isBot(p.u));S.posts.forEach(p=>{p.com=(p.com||[]).filter(c=>!isBot(c.u))});S.stories=S.stories.filter(s=>!isBot(s.u));S.notifs=S.notifs.filter(n=>!(n.u&&isBot(n.u)&&['like','follow','com','story','use'].includes(n.k)));if(!S.botClean){S.botClean=1;S.fol=0;S.posts.filter(p=>p.u==='yo').forEach(p=>{p.likes=p.liked?1:0})}}
 if(!S.stories.some(s=>s.u!=='yo'&&Date.now()-s.t<D))S.stories=[...S.stories.filter(s=>s.u==='yo'),...friendStories()];
-if(['user','tag'].includes(S.view)&&!S.arg)S.view='home';if(S.view==='char'||S.view==='studio')S.view='profile';if(S.view==='post'&&!S.posts.some(p=>p.id===S.arg))S.view='home';
+if(S.chEdit){S.ch=S.chEdit.orig;delete S.chEdit}if(['user','tag'].includes(S.view)&&!S.arg)S.view='home';if(S.view==='char'||S.view==='studio')S.view='profile';if(S.view==='post'&&!S.posts.some(p=>p.id===S.arg))S.view='home';
 let warned=false;
 const chOf=k=>k==='yo'?S.ch:(CHP[k]||null);
 const chCache={};let chN=0;
@@ -3411,8 +3413,8 @@ function pplCard(){const E=folEdges(),n=allUsers().length,me=folOf('yo',E);retur
 /* ---------- navegación ---------- */
 const TABV={home:'home',explore:'explore',create:'create',chats:'chats',shop:'shop',profile:'profile',settings:'settings'};
 let hist=[];
-function go(v,arg=null){if(TABV[v]){hist=[];S.tab=v}else hist.push([S.view,S.arg]);S.view=v;S.arg=arg;closeSheet();render()}
-function back(){const p=hist.pop();if(p){S.view=p[0];S.arg=p[1]}else S.view=S.tab||'home';render()}
+function go(v,arg=null){if(S.chEdit&&v!=='char'&&S.view==='char'){iChEdDone(true);return}if(TABV[v]){hist=[];S.tab=v}else hist.push([S.view,S.arg]);S.view=v;S.arg=arg;closeSheet();render()}
+function back(){if(S.chEdit&&S.view==='char'){iChEdDone(true);return}const p=hist.pop();if(p){S.view=p[0];S.arg=p[1]}else S.view=S.tab||'home';render()}
 const unreadN=()=>Object.entries(S.unread).reduce((a,[k,v])=>a+(S.meta[k]?.mute||!S.chats[k]||!visC(k)?0:(v||0)),0);
 const notifN=()=>S.notifs.filter(n=>!n.read).length;
 function renderTop(){
@@ -3778,7 +3780,7 @@ function epBody(){
  return `<div style="padding:4px 10px 0"><input class="field" id="aeq" placeholder="Buscar emoji (feliz, pez, luna…)" aria-label="Buscar emoji" style="min-height:38px;padding:7px 14px"></div>${re.length?`<div class="packh" style="padding:6px 12px 0">Recientes</div><div class="agrid" style="max-height:none;padding-bottom:0">${re.map(x=>`<button data-act="pae" data-v="${x.slice(2)}" title="${esc(AE[x.slice(2)])}">${aeIcon(x.slice(2))}</button>`).join('')}</div>`:''}<div style="padding:6px 10px 0"><button class="lockp mk" data-act="go" data-v="studio" style="width:100%"><span>${ic('plus')} Crear mi propio emoji</span><span>${ic('palette')}</span></button></div>${aeCatBar()}<div class="agrid" id="agr">${aeGrid('')}</div>`}
 function addRecent(k){S.recent=[k,...(S.recent||[]).filter(x=>x!==k)].slice(0,24);save()}
 function openChat(id){if(!S.chats[id])S.chats[id]=[];open=id;S.unread[id]=0;if(NET.isRemote(id))NET.markRead(id);replyTo=null;epOpen=false;rec=null;csq=null;
- const p=$('#chatp');p.innerHTML=`<header class="top"><button class="ib" data-act="closechat" aria-label="Volver">${ic('back')}</button><button class="chd" data-act="chatinfo" style="display:flex;align-items:center;gap:10px">${av(id,'',{dot:1})}<span id="chd" style="min-width:0"></span></button><button class="ib" data-act="call" data-id="${id}" aria-label="Llamada">${ic('phone')}</button><button class="ib" data-act="call" data-id="${id}" data-video="1" aria-label="Videollamada">${ic('video')}</button><button class="ib" data-act="csearch" aria-label="Buscar en el chat">${ic('search')}</button></header>
+ const p=$('#chatp');p.innerHTML=`<header class="top"><button class="ib" data-act="closechat" aria-label="Volver">${ic('back')}</button><button class="chd" data-act="chatinfo" style="display:flex;align-items:center;gap:10px">${av(id,'',{dot:1})}<span id="chd" style="min-width:0"></span></button><button class="ib" data-act="call" data-id="${id}" aria-label="Llamada">${ic('phone')}</button><button class="ib" data-act="call" data-id="${id}" data-video="1" aria-label="Videollamada">${ic('video')}</button><button class="ib" data-act="cwsheet" data-id="${id}" aria-label="Fondo de este chat">${ic('palette')}</button><button class="ib" data-act="csearch" aria-label="Buscar en el chat">${ic('search')}</button></header>
  <div class="csr" id="csr" hidden><input class="field" id="csq" placeholder="Buscar en esta conversación" aria-label="Buscar en el chat"></div><div id="pinslot"></div>
  <div class="cbody">${cwallHTML(id)}<div class="msgs ${S.set.chatChars?'withst':''}" id="msgs"></div>${S.set.chatChars?'<canvas class="cstage" id="cst" aria-label="Vuestros personajes"></canvas>':''}<button class="tobot" id="tobot" data-act="tobot" aria-label="Ir al último mensaje">${ic('back')}</button></div><div id="compose"></div>`;
  renderChat();renderCompose();csSetup(id);p.classList.add('open');refreshLists()}
@@ -4125,7 +4127,7 @@ Object.assign(NET,{A:null,cid:{},key:{},mem:{},lr:{},upc:{},profT:0,lastProf:'',
  applyMe(p){S.me.name=p.name||S.me.name;S.me.user=p.username;S.me.bio=p.bio??S.me.bio;S.me.status=p.status??S.me.status;if(p.h!=null)S.me.h=p.h;if(p.frame!=null)S.me.frame=p.frame;
   if(p.banner)S.me.banner=p.banner;if(p.banner_img)S.me.bannerImg=p.banner_img;if(p.av_mode)S.me.avMode=p.av_mode;if(p.photo)S.me.photo=p.photo;if(p.ch)S.ch={...CHR.DEF,...p.ch};
   if(p.note&&p.note_at)S.note={x:p.note,t:tms(p.note_at)};NET.lastProf=''},
- async profRow(){const P={id:NET.uid,username:S.me.user,name:S.me.name,bio:S.me.bio||'',status:S.me.status||'',h:S.me.h|0,frame:S.me.frame||'',banner:S.me.banner||'colinas',av_mode:S.me.avMode||'personaje',ch:{...S.ch,sty:mySty()},
+ async profRow(){const P={id:NET.uid,username:S.me.user,name:S.me.name,bio:S.me.bio||'',status:S.me.status||'',h:S.me.h|0,frame:S.me.frame||'',banner:S.me.banner||'colinas',av_mode:S.me.avMode||'personaje',ch:{...(S.chEdit?S.chEdit.orig:S.ch),sty:mySty()},
    note:S.note&&Date.now()-S.note.t<864e5?S.note.x:null,note_at:S.note?isoT(S.note.t):null,photo:null,banner_img:null,updated_at:isoT(Date.now())};
   try{if(S.me.photo)P.photo=isLocalRef(S.me.photo)?await netUp(S.me.photo,'avatar_'+Date.now().toString(36)):S.me.photo}catch(e){}
   try{if(S.me.bannerImg)P.banner_img=isLocalRef(S.me.bannerImg)?await netUp(S.me.bannerImg,'banner_'+Date.now().toString(36)):S.me.bannerImg}catch(e){}return P},
@@ -4880,16 +4882,16 @@ function islaRow(r){if(!ISL.R)return;if(ISL.rows.some(x=>x.id===r.id))return;con
 async function islaSend(kind,o){o.tm=inow();o.v=2;const id='i'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);const row={id,user_id:NET.uid,type:kind,name:'isla',code:JSON.stringify(o),url:'-',shared:true};
  const loc0={...o,id,by:'yo',kind};['k','k1','k2','tk'].forEach(f=>{if(loc0[f])loc0[f]=ikey(loc0[f])});ISL.rows.push(loc0);islaApplyRows(o.a==='move'||(o.a==='talk'&&o.s<=ISL.relN));
  if(NET.on){try{await NET.A.ins('stickers',row)}catch(e){ISL.rows=ISL.rows.filter(x=>x.id!==id);islaApplyRows(true);toast('No se ha podido guardar en la isla');return false}}else{S.islaRows=(S.islaRows||[]).concat([loc0]).slice(-3000);save()}return true}
-function iNormRow(o){if(!o.v){if(o.a==='fl'||o.a==='ob'||o.a==='del'||o.a==='cut'){o.x+=4;o.y+=3}else if(o.a==='move'&&typeof o.x==='number'){o.x+=256;o.y+=192}o.v=2}return o}
+function iNormRow(o){for(const f of ['k','k1','k2','tk'])if(typeof o[f]==='string'&&o[f].startsWith('abot:'))o[f]='ab_'+o[f].slice(5);if(!o.v){if(o.a==='fl'||o.a==='ob'||o.a==='del'||o.a==='cut'){o.x+=4;o.y+=3}else if(o.a==='move'&&typeof o.x==='number'){o.x+=256;o.y+=192}o.v=2}return o}
 function islaApplyRows(reset){ISL.uev=[];ISL.talks={};ISL.gifts=[];ISL.needs={};const fl={},ob={},mv={};ISL.rows.forEach(iNormRow);ISL.cut={};ISL.rows.forEach(o=>{if(o.a==='cut'&&!inCore(o.x*IST+32,o.y*IST+32))ISL.cut[o.x+','+o.y]=o.by});
- const rows=[...ISL.rows].sort((a,b)=>a.tm-b.tm||String(a.id).localeCompare(String(b.id)));
+ const chg0=islaSyncAbots();const rows=[...ISL.rows].sort((a,b)=>a.tm-b.tm||String(a.id).localeCompare(String(b.id)));
  for(const o of rows){if(o.a==='ev'&&IEV[o.type])ISL.uev.push({type:o.type,s:o.s,d:IEV[o.type].d,seed:ih('u',o.id),k:o.k,by:o.by,user:1});
   else if(o.a==='talk')ISL.talks[o.s]=(ISL.talks[o.s]||[]).concat([[o.k1,o.k2,o.by,o.x,o.y]]);
-  else if(o.a==='gift')ISL.gifts.push(o);else if(o.a==='move'){(mv[o.k]=mv[o.k]||[]).push({...o,s:o.s??Math.floor(o.tm/ISLT)})}else if(o.a==='need')ISL.needs[o.k+'@'+o.w]=o;
+  else if(o.a==='gift')ISL.gifts.push(o);else if(o.a==='move'){if(o.k===o.by||(ISL.abots[o.k]&&ISL.abots[o.k].by===o.by)||(ISL.res[o.k]&&ISL.res[o.k].bot))(mv[o.k]=mv[o.k]||[]).push({...o,s:o.s??Math.floor(o.tm/ISLT)})}else if(o.a==='need')ISL.needs[o.k+'@'+o.w]=o;
   else if(o.a==='fl'){if(iCanEdit(o.x,o.y))fl[o.x+','+o.y]={f:o.f,by:o.by}}
   else if(o.a==='ob'){const key=o.x+','+o.y;if(!ob[key]&&iCanEdit(o.x,o.y,true))ob[key]={o:o.o,m:o.m,by:o.by,id:o.id}}
   else if(o.a==='del'){const key=o.x+','+o.y;if(ob[key]&&ob[key].by===o.by)delete ob[key]}}
- ISL.uev.sort((a,b)=>a.s-b.s);ISL.moves=mv;ISL.ed={floor:fl,obj:ob};ISL.evc=new Map();if(islaSyncAbots())reset=true;if(reset)islaReset()}
+ ISL.uev.sort((a,b)=>a.s-b.s);ISL.moves=mv;ISL.ed={floor:fl,obj:ob};ISL.evc=new Map();if(chg0||islaSyncAbots())reset=true;if(reset)islaReset()}
 /* ----- mapa ----- */
 function islaBuild(){if(ISL.built)return;const W=CAL.A&&CAL.A.world;if(!W)return;ISL.built=true;const MP={};W.maps.forEach(m=>MP[m.id]=m);ISL.maps=MP;const R=irng(4242),items=[];const far=(x,y,d)=>items.every(o=>Math.hypot(o.x-x,o.y-y)>d);
  const place=(z,nT,nP,avoid)=>{const m=MP[z.m];let k=0;for(let n=0;n<400&&k<nT;n++){const x=z.x+50+R()*(z.w-100),y=z.y+90+R()*(z.h-120);if(avoid&&avoid(x,y))continue;if(!far(x,y,110))continue;items.push({kind:'tree',m:z.m,type:m.trees[Math.floor(R()*m.trees.length)],x,y,i:n,h:R()});k++}
@@ -5160,7 +5162,7 @@ function islaDraw(now){const cv=$('#islcv');if(!cv)return;const rc=cv.getBoundin
  for(let ty=y0;ty<y1;ty++)for(let tx=x0;tx<x1;tx++){const px=tx*IST,py=ty*IST,cx=px+32,cy=py+32,ed=ISL.ed.floor[tx+','+ty];let col=null;
   if(ed)col=iFloorCol(ed.f,tx,ty);
   if(!col){if(isSea(cx,cy)){const d=ishore(cx,cy);col=d>ISEA-70?'#7fe0f5':d>ISEA-170?'#4cc6ec':'#2fa8d8'}else if(isSand(cx,cy))col=(tx+ty)&1?'#f2deb2':'#f6e6bf';else if(inCore(cx,cy)&&!inCore(cx,cy,-IST))col=(tx+ty)&1?'#e4f2fc':'#eef8ff';else if(inCore(cx,cy)){const zn=iZoneAt(cx,cy),m=zn&&MP[zn.m];col=m?((tx+ty)&1?m.f2:m.f1):((tx+ty)&1?'#e4f2fc':'#eef8ff')}else if(nearPath(cx,cy,46))col=(tx+ty)&1?'#eadbb8':'#f0e4c6';else{const v=inoise(cx*1.7,cy*1.3);col=v>60?((tx+ty)&1?'#86d070':'#8fd87a'):((tx+ty)&1?'#95d880':'#9fe08a')}}
-  c.fillStyle=col;c.fillRect(px,py,IST+.6,IST+.6);if(hi){c.fillStyle='rgba(255,255,255,.14)';c.beginPath();c.ellipse(px+32,py+24,24,9,-.4,0,7);c.fill();if(ed&&ed.f==='flores'){iEmo(c,'🌼',px+18,py+20,13);iEmo(c,'🌸',px+44,py+42,12)}}}
+  c.fillStyle=col;c.fillRect(px,py,IST+.6,IST+.6);if(hi){c.fillStyle='rgba(255,255,255,.14)';c.beginPath();c.ellipse(px+32,py+24,24,9,-.4,0,7);c.fill();if(ed&&ed.f==='flores'){iEmo(c,'🌼',px+18,py+20,13);iEmo(c,'🌸',px+44,py+42,12)}else if(ed)iFloorDeco(c,ed.f,px,py,tx,ty,t)}}
  if(hi){c.strokeStyle='rgba(255,255,255,.35)';c.lineWidth=3;for(let k=0;k<8;k++){const yy=Math.floor(cam.y/90)*90+k*90;c.beginPath();for(let xx=Math.floor(cam.x/40)*40-40;xx<cam.x+W+40;xx+=40){const v=Math.sin(xx*.01+t*1.2+k)*8;if(isSea(xx,yy)){c.lineTo(xx,yy+v)}else c.moveTo(xx,yy+v)}c.stroke()}}
  iCoreCurb(c);
  const vis=(x,y,m)=>x>cam.x-(m||200)&&x<cam.x+W+(m||200)&&y>cam.y-80&&y<cam.y+H+(m||260);
@@ -5365,7 +5367,7 @@ function iState(r,T){const n=Math.floor(T/ISLT);iEnsure(n);const t0=n*ISLT,p0=iP
  return s}
 function iMood(k,T){let m=60+ihf('md',iid(k),iday(T))*25;const day0=(iday(T)*86400000)-3600000;ISL.gifts.forEach(g=>{if(g.k===k&&g.tm>day0)m+=8});Object.values(ISL.needs).forEach(o=>{if(o.k===k&&o.tm>day0)m+=10});
  (ISL.feel[k]||[]).forEach(f=>{if(T>=f.t0&&T<f.t1)m+=f.emo==='enfado'||f.emo==='triste'||f.emo==='verguenza'?-18:12});return Math.max(3,Math.min(100,Math.round(m)))}
-function iActor(c,s,t,T){if(s.hidden)return;if(s.act==='slide'&&!s.walking&&!(s.r.k==='yo'&&ISL.grab))s=iSlideS(s,t);const r=s.r,ch=s.zomb?Object.assign({},ichOf(r.k)||CHR.DEF,{body:'#8ad86a',body2:'#5a9a4a',cloth:'#7a5aa0'}):s.sick?Object.assign({},ichOf(r.k)||CHR.DEF,{body:'#b8f0a0'}):(ichOf(r.k)||CHR.DEF),sc=1.15,act=s.act,ph=ih('ph',r.id)%100/10,grab=r.k==='yo'&&ISL.grab;let ov={};
+function iActor(c,s,t,T){if(s.hidden)return;if(s.act==='slide'&&!s.walking&&!(ISL.grab&&ISL.grab.k===s.r.k))s=iSlideS(s,t);const r=s.r,ch=s.zomb?Object.assign({},ichOf(r.k)||CHR.DEF,{body:'#8ad86a',body2:'#5a9a4a',cloth:'#7a5aa0'}):s.sick?Object.assign({},ichOf(r.k)||CHR.DEF,{body:'#b8f0a0'}):(ichOf(r.k)||CHR.DEF),sc=1.15,act=s.act,ph=ih('ph',r.id)%100/10,grab=ISL.grab&&ISL.grab.k===r.k&&ISL.grab;let ov={};
  if(s.emo)ov=Object.assign({},XF[s.emo]||{});if((act==='sleep'||act==='nap')&&!s.emo)ov=Object.assign({},XF.dormido);if(grab)ov=Object.assign({},XF.susto);if(s.say&&s.talking)ov.mouth=Math.floor(t*9)%2?'abierta':(ov.mouth||'o');
  const dance=act==='dance'||act==='party'||act==='sing'||s.anim==='dance';let dy=-(s.z||0),rot=s.rot||0,sx=1,sy=1,dx=0;
  if(dance){dy-=Math.abs(Math.sin(t*6+ph))*14;rot+=Math.sin(t*6+ph)*.12}if(act==='jump')dy-=Math.abs(Math.sin(t*3+ph))*60;if(act==='meditate')dy-=12+Math.sin(t*1.5+ph)*6;
@@ -5491,7 +5493,7 @@ function islaAdminAct(a,b){const e=ISL.bed,keep=()=>{const sb=$('#ilsheet .ilsb'
  if(a==='islbopt'){keep();e.ch[e.cat]=b.dataset.v;islaBotEdUI();return true}
  if(a==='islbcol'){keep();e.ch[b.dataset.k]=b.dataset.v;islaBotEdUI();return true}
  if(a==='islbrand'){keep();e.ch=islaRandCh();islaBotEdUI();return true}
- if(a==='islbsave'){keep();const name=(e.name||'').trim();if(!name){toast('Ponle un nombre al bot');return true}let ch=e.ch;try{if(CAL.A&&CAL.A.clean)ch=CAL.A.clean(ch)}catch(er){}
+ if(a==='islbsave'){keep();const name=(e.name||'').trim();if(!name){toast('Ponle un nombre');return true}let ch=e.ch;try{if(CAL.A&&CAL.A.clean)ch=CAL.A.clean(ch)}catch(er){}
   islaSend('islaev',{a:'abot',bid:e.bid,name,ch,pers:e.pers}).then(ok=>{if(ok){toast(e.isNew?`¡${name} se ha mudado a la isla! 🤖`:'Bot guardado');ISL.bed=null;islaAdminSheet()}});return true}
  return false}
 
@@ -5704,12 +5706,13 @@ function iDockHTML(){const B=[['islme','🧑','Mi personaje'],['islnews','📰',
 function iDock(){const d=$('#ildock');if(d)d.innerHTML=iDockHTML()}
 /* ----- editor de personaje de la isla (tuyo o de un bot) ----- */
 function iPedNew(mode,k){const P=mode==='me'?iProf('yo'):k?iProf(k):{pers:'simpatico',voz:Object.assign({},IVDEF,{p:.8+Math.random()*.6}),mul:'',fr:{}};const b=k&&ISL.abots[k];
- ISL.ped={mode,tab:mode==='me'?'pers':'look',k:k||null,bid:b?b.bid:Date.now().toString(36)+Math.random().toString(36).slice(2,6),isNew:mode==='bot'&&!b,name:b?b.name:'',ch:mode==='bot'?(b?Object.assign({},CHR.DEF,b.ch):islaRandCh()):ichOf('yo'),cat:'shape',pers:P.pers||(mode==='bot'?'simpatico':''),voz:Object.assign({},P.voz),mul:P.mul||'',fr:Object.assign({},P.fr),temas:(P.temas||[]).slice()};iPedUI()}
+ ISL.ped={mode,tab:'pers',from:(k&&ISL.abots[k]&&ISL.abots[k].by==='yo')||(!k&&ISL.newMio)?'mis':'adm',k:k||null,bid:b?b.bid:Date.now().toString(36)+Math.random().toString(36).slice(2,6),isNew:mode==='bot'&&!b,name:b?b.name:'',ch:mode==='bot'?(b?Object.assign({},CHR.DEF,b.ch):islaRandCh()):ichOf('yo'),cat:'shape',pers:P.pers||(mode==='bot'?'simpatico':''),voz:Object.assign({},P.voz),mul:P.mul||'',fr:Object.assign({},P.fr),temas:(P.temas||[]).slice()};iPedUI()}
 function iPedKeep(){const e=ISL.ped;if(!e)return;const v=id=>{const x=$('#'+id);return x?x.value:null};const n=v('ipdname');if(n!=null)e.name=n;const m=v('ipdmul');if(m!=null)e.mul=m.slice(0,24);['hola','feliz','enfado','triste'].forEach(f=>{const x=v('ipdfr_'+f);if(x!=null)e.fr[f]=x.slice(0,50)});const sb=$('#ilsheet .ilsb');ISL.pedScroll=sb?sb.scrollTop:0}
 function iPedUI(){const e=ISL.ped;if(!e)return;const O=CHR.OPTS||{},C=CHR.COLORS||[];const bot=e.mode==='bot';
- const tabs=(bot?[['look','🎨 Aspecto']]:[]).concat([['pers','💭 Gustos'],['voz','🗣️ Voz'],['fr','💬 Frases']]);
+ const tabs=[['pers','💭 Gustos'],['voz','🗣️ Voz'],['fr','💬 Frases']].concat(bot?[]:[['mis','👥 Personajes']]);
  let body='';
- if(e.tab==='look'){const L=O[e.cat]||[];body=`<div class="ipdlbl">Elige qué cambiar</div><div class="ilcats">${IBEDK.filter(([k])=>O[k]).map(([k,n])=>`<button class="${e.cat===k?'on':''}" data-act="ipdcat" data-v="${k}">${n}</button>`).join('')}</div>
+ if(e.tab==='mis')body=iMiosHTML();
+ else if(e.tab==='look'){const L=O[e.cat]||[];body=`<div class="ipdlbl">Elige qué cambiar</div><div class="ilcats">${IBEDK.filter(([k])=>O[k]).map(([k,n])=>`<button class="${e.cat===k?'on':''}" data-act="ipdcat" data-v="${k}">${n}</button>`).join('')}</div>
   <div class="ipdgrid">${L.map(([v,n])=>`<button class="${e.ch[e.cat]===v?'on':''}" data-act="ipdopt" data-v="${esc(v)}">${esc(n)}</button>`).join('')}</div>
   <details class="ipdcols"><summary>🎨 Colores</summary>${IBEDC.map(([k,n])=>`<div class="ipdlbl">${n}</div><div class="sws small">${C.slice(0,28).map(col=>`<button class="cs ${e.ch[k]===col?'on':''}" style="background:${col}" data-act="ipdcol" data-k="${k}" data-v="${col}" aria-label="${n} ${col}"></button>`).join('')}</div>`).join('')}</details>
   <button class="btn gh s" data-act="ipdrand" style="margin-top:8px">🎲 Aspecto aleatorio</button>`}
@@ -5727,10 +5730,10 @@ function iPedUI(){const e=ISL.ped;if(!e)return;const O=CHR.OPTS||{},C=CHR.COLORS
   <div class="ilcats">${IMULS.map(m=>`<button data-act="ipdmulp" data-v="${esc(m)}">${esc(m)}</button>`).join('')}</div>
   ${[['hola','👋 Saludo','¡Holiii!'],['feliz','😄 Cuando está contento','¡Qué día más bonito!'],['enfado','😤 Cuando se enfada','¡Me tienes harto!'],['triste','😢 Cuando está triste','Hoy no es mi día…']].map(([f,n,ph])=>`<label class="ipdlbl" for="ipdfr_${f}">${n}</label><input class="field" id="ipdfr_${f}" maxlength="50" value="${esc(e.fr[f]||'')}" placeholder="${ph}">`).join('')}`;
  const nm=bot?(e.name||'Nuevo bot'):iname('yo');
- islaSheet(bot?(e.isNew?'🤖 Crear bot':'🤖 Editar bot'):'🧑 Mi personaje en la isla',`<div class="ipdtop"><canvas id="ilbcv" width="240" height="240"></canvas><div class="ipdtopr">${bot?`<label class="ipdlbl" for="ipdname">Nombre</label><input class="field" id="ipdname" maxlength="24" value="${esc(e.name)}" placeholder="Por ejemplo: Burbujín">`:`<b class="ipdnm">${esc(nm)}</b><button class="btn gh s" data-act="ipdlook">🎨 Cambiar aspecto</button>`}
+ islaSheet(bot?(e.from==='mis'?(e.isNew?'✨ Nuevo personaje':'✨ Editar personaje'):(e.isNew?'🤖 Crear bot':'🤖 Editar bot')):'🧑 Mi personaje en la isla',`<div class="ipdtop"><canvas id="ilbcv" width="240" height="240"></canvas><div class="ipdtopr">${bot?`<label class="ipdlbl" for="ipdname">Nombre</label><input class="field" id="ipdname" maxlength="24" value="${esc(e.name)}" placeholder="Por ejemplo: Burbujín"><button class="btn g s" data-act="ipdlook2">🎨 Cambiar su aspecto</button>`:`<b class="ipdnm">${esc(nm)}</b><button class="btn gh s" data-act="ipdlook">🎨 Cambiar aspecto</button>`}
   <div class="ipdsum">${(e.temas||[]).map(t=>ITEMAS[t].e).join('')} ${e.pers?esc((IPERS.find(p=>p[0]===e.pers)||[,''])[1]):'🎲 A su aire'} · ${e.voz.st==='mudo'?'🤐 Sin voz':e.voz.st==='burbu'?'🫧 Burbujeo':'🗣️ Voz hablada'}${e.mul?` · «${esc(e.mul)}»`:''}</div></div></div>
   <div class="ipdtabs">${tabs.map(([k,n])=>`<button class="${e.tab===k?'on':''}" data-act="ipdtab" data-v="${k}">${n}</button>`).join('')}</div><div class="ipdbody">${body}</div>
-  <div class="ipdsave"><button class="btn g w" data-act="ipdsave">${ic('save')}<span>${bot?(e.isNew?'Crear bot y ponerlo en la isla':'Guardar bot'):'Guardar'}</span></button></div>`);
+  <div class="ipdsave"><button class="btn g w" data-act="ipdsave">${ic('save')}<span>${bot?(e.isNew?(e.from==='mis'?'Crear personaje y ponerlo en la isla':'Crear bot y ponerlo en la isla'):'Guardar'):'Guardar'}</span></button></div>`);
  ISL.bed={ch:e.ch};islaBotPrev();const sb=$('#ilsheet .ilsb');if(sb&&ISL.pedScroll)sb.scrollTop=ISL.pedScroll;
  document.querySelectorAll('#ilsheet input[type=range]').forEach(r=>r.addEventListener('input',()=>{e.voz[r.dataset.k]=+r.value}))}
 function iSl(k,n,a,b,mn,mx,v){return `<div class="ipdsl"><div class="ipdlbl">${n}</div><div class="ipdslr"><small>${a}</small><input type="range" min="${mn}" max="${mx}" step="0.05" value="${v}" data-k="${k}" aria-label="${n}"><small>${b}</small></div></div>`}
@@ -5750,22 +5753,25 @@ function iPedAct(a,b){const e=ISL.ped;
  if(a==='ipdtab'){e.tab=b.dataset.v;ISL.pedScroll=0}
  else if(a==='ipdcat')e.cat=b.dataset.v;else if(a==='ipdopt')e.ch[e.cat]=b.dataset.v;else if(a==='ipdcol')e.ch[b.dataset.k]=b.dataset.v;else if(a==='ipdrand')e.ch=islaRandCh();
  else if(a==='ipdpers')e.pers=b.dataset.v;else if(a==='ipdst')e.voz.st=b.dataset.v;else if(a==='ipdvi')e.voz.vi=+b.dataset.v;else if(a==='ipdw')e.voz.w=b.dataset.v;
- else if(a==='ipdmulp')e.mul=b.dataset.v;else if(a==='ipdtema'){const t=b.dataset.v;e.temas=e.temas||[];if(e.temas.includes(t))e.temas=e.temas.filter(x=>x!==t);else if(e.temas.length>=3){toast('Máximo 3 temas favoritos');return true}else e.temas.push(t)}
+ else if(a==='ipdmulp')e.mul=b.dataset.v;
+ else if(a==='ipdlook2'){iChEdStart();return true}
+ else if(a==='ipdnewmio'){if(!amAdmin()&&iMios().length>=IMAXMIOS){toast(`Ya tienes ${IMAXMIOS} personajes`);return true}if(!CAL.ready){toast('Espera un momento, cargando personajes…');return true}ISL.newMio=1;ISL.pedScroll=0;iPedNew('bot',null);ISL.newMio=0;return true}
+ else if(a==='ipdseguir'){islaSheet();iFollow(b.dataset.id);return true}else if(a==='ipdtema'){const t=b.dataset.v;e.temas=e.temas||[];if(e.temas.includes(t))e.temas=e.temas.filter(x=>x!==t);else if(e.temas.length>=3){toast('Máximo 3 temas favoritos');return true}else e.temas.push(t)}
  else if(a==='ipdlook'){islaClose();go('char');return true}
  else if(a==='ipdtest'){iAC();const nm=e.mode==='bot'?(e.name||'un bot'):iname('yo');let t=`¡Hola! Soy ${nm}. ¡Qué buen día hace en la isla!`;if(e.mul)t+=' '+e.mul;IVO.q=[];iTTSUnlock();setTimeout(()=>iSpeak(t,e.voz,1),150);return true}
  else if(a==='ipdsave'){const clean={st:e.voz.st,p:+(+e.voz.p).toFixed(2),r:+(+e.voz.r).toFixed(2),i:+(+e.voz.i).toFixed(2),w:e.voz.w,vi:e.voz.vi|0},fr={};for(const f in e.fr){const v=String(e.fr[f]||'').trim();if(v)fr[f]=v.slice(0,50)}
   if(e.mode==='me'){const temas=(e.temas||[]).filter(t=>ITEMAS[t]).slice(0,3);S.islaProf={pers:e.pers,voz:clean,mul:e.mul.trim(),fr,temas};save();islaSend('islaed',{a:'perfil',k:iid('yo'),pers:e.pers,voz:clean,mul:e.mul.trim(),fr,temas}).then(ok=>{if(ok){toast('¡Guardado! Así será tu personaje en la isla');ISL.ped=null;islaSheet()}});return true}
-  const name=(e.name||'').trim();if(!name){toast('Ponle un nombre al bot');e.tab=e.tab;iPedUI();return true}let ch=e.ch;try{if(CAL.A&&CAL.A.clean)ch=CAL.A.clean(ch)}catch(er){}
-  islaSend('islaed',{a:'abot',bid:e.bid,name,ch,pers:e.pers,voz:clean,mul:e.mul.trim(),fr,temas:(e.temas||[]).filter(t=>ITEMAS[t]).slice(0,3)}).then(ok=>{if(ok){toast(e.isNew?`¡${name} se ha mudado a la isla! 🤖`:'Bot guardado');ISL.ped=null;islaAdminSheet()}});return true}
+  const name=(e.name||'').trim();if(!name){toast('Ponle un nombre');e.tab=e.tab;iPedUI();return true}let ch=e.ch;try{if(CAL.A&&CAL.A.clean)ch=CAL.A.clean(ch)}catch(er){}
+  islaSend('islaed',{a:'abot',bid:e.bid,name,ch,pers:e.pers,voz:clean,mul:e.mul.trim(),fr,temas:(e.temas||[]).filter(t=>ITEMAS[t]).slice(0,3)}).then(ok=>{if(ok){toast(e.isNew?`¡${name} se ha mudado a la isla! 🏝️`:'Guardado');const fm=e.from;ISL.ped=null;if(fm==='mis'){iPedNew('me');ISL.ped.tab='mis';iPedUI()}else islaAdminSheet()}});return true}
  iPedUI();return true}
 function islaAdminSheet(){if(!amAdmin())return;const L=Object.entries(ISL.abots||{});
- islaSheet('🛠️ Bots de la isla',`<p class="ipdhelp">Eres el administrador. Los bots que crees viven en la isla de todo el mundo, como un vecino más, con su aspecto, personalidad y voz.</p><button class="btn g w" data-act="islbnew">${ic('plus')}<span>Crear un bot nuevo</span></button>
- <div class="ipdbots">${L.length?L.map(([k,b])=>`<div class="ipdbot">${iav(k,'')}<p><b>${esc(b.name)}</b><small>${esc((IPERS.find(p=>p[0]===b.pers)||[,'🎲 A su aire'])[1])}${b.mul?` · «${esc(b.mul)}»`:''}</small></p><button class="btn gh s" data-act="islbedit" data-id="${k}">${ic('edit')}Editar</button><button class="ib sm" data-act="islbdel" data-id="${k}" aria-label="Borrar ${esc(b.name)}">${ic('trash')}</button></div>`).join(''):'<p class="empty">Aún no has creado ningún bot.</p>'}</div>`)}
+ islaSheet('🛠️ Bots y personajes de la isla',`<p class="ipdhelp">Eres el administrador. Puedes crear bots sin límite y quitar cualquier personaje creado por los jugadores.</p><button class="btn g w" data-act="islbnew">${ic('plus')}<span>Crear un bot nuevo</span></button>
+ <div class="ipdbots">${L.length?L.map(([k,b])=>`<div class="ipdbot">${iav(k,'')}<p><b>${esc(b.name)}</b><small>${b.by==='yo'?'Tuyo':'De '+esc(info(b.by).name||'otro jugador')} · ${esc((IPERS.find(p=>p[0]===b.pers)||[,'🎲 A su aire'])[1])}</small></p>${b.by==='yo'?`<button class="btn gh s" data-act="islbedit" data-id="${k}">${ic('edit')}Editar</button>`:''}<button class="ib sm" data-act="islbdel" data-id="${k}" aria-label="Borrar ${esc(b.name)}">${ic('trash')}</button></div>`).join(''):'<p class="empty">Aún no hay bots ni personajes creados.</p>'}</div>`)}
 function islaAdminAct(a,b){
  if(a==='isladmin'){islaAdminSheet();return true}
  if(a==='islbnew'){if(!CAL.ready){toast('Espera un momento, cargando personajes…');return true}ISL.pedScroll=0;iPedNew('bot',null);return true}
- if(a==='islbedit'){ISL.pedScroll=0;iPedNew('bot',b.dataset.id);return true}
- if(a==='islbdel'){const k=b.dataset.id,bt=ISL.abots[k];if(bt&&confirm(`¿Quitar a ${bt.name} de la isla para todos?`)){islaSend('islaed',{a:'abot',bid:bt.bid,del:1}).then(()=>islaAdminSheet())}return true}
+ if(a==='islbedit'){const bt=ISL.abots[b.dataset.id];if(bt&&bt.by!=='yo'&&!amAdmin())return true;ISL.pedScroll=0;iPedNew('bot',b.dataset.id);return true}
+ if(a==='islbdel'){const k=b.dataset.id,bt=ISL.abots[k];if(bt&&(bt.by==='yo'||amAdmin())&&confirm(`¿Quitar a ${bt.name} de la isla para todos?`)){islaSend('islaed',{a:'abot',bid:bt.bid,del:1}).then(()=>{if(ISL.ped&&ISL.ped.tab==='mis'){iPedNew('me');ISL.ped.tab='mis';iPedUI()}else if(amAdmin())islaAdminSheet();else islaSheet()})}return true}
  if(a==='islcat'){if(ISL.edit){ISL.edit.cat=b.dataset.v;islaEditUI()}return true}
  return iPedAct(a,b)}
 function islaSyncAbots(){const A={};for(const o of [...ISL.rows].sort((a,b)=>a.tm-b.tm)){if(o.a!=='abot'||!o.bid||!isAdminK(o.by))continue;const k='ab_'+o.bid;if(o.del)delete A[k];else A[k]={bid:o.bid,name:String(o.name||'Bot').slice(0,24),ch:o.ch||{},pers:o.pers||'',voz:o.voz||null,mul:o.mul||'',fr:o.fr||{},temas:o.temas||[],tm:A[k]?A[k].tm:o.tm,kind:o.kind}}
@@ -5881,6 +5887,92 @@ async function iMovePlace(tx,ty){const e=ISL.edit,key=tx+','+ty;
 const iBubSec=()=>S.islaBub===undefined?4:+S.islaBub;
 function iSayHold(){const D=iBubSec()*1000,now=performance.now(),H=ISL.sayH=ISL.sayH||{};if(!D){ISL.sayH={};return}
  for(const k in ISL.st){const s=ISL.st[k];if(s.hidden){delete H[k];continue}if(s.say){if(!H[k]||H[k].t!==s.say)H[k]={t:s.say,u:now+D};else H[k].u=Math.max(H[k].u,now+D)}else if(H[k]){if(now<H[k].u)s.say=H[k].t;else delete H[k]}}}
+
+/* ===== isla: hasta 5 personajes propios por jugador, editor de aspecto de la app, arrastrar con pulsación larga ===== */
+const IMAXMIOS=5;
+const iMine=k=>k==='yo'||!!(ISL.abots&&ISL.abots[k]&&ISL.abots[k].by==='yo');
+const iMios=()=>Object.entries(ISL.abots||{}).filter(([k,b])=>b.by==='yo');
+function islaSyncAbots(){const A={},cnt={};for(const o of [...ISL.rows].sort((a,b)=>a.tm-b.tm)){if(o.a!=='abot'||!o.bid)continue;const k='ab_'+o.bid,adm=isAdminK(o.by);
+  if(A[k]&&A[k].by!==o.by&&!adm)continue;
+  if(o.del){if(A[k]){cnt[A[k].by]=(cnt[A[k].by]||1)-1;delete A[k]}continue}
+  if(!A[k]){if(!adm&&(cnt[o.by]||0)>=IMAXMIOS)continue;cnt[o.by]=(cnt[o.by]||0)+1}
+  A[k]={bid:o.bid,name:String(o.name||'Personaje').slice(0,24),ch:o.ch||{},pers:o.pers||'',voz:o.voz||null,mul:o.mul||'',fr:o.fr||{},temas:o.temas||[],tm:A[k]?A[k].tm:o.tm,kind:o.kind,by:A[k]?A[k].by:o.by}}
+ iSyncProf();const old=JSON.stringify(Object.keys(ISL.abots||{}).sort()),now=JSON.stringify(Object.keys(A).sort()),chg=old!==now||JSON.stringify(ISL.abots||{})!==JSON.stringify(A);ISL.abots=A;if(!chg)return false;
+ ISL.R=ISL.R.filter(r=>!r.ab);Object.keys(A).forEach(k=>{ISL.R.push({k,id:'abot:'+A[k].bid,ab:1});ISL.rid[k]='abot:'+A[k].bid;ISL.pdata[k]={caps:[],tags:[],songs:[]}});
+ ISL.R.sort((a,b)=>(a.bot?1:0)-(b.bot?1:0)||String(a.id).localeCompare(String(b.id)));ISL.res={};ISL.R.forEach(x=>ISL.res[x.k]=x);islaHouses();for(const k in chCache)if(k.includes('"ab_'))delete chCache[k];return true}
+/* editar el aspecto con el editor de personaje de la propia app */
+function iChEdStart(){const e=ISL.ped;if(!e)return;iPedKeep();S.chEdit={orig:JSON.parse(JSON.stringify(S.ch)),ped:JSON.parse(JSON.stringify(e))};S.ch=Object.assign({},CHR.DEF,e.ch);save();islaClose();go('char');toast(`🎨 Estás vistiendo a ${e.name||'tu personaje'}. Pulsa «Listo» cuando acabes`)}
+function iChEdDone(keep){const E=S.chEdit;if(!E)return;const ped=E.ped;if(keep)ped.ch=JSON.parse(JSON.stringify(S.ch));S.ch=E.orig;delete S.chEdit;save();ISL.pedScroll=0;
+ islaOpen();const w=()=>{if(ISL.on&&ISL.R&&CAL.ready){ISL.ped=ped;iPedUI()}else setTimeout(w,250)};setTimeout(w,400)}
+function iChEdBar(){const E=S.chEdit;if(!E)return '';return `<div class="chedbar"><span>🎨 Vistiendo a <b>${esc(E.ped.name||'tu personaje')}</b> para la isla</span><button class="btn g s" data-act="chedok">✅ Listo</button><button class="btn gh s" data-act="chedx">Cancelar</button></div>`}
+/* lista de mis personajes */
+function iMiosHTML(){const L=iMios(),adm=amAdmin(),max=adm?'∞':IMAXMIOS;
+ return `<p class="ipdhelp">Puedes tener hasta ${IMAXMIOS} personajes más en la isla, además del tuyo. Viven allí como un vecino más y los puedes arrastrar como al tuyo.</p>
+ <button class="btn g w" data-act="ipdnewmio" ${!adm&&L.length>=IMAXMIOS?'disabled':''}>${ic('plus')}<span>Crear un personaje (${L.length}/${max})</span></button>
+ <div class="ipdbots">${L.length?L.map(([k,b])=>`<div class="ipdbot">${iav(k,'')}<p><b>${esc(b.name)}</b><small>${esc((IPERS.find(p=>p[0]===b.pers)||[,'🎲 A su aire'])[1])}${b.mul?` · «${esc(b.mul)}»`:''}</small></p><button class="btn gh s" data-act="ipdseguir" data-id="${k}" aria-label="Seguir a ${esc(b.name)}">📍</button><button class="btn gh s" data-act="islbedit" data-id="${k}">${ic('edit')}Editar</button><button class="ib sm" data-act="islbdel" data-id="${k}" aria-label="Borrar ${esc(b.name)}">${ic('trash')}</button></div>`).join(''):'<p class="empty">Aún no has creado ningún personaje.</p>'}</div>`}
+/* arrastrar: pulsación larga o mover el dedo encima de un personaje tuyo · un toque: seguir · doble toque: ficha */
+function iPtr(cv){const P=ISL.ptr={};const pt=e=>{const r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]};const W2=q=>{const c=ISL.cam;return {x:c.x+q[0]/c.z,y:c.y+q[1]/c.z}};
+ const mineAt=w=>{let best=null,bd=46;for(const s of Object.values(ISL.st||{})){if(s.hidden||!iMine(s.k))continue;const d=Math.hypot(s.x-w.x,s.y-45-(s.z||0)-w.y);if(d<bd){bd=d;best=s}}return best};
+ const startGrab=(k,w)=>{ISL.grab={k,x:w.x,y:w.y+40};ISL.drag=null;ISL.follow=false;clearTimeout(ISL.holdT);snd('pop')};
+ cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);const q=pt(e);P[e.pointerId]=q;const ids=Object.keys(P);
+  if(ids.length===1){const w=W2(q),mine=!ISL.edit&&mineAt(w);
+   ISL.drag={x:q[0],y:q[1],cx:ISL.cam.x,cy:ISL.cam.y,moved:0,mine:mine?mine.k:null,other:!mine&&!!(ISL.st&&Object.values(ISL.st).some(s=>!iMine(s.k)&&!s.hidden&&Math.hypot(s.x-w.x,s.y-45-w.y)<40))};
+   clearTimeout(ISL.holdT);if(mine)ISL.holdT=setTimeout(()=>{const d=ISL.drag;if(d&&d.mine&&d.moved<=8&&Object.keys(P).length===1){const cur=P[e.pointerId]||q;startGrab(d.mine,W2(cur));if(navigator.vibrate)try{navigator.vibrate(15)}catch(er){}}},380)}
+  else if(ids.length===2){ISL.grab=null;clearTimeout(ISL.holdT);const [a,b]=ids.map(i=>P[i]);ISL.pinch={d:Math.hypot(a[0]-b[0],a[1]-b[1]),z:ISL.cam.z}}});
+ cv.addEventListener('pointermove',e=>{const q=pt(e);if(ISL.edit){const c=ISL.cam;ISL.hover={tx:Math.floor((c.x+q[0]/c.z)/IST),ty:Math.floor((c.y+q[1]/c.z)/IST)}}if(!P[e.pointerId])return;P[e.pointerId]=q;
+  if(ISL.grab){const w=W2(q);ISL.grab={k:ISL.grab.k,x:w.x,y:w.y+40};const c=ISL.cam,m=60/c.z;if(q[0]<40)c.x-=m*.15;if(q[0]>ISL.W-40)c.x+=m*.15;if(q[1]<90)c.y-=m*.15;if(q[1]>ISL.H-60)c.y+=m*.15;iClamp();return}
+  const ids=Object.keys(P);if(ids.length===2&&ISL.pinch){const [a,b]=ids.map(i=>P[i]);iZoom(ISL.pinch.z*Math.hypot(a[0]-b[0],a[1]-b[1])/ISL.pinch.d/ISL.cam.z,(a[0]+b[0])/2,(a[1]+b[1])/2);if(ISL.drag)ISL.drag.moved=99;return}
+  const d=ISL.drag;if(!d)return;const dx=q[0]-d.x,dy=q[1]-d.y;d.moved=Math.max(d.moved,Math.hypot(dx,dy));
+  if(d.mine&&d.moved>8){startGrab(d.mine,W2(q));return}
+  if(d.moved>6){if(d.other&&!ISL.warnMove&&d.moved>14){ISL.warnMove=1;toast('Solo puedes coger y mover a tus personajes')}ISL.camT=null;ISL.follow=false;if(ISL.fol){ISL.fol=null;iFolUI()}ISL.cam.x=d.cx-dx/ISL.cam.z;ISL.cam.y=d.cy-dy/ISL.cam.z;iClamp()}});
+ const up=e=>{clearTimeout(ISL.holdT);const d=ISL.drag,p=P[e.pointerId];delete P[e.pointerId];if(Object.keys(P).length<2)ISL.pinch=null;
+  if(ISL.grab&&!Object.keys(P).length){const g=ISL.grab,gk=g.k;ISL.grab=null;if(isSea(g.x,g.y)||g.x<40||g.y<60||g.x>ISW-40||g.y>ISH-40){toast('¡Ahí no! Que se moja 🌊');return}if(Math.hypot(IFOUNT.x-g.x,IFOUNT.y-g.y)<IFOUNT.r){toast('¡En la fuente no!');return}
+   const n=Math.floor(inow()/ISLT),first=!((ISL.moves[gk]||[]).some(m=>m.s>=n-4));let nb=null,nd=125;for(const s2 of Object.values(ISL.st||{})){if(s2.k===gk||s2.hidden||(s2.act==='sleep'&&!s2.walking))continue;const d2=Math.hypot(s2.x-g.x,(s2.y-g.y)*1.2);if(d2<nd){nd=d2;nb=s2}}
+   const mo={a:'move',k:iid(gk),x:Math.round(g.x),y:Math.round(g.y),s:n,first:first?1:0};if(nb)mo.tk=iid(nb.k);islaSend('islaev',mo);snd('pop');if(nb){islaSend('islaev',{a:'talk',k1:iid(gk),k2:iid(nb.k),s:n+1,x:Math.round((g.x+nb.x)/2),y:Math.round((g.y+nb.y)/2)});toast(`${iname(gk)} se pone a hablar con ${iname(nb.k)} 💬`)}return}
+  if(!Object.keys(P).length){if(d&&d.moved<=8&&p)iTap(p[0],p[1]);ISL.drag=null}};
+ cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);cv.addEventListener('wheel',e=>{e.preventDefault();const q=pt(e);iZoom(e.deltaY<0?1.1:.9,q[0],q[1])},{passive:false})}
+
+/* ----- fondo de cada chat: escenas, colores, degradados, tu foto y transparencia ----- */
+const CWCOL=['#e8f6ff','#bfe9ff','#ffe3f0','#fff3c4','#dcf8d8','#efe4ff','#ffe2cc','#d6f5f0','#2c3e66','#1b2440','#3b1f4a','#0f3a2e'];
+const CWGRAD=[['Cielo','#bfe9ff,#ffffff'],['Atardecer','#ffb38a,#ff7eb3,#8a7dff'],['Menta','#c8f5e4,#7fd6ff'],['Fresa','#ffd6ea,#ff8fb8'],['Mango','#fff3a8,#ffb347'],['Uva','#d9c2ff,#7b6cff'],['Océano','#7fe0f5,#1e6fe6'],['Noche','#1b2440,#3c2c8c,#0a0f22']];
+function cwallHTML(id){const mt=S.meta[id]||{},w=mt.wall||S.set.chatWall,img=mt.wall?mt.wallImg:S.set.chatImg,op=(mt.dim??S.set.chatDim)/100;
+ if(w==='liso')return '<div class="cwall liso"></div>';
+ if(String(w).startsWith('col:'))return `<div class="cwall" style="opacity:${op};background:${esc(w.slice(4))}"></div>`;
+ if(String(w).startsWith('grad:')){const g=CWGRAD[+w.slice(5)]||CWGRAD[0];return `<div class="cwall" style="opacity:${op};background:linear-gradient(160deg,${g[1]})"></div>`}
+ const inner=w==='foto'&&src(img)?`<img src="${esc(src(img))}" alt="" style="width:100%;height:100%;object-fit:cover;display:block">`:scene(w==='foto'?'burbujas':w,themeH(),'cw'+id);
+ return `<div class="cwall" style="opacity:${op}">${inner}</div>`}
+function cwSheet(id){cwFor=id;const mt=S.meta[id]||{},cur=mt.wall||'',im=src(mt.wallImg),dim=mt.dim??S.set.chatDim;
+ sheet('🎨 Fondo de este chat',`<p class="muted esm" style="margin:0 0 8px">Solo cambia el fondo de tu chat con <b>${esc(info(id).name)}</b>. Los demás chats siguen con el fondo general.</p>
+ <span class="lb">Escenas</span><div class="sthumbs six">${scnFor(cur).map(([v,n])=>`<button class="sthumb ${cur===v?'on':''}" data-act="cwset" data-id="${id}" data-v="${v}">${scene(v,themeH(),'cws')}<span class="tl">${n}</span></button>`).join('')}<button class="sthumb ${cur==='foto'?'on':''}" data-act="${im?'cwset':'upload'}" data-id="${id}" data-v="foto" data-for="cwall1">${im?`<img src="${esc(im)}" alt="" style="width:100%;height:100%;object-fit:cover">`:`<span class="lock" style="background:var(--glass);color:var(--ink)">${ic('image')}</span>`}<span class="tl">Tu foto</span></button></div>
+ <span class="lb">Degradados</span><div class="cwgr">${CWGRAD.map(([n,g],i)=>`<button class="cwsw ${cur==='grad:'+i?'on':''}" data-act="cwset" data-id="${id}" data-v="grad:${i}" style="background:linear-gradient(160deg,${g})"><span>${n}</span></button>`).join('')}</div>
+ <span class="lb">Colores</span><div class="sws small">${CWCOL.map(c=>`<button class="cs cwsw ${cur==='col:'+c?'on':''}" style="background:${c}" data-act="cwset" data-id="${id}" data-v="col:${c}" aria-label="Color ${c}"></button>`).join('')}</div>
+ <span class="lb">Intensidad del fondo</span><div class="rng"><input type="range" id="cwdim" min="15" max="100" value="${dim}" aria-label="Intensidad del fondo de este chat"></div>
+ <div class="upl"><button class="btn gh s" data-act="upload" data-for="cwall1">${ic('image')}${im?'Cambiar foto':'Subir foto'}</button><button class="btn gh s" data-act="cwset" data-id="${id}" data-v="liso">Liso</button><button class="btn gh s" data-act="cwset" data-id="${id}" data-v="">Usar el general</button></div>`);
+ const r=$('#cwdim');if(r){r.addEventListener('input',()=>{const m=S.meta[id]=S.meta[id]||{};m.dim=+r.value;const c=$('#chatp .cwall');if(c&&open===id)c.style.opacity=m.dim/100});r.addEventListener('change',()=>save())}}
+/* ----- más suelos para la isla ----- */
+IFLR.push(['ladrillo','Ladrillo','#e8826a','#de7660'],['adoquin','Adoquines','#c9ced6','#bcc2cc'],['marmol','Mármol','#f7f4f0','#efebe6'],['parquet','Parquet','#d9a46a','#cf9860'],['moqueta','Moqueta azul','#7fb8ff','#74aef8'],['ajedrez','Ajedrez','#ffffff','#2c3446'],['arcoiris','Arcoíris','#ff9a9a','#9ad8ff'],['nube','Nube','#ffffff','#f4fbff'],['hielo','Hielo','#d8f4ff','#c6ecfc'],['otono','Hojas de otoño','#f2b25c','#e9a048'],['tierra','Tierra','#b98a5e','#ad7f54'],['trigo','Trigo','#f2d98a','#ead07c'],['neon','Neón','#141a3a','#1a2148'],['oro','Oro','#ffd75e','#f5c94a'],['picnic','Mantel de picnic','#ff8f9e','#ffffff'],['mosaico','Mosaico','#5ec8f5','#7be0c4'],['hierbaalta','Hierba alta','#7bd36a','#72ca61'],['arenaroja','Arena roja','#f0a27a','#e8966c'],['coral','Coral','#ff9fb2','#ffb2c2'],['setas','Suelo de setas','#c9e8a8','#bfe09c'],['caramelo','Caramelo','#ffd1e8','#fff0f7'],['metal','Metal','#c8d2dc','#b8c4d0']);
+function iFloorCol(f,tx,ty){if(f==='arcoiris')return `hsl(${((tx*2+ty)*28)%360},85%,72%)`;if(f==='chuche')return `hsl(${((tx+ty)*40)%360},90%,82%)`;const d=IFLR.find(x=>x[0]===f);return d?((tx+ty)&1?d[3]:d[2]):null}
+function iFloorDeco(c,f,px,py,tx,ty,t){c.save();
+ if(f==='ladrillo'){c.strokeStyle='rgba(255,240,230,.55)';c.lineWidth=2;for(let r=0;r<4;r++){const y=py+r*16;c.beginPath();c.moveTo(px,y);c.lineTo(px+64,y);c.stroke();const o=r%2?16:0;for(let x=o;x<64;x+=32){c.beginPath();c.moveTo(px+x,y);c.lineTo(px+x,y+16);c.stroke()}}}
+ else if(f==='adoquin'){c.fillStyle='rgba(255,255,255,.35)';for(let r=0;r<2;r++)for(let q=0;q<2;q++){iRR(c,px+4+q*31,py+4+r*31,25,25,7);c.fill()}}
+ else if(f==='marmol'){c.strokeStyle='rgba(150,150,170,.35)';c.lineWidth=1.5;c.beginPath();c.moveTo(px+((tx*13)%40),py);c.bezierCurveTo(px+30,py+20,px+10,py+40,px+50+((ty*7)%14),py+64);c.stroke()}
+ else if(f==='parquet'){c.strokeStyle='rgba(120,70,30,.3)';c.lineWidth=1.5;for(let x=0;x<64;x+=16){c.beginPath();c.moveTo(px+x,py);c.lineTo(px+x,py+64);c.stroke()}c.beginPath();c.moveTo(px,py+((tx%2)?20:44));c.lineTo(px+64,py+((tx%2)?20:44));c.stroke()}
+ else if(f==='moqueta'){c.fillStyle='rgba(255,255,255,.18)';for(let i=0;i<10;i++){c.beginPath();c.arc(px+((i*23+tx*7)%60)+2,py+((i*37+ty*11)%60)+2,1.6,0,7);c.fill()}}
+ else if(f==='nube'){c.fillStyle='rgba(200,230,255,.5)';c.beginPath();c.arc(px+20,py+40,12,0,7);c.arc(px+34,py+34,15,0,7);c.arc(px+48,py+42,11,0,7);c.fill()}
+ else if(f==='hielo'){c.strokeStyle='rgba(255,255,255,.8)';c.lineWidth=2;c.beginPath();c.moveTo(px+10,py+50);c.lineTo(px+30,py+30);c.lineTo(px+42,py+38);c.lineTo(px+56,py+14);c.stroke()}
+ else if(f==='otono'){['🍂','🍁'].forEach((e,i)=>iEmo(c,e,px+16+i*28+((tx*5)%8),py+20+i*20,12))}
+ else if(f==='trigo'){c.strokeStyle='rgba(190,150,60,.6)';c.lineWidth=2;for(let i=0;i<6;i++){const x=px+6+i*10;c.beginPath();c.moveTo(x,py+60);c.quadraticCurveTo(x+4,py+40,x+2+Math.sin(t*2+i+tx)*2,py+24);c.stroke()}}
+ else if(f==='neon'){const h=((tx+ty)*50+t*40)%360;c.strokeStyle=`hsla(${h},100%,65%,.9)`;c.lineWidth=3;c.shadowColor=c.strokeStyle;c.shadowBlur=8;c.strokeRect(px+6,py+6,52,52)}
+ else if(f==='oro'){c.fillStyle='rgba(255,255,255,.5)';c.beginPath();c.moveTo(px+14,py+14);c.lineTo(px+24,py+14);c.lineTo(px+14,py+24);c.fill();const a=.5+.5*Math.sin(t*3+tx+ty);c.fillStyle=`rgba(255,255,255,${a*.6})`;c.beginPath();c.arc(px+46,py+44,3,0,7);c.fill()}
+ else if(f==='picnic'){c.fillStyle='rgba(255,60,90,.25)';c.fillRect(px+21,py,22,64);c.fillRect(px,py+21,64,22)}
+ else if(f==='mosaico'){const C=['#5ec8f5','#7be0c4','#ff9fc4','#ffe14d'];c.globalAlpha=.55;for(let r=0;r<4;r++)for(let q=0;q<4;q++){c.fillStyle=C[(r*3+q+tx+ty*2)%4];c.fillRect(px+q*16+1,py+r*16+1,14,14)}}
+ else if(f==='hierbaalta'){c.strokeStyle='rgba(60,150,50,.7)';c.lineWidth=2;for(let i=0;i<7;i++){const x=px+5+i*9;c.beginPath();c.moveTo(x,py+62);c.lineTo(x+Math.sin(t*2+i+tx)*4,py+34);c.stroke()}}
+ else if(f==='coral'){c.fillStyle='rgba(255,255,255,.4)';for(let i=0;i<5;i++){c.beginPath();c.arc(px+((i*19+tx*3)%56)+4,py+((i*29+ty*5)%56)+4,3+i%3,0,7);c.fill()}}
+ else if(f==='setas'){iEmo(c,'🍄',px+20+((tx*7)%20),py+30+((ty*5)%16),13)}
+ else if(f==='caramelo'){c.strokeStyle='rgba(255,90,150,.45)';c.lineWidth=6;c.beginPath();c.moveTo(px,py+64);c.lineTo(px+64,py);c.stroke()}
+ else if(f==='metal'){c.fillStyle='rgba(90,100,120,.35)';[[10,10],[54,10],[10,54],[54,54]].forEach(([x,y])=>{c.beginPath();c.arc(px+x,py+y,3,0,7);c.fill()})}
+ else if(f==='galaxia'){c.fillStyle='rgba(255,255,255,.85)';for(let i=0;i<4;i++){const a=.5+.5*Math.sin(t*3+i+tx);c.globalAlpha=a;c.beginPath();c.arc(px+((i*17+tx*11)%58)+3,py+((i*23+ty*13)%58)+3,1.6,0,7);c.fill()}}
+ c.restore()}
 
 /* ---------- ruleta de la suerte ---------- */
 const WHEEL=[[5,'#5ec8f5'],[10,'#ffd23f'],[3,'#a8f05a'],[25,'#ff6fa8'],[8,'#9b74ee'],[50,'#ff8a3d'],[15,'#3fe0d0'],[5,'#ffe14d']];
@@ -6215,7 +6307,7 @@ function chOpts(){
  const L=(CHR.OPTS[chTab]||[]).filter(([v])=>!isCx(v)||chOwn(chTab,v)),nCx=CAL.ready?(CHR.OPTS[chTab]||[]).filter(([v])=>isCx(v)).length:0,hasCx=L.filter(([v])=>isCx(v)).length;
  return `${nCx?`<div class="cxhint"><span>🎁 Tienes <b>${hasCx}</b> de ${nCx} piezas de colección de este apartado.</span><button class="link" data-act="go" data-v="shop">Cajas sorpresa</button></div>`:''}<div class="chgrid">${L.map(([v,n])=>{const own=chOwn(chTab,v),pr=own?0:chPrice(chTab,v);return `<button class="chopt ${S.ch[chTab]===v?'on':''} ${own?'':'lk'} ${isCx(v)?'cx':''}" data-act="${own?'chset':'chbuy'}" data-k="${chTab}" data-v="${esc(v)}"><canvas data-th="${chTab}|${esc(v)}" width="152" height="152"></canvas><span>${esc(n)}</span>${own?'':`<i class="chlock"><span class="pearl sm"></span>${pr}</i>`}</button>`}).join('')}</div>${colorRow()}`}
 function vChar(){
- return `<div class="chstage"><canvas id="chcv" width="560" height="380"></canvas><div class="chbtns"><button class="btn gh s" data-act="chrand">${ic('sparkle')}Aleatorio</button><button class="btn ${chWalk?'g':'gh'} s" data-act="chwalk">${chWalk?'Parar':'Andar'}</button><button class="btn gh s" data-act="chreset">Restablecer</button></div></div>
+ return `${iChEdBar()}<div class="chstage"><canvas id="chcv" width="560" height="380"></canvas><div class="chbtns"><button class="btn gh s" data-act="chrand">${ic('sparkle')}Aleatorio</button><button class="btn ${chWalk?'g':'gh'} s" data-act="chwalk">${chWalk?'Parar':'Andar'}</button><button class="btn gh s" data-act="chreset">Restablecer</button></div></div>
  <div class="pad" style="padding-bottom:4px"><span class="lb" style="margin-top:4px">Usar como foto de perfil</span>${segw('me.avMode',[['personaje','Mi personaje'],['foto','Mi foto'],['iniciales','Iniciales']])}${tgl('petShow','Mascota en la app','Tu personaje vive en una esquina y te habla si lo tocas')}</div>
  <div class="subnav">${CHTABS.map(([k,n])=>`<button class="chip ${chTab===k?'on':''}" data-act="chtab" data-v="${k}">${n}</button>`).join('')}</div>
  <div class="pad" id="chopts">${chOpts()}</div>`}
@@ -6518,7 +6610,9 @@ document.addEventListener('click',e=>{
  else if(a==='hlnew')hlSheet();
  else if(a==='hlview'){const x=S.hl.find(q=>q.id===id);if(!x||!x.items.length)return;sMode='hl';hlId=id;sList=x.items;showStory(0)}
  else if(a==='cwsheet')cwSheet(id);
- else if(a==='cwset'){S.meta[id]=S.meta[id]||{};S.meta[id].wall=v||'';closeSheet();save();const c=$('#chatp .cwall');if(c&&open===id)c.outerHTML=cwallHTML(id)}
+ else if(a==='chedok')iChEdDone(true);
+ else if(a==='chedx')iChEdDone(false);
+ else if(a==='cwset'){S.meta[id]=S.meta[id]||{};S.meta[id].wall=v||'';save();const c=$('#chatp .cwall');if(c&&open===id)c.outerHTML=cwallHTML(id);document.querySelectorAll('.sthumb[data-act=cwset],.cwsw[data-act=cwset]').forEach(x=>x.classList.toggle('on',x.dataset.v===(v||'')))}
  else if(a==='game')startGame();
  else if(a==='isla')islaOpen();
  else if((a.startsWith('isl')||a.startsWith('ipd'))&&(islaAdminAct(a,b)||islaAct(a,b))){}
