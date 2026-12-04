@@ -1196,6 +1196,25 @@ body.isla-full .about{display:none!important}
 @media(max-width:600px){.ilview{top:calc(104px + env(safe-area-inset-top))}}
 .chedbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 12px;padding:10px 12px;border-radius:16px;background:linear-gradient(#fff6c8,#ffe98a);box-shadow:0 4px 14px rgba(160,120,0,.25);font-weight:800;color:#5a4300}.chedbar span{flex:1;min-width:150px}
 .cwgr{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.cwgr .cwsw{height:54px;border-radius:12px;border:3px solid transparent;display:flex;align-items:flex-end;justify-content:center;padding:4px}.cwgr .cwsw span{font-size:11px;font-weight:900;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.4)}.cwgr .cwsw.on{border-color:#1eaee6}
+
+.ilcine{position:absolute;inset:0;z-index:6;pointer-events:none}.ilcine[hidden]{display:none}
+.ilcine .icb{position:absolute;left:0;right:0;height:0;background:#05080f;transition:height .45s cubic-bezier(.2,.8,.2,1)}.ilcine .icbt{top:0}.ilcine .icbb{bottom:0}.ilcine.on .icb{height:11%}
+.ilcine .iccard{position:absolute;left:50%;top:calc(11% + 14px);transform:translate(-50%,-30px) scale(.8);opacity:0;display:flex;align-items:center;gap:12px;max-width:min(560px,92%);padding:12px 18px 12px 12px;border-radius:22px;background:linear-gradient(rgba(255,255,255,.97),rgba(230,246,255,.95));box-shadow:0 10px 34px rgba(0,30,80,.35);transition:all .5s cubic-bezier(.2,1.4,.3,1) .15s}
+.ilcine.on .iccard{opacity:1;transform:translate(-50%,0) scale(1)}.ilcine .iccard i{font-style:normal;font-size:44px;line-height:1;filter:drop-shadow(0 3px 6px rgba(0,0,0,.25));animation:icbounce 1s ease-in-out infinite}
+.ilcine .iccard b{display:block;font-size:20px;color:#0a4f80;line-height:1.15}.ilcine .iccard span{display:block;font-size:13px;font-weight:700;color:#3f5f78;margin-top:3px}
+.ilcine .iccard.mini{top:auto;bottom:calc(11% + 14px)}.ilcine .iccard.mini b{font-size:15px}.ilcine .iccard.mini i{font-size:32px}
+.ilcine .icskip{position:absolute;right:12px;bottom:calc(11% - 40px);pointer-events:auto;padding:6px 12px;border-radius:14px;background:rgba(255,255,255,.18);color:#fff;font-weight:900;font-size:13px;border:1px solid rgba(255,255,255,.4)}
+.ilcine .icprog{position:absolute;left:12px;right:110px;bottom:calc(11% - 26px);height:4px;border-radius:3px;background:rgba(255,255,255,.18);overflow:hidden}.ilcine .icprog b{display:block;height:100%;width:0;background:linear-gradient(90deg,#5ec8f5,#ff7ab5);animation:icprog linear forwards}
+@keyframes icprog{to{width:100%}}@keyframes icbounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.isla.cine .ildock,.isla.cine .iltk,.isla.cine .ilevb,.isla.cine .ilfol,.isla.cine .ilview,.isla.cine .iltick,.isla.cine .ilmm,.isla.cine .ilzoom,.isla.cine .ilpanel{opacity:0!important;pointer-events:none!important;transition:opacity .3s}
+.ilevb{position:absolute;left:50%;transform:translateX(-50%);top:calc(104px + env(safe-area-inset-top));z-index:2;display:flex;align-items:center;gap:8px;padding:5px 6px 5px 10px;border-radius:18px;background:linear-gradient(#fff4f7,#ffe1ea);box-shadow:0 4px 16px rgba(200,40,90,.25);border:2px solid #ff9fbf;white-space:nowrap}.ilevb[hidden]{display:none}
+.ilevb i{font-style:normal;font-size:22px;animation:icbounce 1.2s ease-in-out infinite}.ilevb b{display:block;font-size:13px;color:#a0204e}.ilevb small{display:block;font-size:11px;font-weight:800;color:#c0507a}.ilevb button{padding:6px 10px;border-radius:12px;background:#ff4f86;color:#fff;font-weight:900;font-size:12px}
+.iltick{position:absolute;left:10px;bottom:calc(126px + env(safe-area-inset-bottom));z-index:2;display:flex;align-items:center;gap:8px;max-width:min(520px,calc(100% - 20px));padding:7px 8px 7px 10px;border-radius:16px;background:rgba(255,255,255,.96);box-shadow:0 6px 20px rgba(0,60,120,.25);transform:translateX(-120%);opacity:0;pointer-events:none;transition:transform .45s cubic-bezier(.2,1.3,.3,1),opacity .3s}
+.iltick.on{transform:none;opacity:1;pointer-events:auto;animation:ictick 5.2s forwards}.iltick i{font-style:normal;font-size:22px}.iltick p{margin:0;font-size:13px;font-weight:800;color:#16304a;line-height:1.25}.iltick .itf{display:flex}.iltick .itf>*{margin-left:-6px;border:2px solid #fff;border-radius:50%}.iltick button{flex:none;padding:6px 10px;border-radius:12px;background:#e0f4ff;color:#0a6fb0;font-weight:900;font-size:12px}
+@keyframes ictick{0%,88%{opacity:1}100%{opacity:0;transform:translateX(-30px)}}
+@media(max-width:600px){.ilevb{top:calc(148px + env(safe-area-inset-top))}}
+.ilcine .iccard{left:0;right:0;margin:0 auto;width:fit-content;min-width:min(300px,88%);transform:translateY(-30px) scale(.8)}.ilcine.on .iccard{transform:none}
+.ilcine .iccard i{position:static;flex:none;width:auto;height:auto;display:block}.ilcine .iccard>div{min-width:0}
 </style>
 </head>
 <body>
@@ -4923,7 +4942,7 @@ function iSpot(act,rng){const R=rng;if(act==='zen')return iParkSpot(R);
   if(act==='swim'?isSea(x,y)&&ishore(x,y)>120:isSand(x,y))return {x,y,act}}return {x:3056,y:ISAND-150,act:'beach'}}
  for(let i=0;i<40;i++){const x=900+R()*(ISW-1800),y=900+R()*(ISH-1800);if(!isSand(x,y)&&!isSea(x,y)&&!inCore(x,y,40)&&!inLake(x,y,40)&&!nearLM(x,y,30))return {x,y,act:'bosque'}}return {x:IFOUNT.x,y:IFOUNT.y+150,act:'idle'}}
 function iEvAt(n){for(const e of ISL.uev)if(n>=e.s&&n<e.s+e.d)return e;
- const w=Math.floor(n/5),s=w*5+1;if(ihf('ev',w)>=.6)return null;const c0=ISL.evc.get(w);if(c0!==undefined)return c0&&n>=c0.s&&n<c0.s+c0.d?c0:null;const res=iEvAt0(w,s);ISL.evc.set(w,res);return res&&n>=res.s&&n<res.s+res.d?res:null}
+ const w=Math.floor(n/5),s=w*5+1;if(ihf('ev',w)>=.85)return null;const c0=ISL.evc.get(w);if(c0!==undefined)return c0&&n>=c0.s&&n<c0.s+c0.d?c0:null;const res=iEvAt0(w,s);ISL.evc.set(w,res);return res&&n>=res.s&&n<res.s+res.d?res:null}
 function iEvAt0(w,s){const night=inight(s*ISLT),L=Object.keys(IEV).filter(k=>{const w2=IEV[k].when;return night?w2==='night'||w2==='any':w2!=='night'});const type=ipk(L,ihf('evt',w)),d=IEV[type].d;
  for(const e of ISL.uev)if(e.s<s+d&&e.s+e.d>s)return null;return {type,s,d,seed:ih('evs',w)}}
 function iEvInfo(ev){if(ev._i)return ev._i;const E=IEV[ev.type],R=irng(ev.seed),aw=ISL.R.filter(r=>!iAsleep(r,ev.s));let k=ev.k&&ISL.res[ev.k]?ev.k:(aw.length?ipk(aw,R()).k:null);
@@ -5154,7 +5173,7 @@ function islaDraw(now){const cv=$('#islcv');if(!cv)return;const rc=cv.getBoundin
  if(cv.width!==Math.round(rc.width*D)||cv.height!==Math.round(rc.height*D)){cv.width=Math.round(rc.width*D);cv.height=Math.round(rc.height*D)}ISL.W=rc.width;ISL.H=rc.height;
  const T=inow(),t=now/1000,c=cv.getContext('2d'),cam=ISL.cam;
  ISL.st={};for(const r of ISL.R)ISL.st[r.k]=iState(r,T);for(const k in ISL.st){iFreeSay(ISL.st[k],T);iPersSay(ISL.st[k],T)}try{iSayHold()}catch(e){}try{iVoiceTick(T)}catch(e){}
- const FK=ISL.fol&&ISL.st[ISL.fol]?ISL.fol:(ISL.follow?ISL.sel:null);if(FK&&!ISL.drag){const s=ISL.st[FK];if(s)ISL.camT={x:s.x-ISL.W/cam.z/2,y:s.y-40-ISL.H/cam.z/2}}
+ const FK=ISL.fol&&ISL.st[ISL.fol]?ISL.fol:(ISL.follow?ISL.sel:null);if(!iCineCam(cam)&&FK&&!ISL.drag){const s=ISL.st[FK];if(s)ISL.camT={x:s.x-ISL.W/cam.z/2,y:s.y-40-ISL.H/cam.z/2}}
  if(ISL.camT){cam.x+=(ISL.camT.x-cam.x)*.12;cam.y+=(ISL.camT.y-cam.y)*.12;if(Math.hypot(ISL.camT.x-cam.x,ISL.camT.y-cam.y)<2&&!ISL.sel)ISL.camT=null}iClamp();
  const z=cam.z,W=rc.width/z,H=rc.height/z,n=Math.floor(T/ISLT),ev=iEvAt(n),evI=ev&&iEvInfo(ev),el=ev?(T-ev.s*ISLT)/1000:0,shake=ev&&IEV[ev.type].shake?(typeof IEV[ev.type].shake==='function'?IEV[ev.type].shake(el,t):(el<6?Math.sin(t*40)*6*(1-el/6):0)):0;ISL.curEv=ev?{ev,I:evI,el,E:IEV[ev.type]}:null;ISL.hackOn=!!(ev&&ev.type==='hacker'&&el>4&&el<44);
  c.setTransform(D,0,0,D,0,0);c.fillStyle='#3ab6e8';c.fillRect(0,0,rc.width,rc.height);c.setTransform(D*z,0,0,D*z,(-cam.x*z+shake)*D,(-cam.y*z)*D);
@@ -5183,8 +5202,8 @@ function islaDraw(now){const cv=$('#islcv');if(!cv)return;const rc=cv.getBoundin
  if(ev){if(IEV[ev.type].draw)IEV[ev.type].draw(c,ev,evI,el,t);iEvFx(c,ev,el,t,cam,W,H)}
  if(ISL.edit){c.save();const lw=2/z;for(let ty=y0;ty<y1;ty++)for(let tx=x0;tx<x1;tx++){if(!iCanEdit(tx,ty))continue;c.strokeStyle='rgba(255,255,255,.35)';c.lineWidth=lw;c.strokeRect(tx*IST,ty*IST,IST,IST)}const h=ISL.hover;if(h){const ok=ISL.edit.tool==='mv'?(ISL.edit.pick?iCanEdit(h.tx,h.ty,true)&&!ISL.ed.obj[h.tx+','+h.ty]:!!iFindObj(h.tx,h.ty,true)):ISL.edit.tool==='del'?(()=>{const q=iDelTarget(h.tx,h.ty);return q&&q.t!=='other'})():iCanEdit(h.tx,h.ty,ISL.edit.tool==='ob');c.fillStyle=ok?'rgba(30,174,230,.35)':'rgba(255,60,80,.35)';c.fillRect(h.tx*IST,h.ty*IST,IST,IST)}
   const pk=ISL.edit.pick;if(pk){const a=.5+.5*Math.sin(now/150);c.strokeStyle=`rgba(255,210,60,${.6+.4*a})`;c.lineWidth=5/z;c.strokeRect(pk.tx*IST-3,pk.ty*IST-3,IST+6,IST+6)}const f=ISL.flash;if(f&&now-f.t<600){c.strokeStyle=`rgba(255,255,255,${1-(now-f.t)/600})`;c.lineWidth=6/z;c.strokeRect(f.tx*IST-4,f.ty*IST-4,IST+8,IST+8)}c.restore()}
- c.setTransform(D,0,0,D,0,0);if(inight(T)){c.fillStyle='rgba(20,30,90,.34)';c.fillRect(0,0,rc.width,rc.height)}if(ev&&IEV[ev.type].screen)try{IEV[ev.type].screen(c,ev,evI,el,t,rc.width,rc.height)}catch(e){}try{iCurSim();iCurDraw(c)}catch(e){}
- if(ISL.mm)islaMinimap(T);if(now-(ISL.uiT||0)>1000){ISL.uiT=now;islaHud(T);try{iViewBeat();iViewUI()}catch(e){}if(ISL.sel)islaPanel(true)}}
+ c.setTransform(D,0,0,D,0,0);if(inight(T)){c.fillStyle='rgba(20,30,90,.34)';c.fillRect(0,0,rc.width,rc.height)}if(ev&&IEV[ev.type].screen)try{IEV[ev.type].screen(c,ev,evI,el,t,rc.width,rc.height)}catch(e){}try{iCurSim();iCurDraw(c)}catch(e){}try{iEvArrow(c)}catch(e){}
+ if(ISL.mm)islaMinimap(T);if(now-(ISL.uiT||0)>1000){ISL.uiT=now;islaHud(T);try{iViewBeat();iViewUI()}catch(e){}try{iCineWatch(T)}catch(e){console.error(e)}if(ISL.sel)islaPanel(true)}}
 /* ----- interfaz ----- */
 function islaHud(T){const p=$('#ilpts');if(p){const P=islaPts();p.innerHTML=`⭐ <b>${P.p}</b>/30`}const e=$('#iledpts');if(e){const P=islaPts();e.textContent=P.p>=30?'¡Puntos al máximo!':`+5 en ${mmss(islaPtsLeft())}`}
  const tk=$('#isltk');if(tk){const N=ISL.news,last=N[N.length-1];const h=last?`<span class="iltic">${last.ic}</span><span class="iltx">${esc(last.x)}</span><small>${ago(last.t)}</small>`:'<span class="iltic">📰</span><span class="iltx">Aquí saldrán las noticias de la isla</span>';if(tk.dataset.h!==h){tk.innerHTML=h;tk.dataset.h=h}}}
@@ -5192,12 +5211,12 @@ function islaCard(){const n=(ISL.R&&ISL.R.length)||new Set(S.posts.map(p=>p.u)).
 async function islaOpen(){if(open)closeChat();closeSheet();const el=$('#isla');
  el.innerHTML=`<canvas id="islcv" class="islcv" aria-label="Isla Burbu-JA"></canvas>
  <div class="ilhud"><button class="ib ilb" data-act="islclose" aria-label="Salir">${ic('close')}</button><b class="ilt">🏝️ Isla Burbu-JA</b><span class="sp"></span><span class="ilpts" id="ilpts"></span></div>
- <div class="ilfol" id="ilfol" hidden></div><div class="ilview" id="ilview"></div><div class="ildock" id="ildock">${iDockHTML()}</div>
+ <div class="ilfol" id="ilfol" hidden></div><div class="ilevb" id="ilevb" hidden></div><div class="iltick" id="iltick"></div><div class="ilcine" id="ilcine" hidden></div><div class="ilview" id="ilview"></div><div class="ildock" id="ildock">${iDockHTML()}</div>
  <canvas id="ilmm" class="ilmm" width="480" height="392" hidden></canvas>
  <button class="iltk" id="isltk" data-act="islnews"></button>
  <div class="ilzoom"><button class="ib ilb" data-act="islzoom" data-v="1.2" aria-label="Acercar">${ic('plus')}</button><button class="ib ilb" data-act="islzoom" data-v=".83" aria-label="Alejar"><b style="font-size:22px;line-height:0">−</b></button></div>
  <div class="ilpanel" id="ilpanel" hidden></div><div class="iledit" id="iledit" hidden></div><div class="ilload" id="ilload">Cargando la isla…</div>`;
- el.classList.add('open');document.body.classList.add('isla-full');try{if(!CAL.ready)caLoad()}catch(e){}ISL.on=true;ISL.sel=null;ISL.edit=null;ISL.mm=false;ISL.snd=!!S.islaSnd;ISL.ped=null;ISL.fol=null;ISL.day=0;islaReset();
+ el.classList.add('open');document.body.classList.add('isla-full');try{if(!CAL.ready)caLoad()}catch(e){}ISL.on=true;ISL.sel=null;ISL.edit=null;ISL.mm=false;ISL.snd=!!S.islaSnd;ISL.ped=null;ISL.fol=null;ISL.openT=performance.now();ISL.evKey=undefined;ISL.newsSeen=undefined;ISL.tickQ=[];ISL.tickCur=null;ISL.cine=null;ISL.cineBack=null;ISL.day=0;islaReset();
  const cv=$('#islcv'),r=cv.getBoundingClientRect();ISL.W=r.width;ISL.H=r.height;iPtr(cv);try{ISL.curs={};iCurBind(cv);iCurChan()}catch(e){}cancelAnimationFrame(ISL.raf);
  await islaLoadResidents();islaHouses();await islaFetch(true);try{iMigrateAbots()}catch(e){}const ld=$('#ilload');if(ld)ld.remove();if(!ISL.on)return;
  if(!ISL.R.length)el.insertAdjacentHTML('beforeend',`<div class="ilempty"><h3>La isla está vacía</h3><p>Los personajes de quienes hayan publicado al menos una cosa se mudan aquí. ¡Publica algo para ser el primero!</p><button class="btn g" data-act="islpub">${ic('plus')}Crear publicación</button></div>`);
@@ -5212,7 +5231,7 @@ function iPtr(cv){const P=ISL.ptr={};const pt=e=>{const r=cv.getBoundingClientRe
   const d=ISL.drag;if(!d)return;const dx=q[0]-d.x,dy=q[1]-d.y;d.moved=Math.max(d.moved,Math.hypot(dx,dy));if(d.moved>6){ISL.camT=null;ISL.follow=false;if(ISL.fol){ISL.fol=null;iFolUI()}ISL.cam.x=d.cx-dx/ISL.cam.z;ISL.cam.y=d.cy-dy/ISL.cam.z;iClamp()}});
  const up=e=>{const d=ISL.drag,p=P[e.pointerId];delete P[e.pointerId];if(Object.keys(P).length<2)ISL.pinch=null;if(!Object.keys(P).length){if(d&&d.moved<=6&&p)iTap(p[0],p[1]);ISL.drag=null}};
  cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);cv.addEventListener('wheel',e=>{e.preventDefault();const q=pt(e);iZoom(e.deltaY<0?1.1:.9,q[0],q[1])},{passive:false})}
-function iZoom(k,sx,sy){const c=ISL.cam,nz=Math.max(.3,Math.min(1.7,c.z*k));sx=sx??ISL.W/2;sy=sy??ISL.H/2;const wx=c.x+sx/c.z,wy=c.y+sy/c.z;c.z=nz;c.x=wx-sx/nz;c.y=wy-sy/nz;ISL.camT=null;iClamp()}
+function iZoom(k,sx,sy){ISL.cineBack=null;const c=ISL.cam,nz=Math.max(.3,Math.min(1.7,c.z*k));sx=sx??ISL.W/2;sy=sy??ISL.H/2;const wx=c.x+sx/c.z,wy=c.y+sy/c.z;c.z=nz;c.x=wx-sx/nz;c.y=wy-sy/nz;ISL.camT=null;iClamp()}
 function iTap(sx,sy){const c=ISL.cam,wx=c.x+sx/c.z,wy=c.y+sy/c.z;if(ISL.edit){const tx=Math.floor(wx/IST),ty=Math.floor(wy/IST);ISL.hover={tx,ty};islaPlace(tx,ty);return}
  let best=null,bd=60;for(const s of Object.values(ISL.st||{})){if(s.hidden||(s.act==='sleep'&&!s.walking))continue;const d=Math.hypot(s.x-wx,s.y-50-(s.z||0)-wy);if(d<bd){bd=d;best=s}}
  if(!best)for(const h of Object.values(ISL.houses)){if(Math.hypot(h.x-wx,h.y-40-wy)<60){best=ISL.st[h.k];break}}
@@ -5299,8 +5318,9 @@ function iProcess(n){const T=n*ISLT,ev=iEvAt(n),I=ev&&iEvInfo(ev),busy=k=>I&&I.p
   else if(rel>=60&&R()<.16)tp={o:'genial',L:[[0,'¡Abrazo de mejores amigos! 🤗'],[1,'¡Abrazooo! 💖']]};
   else if(rel>=40&&R()<.12)tp={o:'genial',L:[[0,`¡Te he traído una cosa! ${ipk(['🎁','🍰','🌸','🧸','🍩'],R())}`],[1,'¡¿Para mí?! ¡Gracias! 🥰'],[0,'¡Para eso están los amigos!']]};
   else if(rel>=25&&R()<.1)tp={o:'genial',L:[[0,'¡Choca esos cinco! ✋'],[1,'¡Plas! 🙌'],[0,'¡Jajaja, qué fuerte! 😂']]};
+  else if(R()<.42)tp=iPairActivity(a,b,R,rel);
   else tp=iTopic2(a,b,R,rel,n);
-  const p={a,b,mx,my,L:tp.L,o:tp.o,forced};out.pairs.push(p);out.pairOf[a]=out.pairOf[b]=p;used.add(a);used.add(b);
+  const p={a,b,mx,my,L:tp.L,o:tp.o,forced,act:tp.act,win:tp.win,food:tp.food};if(tp.act&&tp.o!=='pelea'&&R()<(a==='yo'||b==='yo'?.8:.18)){const A=iname(a),B=iname(b),W=tp.win===0?A:tp.win===1?B:null,NN={rps:[W?`${W} ha ganado a piedra, papel o tijera`:`${A} y ${B} han empatado a piedra, papel o tijera`,'✊'],pilla:[`${A} y ${B} han jugado al pilla-pilla`,'🏃'],baile:[`${A} y ${B} se han marcado un baile`,'💃'],selfie:[`${A} y ${B} se han hecho un selfie`,'📸'],chiste:[`${A} ha hecho reír a ${B} con un chiste`,'😂'],secreto:[`${A} le ha contado un secreto a ${B}`,'🤫'],comparte:[`${A} ha compartido ${tp.food||'comida'} con ${B}`,'😋'],pulso:[`${W} ha ganado un pulso`,'💪'],broma:[`${A} le ha gastado una broma a ${B}`,'💨'],piropo:[`${A} le ha dicho algo bonito a ${B}`,'🥰'],carrera:[`${A} y ${B} han echado una carrera`,'🏁']}[tp.act];if(NN&&NN[0]&&!NN[0].startsWith('null'))iNews(n,NN[0],[a,b],NN[1])}out.pairs.push(p);out.pairOf[a]=out.pairOf[b]=p;used.add(a);used.add(b);
   const before=rel,nm=`${iname(a)} y ${iname(b)}`,tEnd=T+IWALK+400+tp.L.length*3400;let after=before;
   if(tp.o==='paz'){after=15;delete ISL.why[pk];iNews(n,`${nm} han hecho las paces 🤝`,[a,b],'🤝');iFeel(a,tEnd,tEnd+2*ISLT,'feliz','💖','ha hecho las paces');iFeel(b,tEnd,tEnd+2*ISLT,'feliz','💖','ha hecho las paces')}
   else if(tp.o==='rechazo'){after=Math.min(-1,before+3);if(why)iNews(n,`${iname(why.k===a?a:b)} no ha aceptado las disculpas de ${iname(why.k===a?b:a)} 😤`,[a,b],'😤');iFeel(a,tEnd,tEnd+2*ISLT,'triste','🌧️','discusión');iFeel(b,tEnd,tEnd+2*ISLT,'enfado','💢','sigue enfadado')}
@@ -5347,7 +5367,7 @@ function iState(r,T){const n=Math.floor(T/ISLT);iEnsure(n);const t0=n*ISLT,p0=iP
   if((I.part.has(r.k)||E.all)&&!s.hidden){if(!s.emo)s.emo=EVF[ev.type];if(s.emo==='susto'&&!s.walking)s.anim=s.anim||'shiver';if(!s.say&&(r.k!==I.k?E.say:E.sayK||E.say)){const seg=Math.floor(T/4000);if(ihf('q',ev.seed,r.id,seg)<.28&&T%4000<2900)s.say=ipk(r.k===I.k&&E.sayK?E.sayK:E.say,ihf('qq',ev.seed,r.id,seg))}}
   if(E.winner&&I.pl[0]===r.k&&n>ev.s&&!s.walking){s.say=s.say||'¡He ganado! 🏆';s.emo='feliz';s.anim='joy'}else if(E.winner&&n>ev.s&&I.part.has(r.k)&&!s.walking&&I.pl[I.pl.length-1]===r.k){s.emo='triste'}}
  if(p1.pair&&!s.walking&&!(mv&&n===mv.s)){const pr=p1.pair,ra=ISL.res[pr.a],rb=ISL.res[pr.b];const da=ra?iArrT(ra,n):t0,db=rb?iArrT(rb,n):t0,ts=Math.max(da,db)+400;let spk=null;
-  pr.L.forEach(([w,tx],i)=>{const a=ts+i*3400;if(T>=a&&T<a+3100){spk=w?pr.b:pr.a;if(spk===r.k){s.say=tx;s.talking=1;s.emo=lineEmo(tx)}else{s.emo=lineEmo(tx)==='enfado'?'sorpresa':lineEmo(tx)==='risa'?'risa':pr.o==='pelea'&&i>1?'enfado':'contento'}}});
+  pr.L.forEach(([w,tx],i)=>{const a=ts+i*3400;if(T>=a&&T<a+3100){spk=w?pr.b:pr.a;if(spk===r.k){s.say=tx;s.talking=1;s.emo=lineEmo(tx)}else{s.emo=lineEmo(tx)==='enfado'?'sorpresa':lineEmo(tx)==='risa'?'risa':pr.o==='pelea'&&i>1?'enfado':'contento'}}});if(pr.act)try{iPairAct(s,pr,r,T,ts)}catch(er){}
   const end=ts+pr.L.length*3400;if(T>end-600&&T<end+2400){s.emo=pr.o==='pelea'?'furia':pr.o==='paz'?'amor':pr.o==='rechazo'?(ISL.why[irk(pr.a,pr.b)]&&ISL.why[irk(pr.a,pr.b)].k===r.k?'enfado':'llorar'):'feliz';s.anim=pr.o==='pelea'?'angry':pr.o==='rechazo'?'':'joy';if(pr.o==='pelea')s.ic='💢';else if(pr.o!=='rechazo')s.ic='💖'}}
  for(const g of ISL.gifts)if(g.k===r.k&&T>=g.tm&&T<g.tm+5000){s.say=`¡Gracias, ${iname(g.by)}! ${g.it}`;s.emo='amor';s.anim='joy';s.gift=g}
  const IK=ISL.incK[r.k];if(IK)for(let i=IK.length-1;i>=0;i--){const o=IK[i];if(T<o.t0||T>=o.t1)continue;const e=T-o.t0;
@@ -5740,13 +5760,17 @@ function iSl(k,n,a,b,mn,mx,v){return `<div class="ipdsl"><div class="ipdlbl">${n
 function iPedAct(a,b){const e=ISL.ped;
  if(a==='islme'){if(!ISL.rid.yo){toast('Tu personaje se mudará a la isla cuando publiques algo');return true}ISL.pedScroll=0;iPedNew('me');return true}
  if(a==='islfolp'){iFolStep(-1);return true}
+ if(a==='islcinex'){iCineEnd();return true}
+ if(a==='islevsee'){const C=ISL.curEv;if(C){const ev=C.ev,I=C.I;iCineStart({kind:'mini',title:C.E.n,emo:C.E.e,dur:5000,z:.85,focus:()=>iEvFocus(ev,I,(inow()-ev.s*ISLT)/1000)})}return true}
+ if(a==='islticksee'){const x=(ISL.tickMap||{})[b.dataset.i];if(x)iCineNews(x);return true}
+ if(a==='islcinem'){S.islaCine=b.dataset.v;save();document.querySelectorAll('[data-act=islcinem]').forEach(x=>x.classList.toggle('on',x===b));toast(b.dataset.v==='nada'?'🎬 Cinemáticas desactivadas':b.dataset.v==='todo'?'🎬 Cinemáticas de todo lo importante':'🎬 Cinemáticas solo de los eventos');return true}
  if(a==='islfoln'){iFolStep(1);return true}
  if(a==='islmvx'){if(ISL.edit){ISL.edit.pick=null;islaEditUI()}return true}
  if(a==='islview'){ISL.viewOpen=!ISL.viewOpen;const l=$('#ilview .ilvl');if(l)l.hidden=!ISL.viewOpen;return true}
  if(a==='islfol'&&ISL.sel){if(ISL.fol===ISL.sel){ISL.fol=null;iFolUI()}else iFollow(ISL.sel);islaPanel();return true}
  if(a==='islunfol'){ISL.fol=null;iFolUI();try{islaPanel()}catch(e){}return true}
  if(a==='islsnd'){iTTSUnlock();const md=S.islaSndMode||'palabras',O=[['off','🔇','Sin sonido','No se oye a nadie'],['propia','🎭','Como cada personaje','Cada uno con la voz que ha elegido (hablada o burbujeo)'],['palabras','🗣️','Con palabras','Todos hablan y se entienden las frases'],['burbu','🫧','Solo burbujeo','Todos hablan con sonidos, sin palabras']];
-  islaSheet('🔊 Sonido y globos de texto',`<p class="ipdhelp">Oirás a los personajes que estén en la pantalla con la cámara acercada.</p><p class="ipdhelp" style="margin-top:-4px">${iTTSok()?(iVoices().length?`✅ Voz hablada disponible (${iVoices().length} voces en español)`:'⚠️ Voz hablada disponible, pero tu dispositivo no tiene voces en español instaladas: puede sonar con acento'):'❌ Este navegador no permite la voz hablada aquí: se oirá el burbujeo'}</p><div class="ipdsl"><div class="ipdlbl">Volumen</div><div class="ipdslr"><small>🔈</small><input type="range" id="ilvol" min="0.3" max="1.5" step="0.05" value="${S.islaVol??1}" aria-label="Volumen de las voces"><small>🔊</small></div></div><div class="ipdpers ipdsnd">${O.map(([k,e,n,d])=>`<button class="${(k==='off'?!ISL.snd:ISL.snd&&md===k)?'on':''}" data-act="islsndm" data-v="${k}"><b>${e} ${n}</b><small>${d}</small></button>`).join('')}</div><div class="ipdlbl" style="margin-top:16px">💬 Cuánto tiempo se ven los globos de texto</div><div class="ipdtemas">${[[0,'Como antes'],[4,'4 segundos'],[8,'8 segundos'],[15,'15 segundos']].map(([v,n])=>`<button class="${iBubSec()===v?'on':''}" data-act="islbub" data-v="${v}">${n}</button>`).join('')}</div><p class="ipdhelp" style="margin-top:6px">Es el tiempo extra que se queda cada frase antes de desaparecer. Solo cambia en tu pantalla.</p>`);const vr=$('#ilvol');if(vr)vr.addEventListener('change',()=>{S.islaVol=+vr.value;save();if(ISL.snd){IVO.q=[];iSpeak('¡Hola! ¿Me oyes bien?',Object.assign({},IVDEF,{st:(S.islaSndMode||'palabras')==='burbu'?'burbu':'voz'}),1)}});return true}
+  islaSheet('🔊 Sonido y globos de texto',`<p class="ipdhelp">Oirás a los personajes que estén en la pantalla con la cámara acercada.</p><p class="ipdhelp" style="margin-top:-4px">${iTTSok()?(iVoices().length?`✅ Voz hablada disponible (${iVoices().length} voces en español)`:'⚠️ Voz hablada disponible, pero tu dispositivo no tiene voces en español instaladas: puede sonar con acento'):'❌ Este navegador no permite la voz hablada aquí: se oirá el burbujeo'}</p><div class="ipdsl"><div class="ipdlbl">Volumen</div><div class="ipdslr"><small>🔈</small><input type="range" id="ilvol" min="0.3" max="1.5" step="0.05" value="${S.islaVol??1}" aria-label="Volumen de las voces"><small>🔊</small></div></div><div class="ipdpers ipdsnd">${O.map(([k,e,n,d])=>`<button class="${(k==='off'?!ISL.snd:ISL.snd&&md===k)?'on':''}" data-act="islsndm" data-v="${k}"><b>${e} ${n}</b><small>${d}</small></button>`).join('')}</div><div class="ipdlbl" style="margin-top:16px">💬 Cuánto tiempo se ven los globos de texto</div><div class="ipdtemas">${[[0,'Como antes'],[4,'4 segundos'],[8,'8 segundos'],[15,'15 segundos']].map(([v,n])=>`<button class="${iBubSec()===v?'on':''}" data-act="islbub" data-v="${v}">${n}</button>`).join('')}</div><p class="ipdhelp" style="margin-top:6px">Es el tiempo extra que se queda cada frase antes de desaparecer. Solo cambia en tu pantalla.</p><div class="ipdlbl" style="margin-top:16px">🎬 Cinemáticas</div><div class="ipdtemas">${[['eventos','Solo eventos'],['todo','Eventos y peleas, amores…'],['nada','Ninguna']].map(([v,n])=>`<button class="${iCineMode()===v?'on':''}" data-act="islcinem" data-v="${v}">${n}</button>`).join('')}</div><p class="ipdhelp" style="margin-top:6px">Cuando pasa algo, la cámara vuela hasta allí con un título. Toca la pantalla o «Saltar» para cortarla.</p>`);const vr=$('#ilvol');if(vr)vr.addEventListener('change',()=>{S.islaVol=+vr.value;save();if(ISL.snd){IVO.q=[];iSpeak('¡Hola! ¿Me oyes bien?',Object.assign({},IVDEF,{st:(S.islaSndMode||'palabras')==='burbu'?'burbu':'voz'}),1)}});return true}
  if(a==='islbub'){S.islaBub=+b.dataset.v;save();document.querySelectorAll('[data-act=islbub]').forEach(x=>x.classList.toggle('on',x===b));toast(S.islaBub?`💬 Los globos se quedarán ${S.islaBub} segundos más`:'💬 Globos como antes');return true}
  if(a==='islsndm'){iTTSUnlock();const v=b.dataset.v;if(v==='off'){if(ISL.snd)iSndToggle()}else{S.islaSndMode=v;save();if(!ISL.snd)iSndToggle();else{IVO.q=[];try{speechSynthesis.cancel()}catch(e){}iDock();toast(v==='palabras'?'🗣️ Ahora los oirás con palabras':v==='burbu'?'🫧 Ahora los oirás con burbujeo':'🎭 Cada uno con su propia voz')}}islaSheet();return true}
  if(!e||!a.startsWith('ipd'))return false;iPedKeep();
@@ -5914,7 +5938,7 @@ function iMiosHTML(){const L=iMios(),adm=amAdmin(),max=adm?'∞':IMAXMIOS;
 function iPtr(cv){const P=ISL.ptr={};const pt=e=>{const r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]};const W2=q=>{const c=ISL.cam;return {x:c.x+q[0]/c.z,y:c.y+q[1]/c.z}};
  const mineAt=w=>{let best=null,bd=46;for(const s of Object.values(ISL.st||{})){if(s.hidden||!iMine(s.k))continue;const d=Math.hypot(s.x-w.x,s.y-45-(s.z||0)-w.y);if(d<bd){bd=d;best=s}}return best};
  const startGrab=(k,w)=>{ISL.grab={k,x:w.x,y:w.y+40};ISL.drag=null;ISL.follow=false;clearTimeout(ISL.holdT);snd('pop')};
- cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);const q=pt(e);P[e.pointerId]=q;const ids=Object.keys(P);
+ cv.addEventListener('pointerdown',e=>{ISL.lastTouch=performance.now();if(ISL.cine){iCineEnd();ISL.cineBack=null;return}ISL.cineBack=null;cv.setPointerCapture(e.pointerId);const q=pt(e);P[e.pointerId]=q;const ids=Object.keys(P);
   if(ids.length===1){const w=W2(q),mine=!ISL.edit&&mineAt(w);
    ISL.drag={x:q[0],y:q[1],cx:ISL.cam.x,cy:ISL.cam.y,moved:0,mine:mine?mine.k:null,other:!mine&&!!(ISL.st&&Object.values(ISL.st).some(s=>!iMine(s.k)&&!s.hidden&&Math.hypot(s.x-w.x,s.y-45-w.y)<40))};
    clearTimeout(ISL.holdT);if(mine)ISL.holdT=setTimeout(()=>{const d=ISL.drag;if(d&&d.mine&&d.moved<=8&&Object.keys(P).length===1){const cur=P[e.pointerId]||q;startGrab(d.mine,W2(cur));if(navigator.vibrate)try{navigator.vibrate(15)}catch(er){}}},380)}
@@ -5973,6 +5997,132 @@ function iFloorDeco(c,f,px,py,tx,ty,t){c.save();
  else if(f==='metal'){c.fillStyle='rgba(90,100,120,.35)';[[10,10],[54,10],[10,54],[54,54]].forEach(([x,y])=>{c.beginPath();c.arc(px+x,py+y,3,0,7);c.fill()})}
  else if(f==='galaxia'){c.fillStyle='rgba(255,255,255,.85)';for(let i=0;i<4;i++){const a=.5+.5*Math.sin(t*3+i+tx);c.globalAlpha=a;c.beginPath();c.arc(px+((i*17+tx*11)%58)+3,py+((i*23+ty*13)%58)+3,1.6,0,7);c.fill()}}
  c.restore()}
+
+/* ===== isla: cinemáticas, avisos de lo que pasa y flechas hacia los eventos ===== */
+const ICINE_FUERTE=new Set(['💢','💖','🍌','🏠','😤','🤝','💡']);
+const iCineMode=()=>S.islaCine||'eventos';
+function iEvFocus(ev,I,el){const E=IEV[ev.type];try{if(ev.type==='tornado')return E.pos(ev,I,el);if(ev.type==='zombis'){const z=E.zs(ev,I)[0];return E.zp(z,el)}if(ev.type==='megabombas'){const L=E.bombs(ev,I),b=L.find(b=>b.t>el)||L[L.length-1];return {x:(b.x+I.P.x)/2,y:(b.y+I.P.y)/2}}}catch(e){}if(I.P)return I.P;if(I.k&&ISL.st[I.k])return ISL.st[I.k];return IFOUNT}
+function iCineStart(o){if(ISL.cine)iCineEnd(true);const cam=ISL.cam;ISL.cine=Object.assign({t0:performance.now(),dur:6500,z:.95},o,{back:{x:cam.x,y:cam.y,z:cam.z,fol:ISL.fol,follow:ISL.follow}});ISL.fol=null;ISL.follow=false;ISL.lastCine=performance.now();
+ const el=$('#ilcine');if(el){el.innerHTML=`<div class="icb icbt"></div><div class="icb icbb"></div><div class="iccard ${o.kind==='mini'?'mini':''}"><i>${o.emo||'🎬'}</i><div><b>${esc(o.title||'')}</b>${o.sub?`<span>${esc(o.sub)}</span>`:''}</div></div><button class="icskip" data-act="islcinex">Saltar ⏭</button><div class="icprog"><b style="animation-duration:${(o.dur||6500)/1000}s"></b></div>`;el.hidden=false;void el.offsetWidth;el.classList.add('on')}
+ const isl=$('#isla');if(isl)isl.classList.add('cine');if(o.kind!=='mini')snd('pop')}
+function iCineEnd(quick){const C=ISL.cine;if(!C)return;ISL.cine=null;const el=$('#ilcine');if(el){el.classList.remove('on');setTimeout(()=>{if(!ISL.cine){el.hidden=true;el.innerHTML=''}},quick?0:400)}const isl=$('#isla');if(isl)isl.classList.remove('cine');
+ if(C.back){ISL.cineBack={x:C.back.x,y:C.back.y,z:C.back.z,t:performance.now()};ISL.fol=C.back.fol;ISL.follow=C.back.follow;iFolUI()}}
+function iCineCam(cam){const C=ISL.cine;if(C){const now=performance.now();if(now-C.t0>C.dur){iCineEnd();return false}let p=null;try{p=C.focus()}catch(e){}if(p){const z=C.z;cam.z+=(z-cam.z)*.06;const tx=p.x-ISL.W/cam.z/2,ty=p.y-60-ISL.H/cam.z/2;cam.x+=(tx-cam.x)*.08;cam.y+=(ty-cam.y)*.08}ISL.camT=null;return true}
+ const B=ISL.cineBack;if(B&&(ISL.drag&&ISL.drag.moved>2||ISL.pinch||ISL.grab||performance.now()-(B.t||0)>1600)){ISL.cineBack=null}else if(B){cam.z+=(B.z-cam.z)*.1;if(!ISL.fol){cam.x+=(B.x-cam.x)*.1;cam.y+=(B.y-cam.y)*.1}if(Math.abs(B.z-cam.z)<.01&&(ISL.fol||Math.hypot(B.x-cam.x,B.y-cam.y)<3)){cam.z=B.z;ISL.cineBack=null}}return false}
+/* vigila: eventos nuevos y noticias nuevas */
+function iCineWatch(T){const n=Math.floor(T/ISLT),ev=iEvAt(n),now=performance.now(),md=iCineMode();
+ const key=ev?ev.type+'@'+ev.s:null;
+ if(key!==ISL.evKey){const was=ISL.evKey;ISL.evKey=key;if(ev&&was!==undefined&&md!=='nada'&&!ISL.edit&&!$('#ilsheet')&&now-(ISL.openT||0)>2500){const I=iEvInfo(ev),E=IEV[ev.type];let sub='';try{sub=E.news(I,ev)}catch(e){}
+   iCineStart({kind:'ev',title:E.n,emo:E.e,sub,dur:7500,z:.8,focus:()=>{const T2=inow(),el=(T2-ev.s*ISLT)/1000;return iEvFocus(ev,I,el)}})}}
+ iEvBanner(ev,T);
+ if(ISL.newsSeen===undefined){ISL.newsSeen=T;return}
+ const fresh=ISL.news.filter(x=>x.t>ISL.newsSeen&&x.t<=T&&!(ev&&x.ic===IEV[ev.type].e)).sort((a,b)=>a.t-b.t);ISL.newsSeen=T;
+ for(const x of fresh.slice(-3)){(ISL.tickQ=ISL.tickQ||[]).push(x)}
+ iTickPump();
+ if(md==='todo'&&!ISL.cine&&!ISL.edit&&!$('#ilsheet')&&now-(ISL.lastCine||0)>40000&&now-(ISL.lastTouch||0)>5000){const x=fresh.find(x=>ICINE_FUERTE.has(x.ic)&&x.k&&x.k.length&&ISL.st[x.k[0]]);if(x)iCineNews(x)}}
+function iCineNews(x){const ks=(x.k||[]).filter(k=>ISL.st[k]);if(!ks.length)return;iCineStart({kind:'mini',title:x.x,emo:x.ic,dur:4500,z:1.15,focus:()=>{const L=ks.map(k=>ISL.st[k]).filter(Boolean);if(!L.length)return null;return {x:L.reduce((a,s)=>a+s.x,0)/L.length,y:L.reduce((a,s)=>a+s.y,0)/L.length}}})}
+/* tarjetas de noticias en directo */
+function iTickPump(){const box=$('#iltick');if(!box)return;const now=performance.now();if(ISL.tickCur&&now-ISL.tickCur.t<5200)return;const x=(ISL.tickQ||[]).shift();if(!x){if(ISL.tickCur&&now-ISL.tickCur.t>=5200){ISL.tickCur=null;box.classList.remove('on')}return}
+ ISL.tickCur={x,t:now};const can=(x.k||[]).some(k=>ISL.st&&ISL.st[k]);ISL.tickIdx=(ISL.tickIdx||0)+1;(ISL.tickMap=ISL.tickMap||{})[ISL.tickIdx]=x;
+ const fa=(x.k||[]).slice(0,2).filter(k=>ISL.res[k]).map(k=>iav(k,'xs')).join('');
+ box.innerHTML=`<i>${x.ic||'📰'}</i><span class="itf">${fa}</span><p>${esc(x.x)}</p>${can?`<button data-act="islticksee" data-i="${ISL.tickIdx}">👀 Ver</button>`:''}`;box.classList.remove('on');void box.offsetWidth;box.classList.add('on')}
+/* barra del evento en curso */
+function iEvBanner(ev,T){const b=$('#ilevb');if(!b)return;if(!ev||ISL.cine||ISL.edit){b.hidden=true;return}const E=IEV[ev.type],left=Math.max(0,Math.round(((ev.s+E.d)*ISLT-T)/1000));
+ const html=`<i>${E.e}</i><span><b>${esc(E.n)}</b><small>Quedan ${left} s</small></span><button data-act="islevsee">👀 Ver</button>`;if(b.dataset.h!==E.n+left){b.dataset.h=E.n+left;b.innerHTML=html}b.hidden=false}
+/* flecha en el borde de la pantalla hacia el evento */
+function iEvArrow(c){const C=ISL.curEv;if(!C||ISL.cine||ISL.edit)return;let p;try{p=iEvFocus(C.ev,C.I,C.el)}catch(e){return}if(!p)return;const cam=ISL.cam,sx=(p.x-cam.x)*cam.z,sy=(p.y-cam.y)*cam.z,W=ISL.W,H=ISL.H,m=34;
+ if(sx>m&&sx<W-m&&sy>110&&sy<H-150){const r=26+6*Math.sin(performance.now()/180);c.save();const rr=r*cam.z*1.8;const g=c.createRadialGradient(sx,sy,rr*.2,sx,sy,rr);g.addColorStop(0,'rgba(60,170,255,.05)');g.addColorStop(1,'rgba(60,170,255,.28)');c.fillStyle=g;c.beginPath();c.arc(sx,sy,rr,0,7);c.fill();c.strokeStyle='rgba(40,150,255,.55)';c.lineWidth=3;c.beginPath();c.arc(sx,sy,rr,0,7);c.stroke();c.restore();return}
+ const cx=W/2,cy=H/2,a=Math.atan2(sy-cy,sx-cx);let x=cx+Math.cos(a)*1e4,y=cy+Math.sin(a)*1e4;x=Math.max(m,Math.min(W-m,x));y=Math.max(120,Math.min(H-150,y));
+ const pul=1+.08*Math.sin(performance.now()/160);c.save();c.translate(x,y);c.scale(pul,pul);c.fillStyle='rgba(255,255,255,.95)';c.shadowColor='rgba(0,40,90,.35)';c.shadowBlur=10;c.beginPath();c.arc(0,0,22,0,7);c.fill();c.shadowBlur=0;
+ c.rotate(a);c.fillStyle='rgba(30,140,255,.85)';c.beginPath();c.moveTo(30,0);c.lineTo(20,-8);c.lineTo(20,8);c.closePath();c.fill();c.rotate(-a);iEmo(c,C.E.e,0,1,20);c.restore()}
+
+/* ===== isla: más eventos, actividades en pareja y que pasen cosas más a menudo ===== */
+function iBestOf(k){let b=null,bv=-1e9;for(const r of ISL.R){if(r.k===k)continue;const v=iRel(k,r.k);if(v>bv){bv=v;b=r.k}}return b}
+function iStall(c,x,y,col,emo,t){c.save();c.fillStyle='rgba(0,40,80,.18)';c.beginPath();c.ellipse(x,y+4,52,12,0,0,7);c.fill();c.fillStyle='#c8955f';c.fillRect(x-44,y-34,88,34);c.fillStyle='#a87444';c.fillRect(x-44,y-8,88,8);c.fillStyle='#8a6038';c.fillRect(x-44,y-78,5,48);c.fillRect(x+39,y-78,5,48);
+ for(let i=0;i<6;i++){c.fillStyle=i%2?'#fff':col;c.beginPath();c.moveTo(x-50+i*16.6,y-84);c.lineTo(x-50+(i+1)*16.6,y-84);c.lineTo(x-50+(i+1)*16.6,y-68);c.quadraticCurveTo(x-50+(i+.5)*16.6,y-60,x-50+i*16.6,y-68);c.fill()}
+ for(let i=0;i<3;i++)iEmo(c,emo[i%emo.length],x-26+i*26,y-42+Math.sin(t*3+i)*2,18);c.restore()}
+Object.assign(IEV,{
+ mercadillo:{n:'Mercadillo burbuja',e:'🛍️',d:2,when:'day',frac:.85,where:()=>({x:IFOUNT.x,y:IFOUNT.y+230}),news:()=>'¡Ha abierto un mercadillo en la plaza! 🛍️ Todo el mundo ha ido a comprar',
+  role:(ev,I,r,i)=>{const j=I.pl.indexOf(r.k),st=j%4,x=I.P.x-330+st*220,y=I.P.y+40+(j%2)*30;return {x:x+(i?20:-20),y,act:'idle',face:j%2?1:-1}},
+  mod(ev,I,r,el){const j=I.pl.indexOf(r.k);if(j<0)return null;const ph=(el+j*2.3)%8;if(ph<2.6)return {ic:['🛍️','🍓','🧸','💎','🍯'][j%5],say:ph<1.3?['¿Cuánto cuesta esto?','¡Me lo llevo!','¡Qué ganga!','¿Me hace descuento? 🙏','¡Mira qué bonito!'][(j+Math.floor(el/8))%5]:null,emo:'contento'};return null},
+  draw(c,ev,I,el,t){const C=[['#ff6f9e',['🍓','🍎','🍌']],['#5ec8f5',['🧸','🎈','🪀']],['#ffc23f',['🍯','🧁','🍪']],['#8fd16a',['💎','👒','🕶️']]];C.forEach(([col,em],i)=>iStall(c,I.P.x-330+i*220,I.P.y-10,col,em,t))},
+  say:['¡Ofertas! 🛍️','¡Dos por uno!','¿Me lo envuelve?','¡Qué mercadillo más chulo!'],sayK:['¡Pasen y vean!']},
+ nevada:{n:'Nevada mágica',e:'❄️',d:2,when:'any',frac:.9,where:R=>iZoneP(R),news:()=>'¡Ha nevado en la isla tropical! ❄️ Alguien ha hecho un muñeco de nieve',
+  role:(ev,I,r)=>({...iRing(I.P,I,r.k,200,90),act:'idle'}),
+  mod(ev,I,r,el){const j=I.pl.indexOf(r.k);if(j<0)return null;const ph=(el+j*1.7)%7;return ph<2?{anim:'shiver',emo:'sorpresa',say:ph<1?'¡Brrr, qué frío! 🥶':null}:ph<4?{anim:'joy',emo:'feliz',ic:'❄️'}:{emo:'feliz'}},
+  ground(c,ev,I,el,t){const a=Math.min(1,el/6)*Math.min(1,(48-el)/4);if(a<=0)return;c.save();c.globalAlpha=.55*a;const g=c.createRadialGradient(I.P.x,I.P.y,40,I.P.x,I.P.y,520);g.addColorStop(0,'#ffffff');g.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=g;c.beginPath();c.ellipse(I.P.x,I.P.y,520,330,0,0,7);c.fill();c.restore()},
+  draw(c,ev,I,el,t){if(el<8)return;const x=I.P.x,y=I.P.y,a=Math.min(1,(el-8)/3);c.save();c.globalAlpha=a;c.fillStyle='#fff';c.strokeStyle='rgba(120,160,200,.5)';c.lineWidth=2;[[0,0,30],[0,-44,22],[0,-78,16]].forEach(([dx,dy,r])=>{c.beginPath();c.arc(x+dx,y+dy,r,0,7);c.fill();c.stroke()});c.fillStyle='#16233a';c.beginPath();c.arc(x-5,y-82,2.4,0,7);c.arc(x+5,y-82,2.4,0,7);c.fill();c.fillStyle='#ff8a2a';c.beginPath();c.moveTo(x,y-77);c.lineTo(x+14,y-74);c.lineTo(x,y-72);c.fill();c.fillStyle='#e8344e';c.fillRect(x-17,y-64,34,6);iEmo(c,'🎩',x,y-100,22);c.restore()},
+  screen(c,ev,I,el,t,W,H){const a=Math.min(1,el/3)*Math.min(1,(48-el)/3);if(a<=0)return;c.save();c.globalAlpha=a;c.fillStyle='rgba(220,240,255,.18)';c.fillRect(0,0,W,H);c.fillStyle='#fff';for(let i=0;i<70;i++){const x=(ihf('sx',i)*W+Math.sin(t+i)*20)%W,y=(ihf('sy',i)*H+t*(30+ihf('sv',i)*40))%H;c.globalAlpha=a*(.5+ihf('sa',i)*.5);c.beginPath();c.arc(x,y,1.5+ihf('sr',i)*2.5,0,7);c.fill()}c.restore()},
+  say:['¡Nieve! ❄️','¡Guerra de bolas!','¡Hagamos un muñeco! ⛄','¡En una isla tropical!'],sayK:['¡Está nevando!']},
+ fuegos:{n:'Fuegos artificiales',e:'🎆',d:2,when:'night',frac:.95,wakes:1,where:()=>({x:IFOUNT.x,y:IFOUNT.y-120}),news:()=>'¡Espectáculo de fuegos artificiales sobre la isla! 🎆',
+  role:(ev,I,r)=>({...iRing(I.P,I,r.k,320,150),act:'idle'}),mod(ev,I,r,el){const j=I.pl.indexOf(r.k);if(j<0)return null;const ph=(el+j)%5;return {emo:ph<2.5?'sorpresa':'feliz',say:ph<1&&j%3===0?['¡Ooooh! 🎆','¡Aaaah!','¡Qué bonito!'][j%3]:null,anim:ph>3.5?'joy':null}},
+  draw(c,ev,I,el,t){for(let k=0;k<6;k++){const per=3.2+k*.37,ph=(el+k*1.1)%per,x=I.P.x+(ihf('fx',k,Math.floor((el+k*1.1)/per))-.5)*900,y0=I.P.y+120,yt=I.P.y-380-ihf('fy',k)*220,h=ihf('fh',k,Math.floor((el+k*1.1)/per))*360;
+   if(ph<.9){const p=ph/.9;c.fillStyle='#fff6c0';c.beginPath();c.arc(x,y0+(yt-y0)*p,3,0,7);c.fill()}else if(ph<2.6){const p=(ph-.9)/1.7;for(let i=0;i<24;i++){const a=i/24*6.283,d=p*120;c.fillStyle=`hsla(${h+i*4},100%,65%,${1-p})`;c.beginPath();c.arc(x+Math.cos(a)*d,yt+Math.sin(a)*d+p*p*30,3.4*(1-p)+1,0,7);c.fill()}}}},
+  screen(c,ev,I,el,t,W,H){c.fillStyle='rgba(10,10,40,.12)';c.fillRect(0,0,W,H)},say:['¡Ooooh!','¡Aaaah! 🎆','¡El rosa es el mejor!'],sayK:['¡Mirad al cielo!']},
+ pinata:{n:'Piñata gigante',e:'🪅',d:2,when:'day',frac:.85,where:R=>iZoneP(R),news:I=>`¡${iname(I.k)} ha reventado una piñata gigante! 🪅 Han llovido caramelos`,
+  role:(ev,I,r)=>({...iRing(I.P,I,r.k,120,55),act:'idle'}),
+  mod(ev,I,r,el){if(el>30)return {anim:'joy',emo:'feliz',say:I.pl.indexOf(r.k)%2?'¡Caramelos! 🍬':'¡Bieeen!'};if(r.k===I.k)return {anim:Math.floor(el*2)%2?'joy':null,say:Math.floor(el/3)%2?'¡Toma! 🏏':'¡Una más!',ic:'🏏'};return Math.floor(el/4+I.pl.indexOf(r.k))%3===0?{say:`¡Dale, ${iname(I.k)}!`,emo:'contento'}:null},
+  draw(c,ev,I,el,t){const x=I.P.x,y=I.P.y-150;c.save();c.strokeStyle='#8a6038';c.lineWidth=3;c.beginPath();c.moveTo(x,y-200);c.lineTo(x,y-30);c.stroke();
+   if(el<30){const sw=Math.sin(el*5)*(.3+.2*Math.sin(el*1.3));c.translate(x,y);c.rotate(sw);iEmo(c,'🪅',0,0,62);c.restore()}else{c.restore();const p=Math.min(1,(el-30)/6);for(let i=0;i<26;i++){const a=ihf('pa',i)*6.283,d=40+ihf('pd',i)*160;iEmo(c,['🍬','🍭','🍫','⭐'][i%4],x+Math.cos(a)*d*p,y+Math.sin(a)*d*.5*p+p*p*170,16)}}},
+  say:['¡Dale fuerte!','¡Caramelos para todos!','¡Me toca a mí!'],sayK:['¡Voy a por la piñata!']},
+ apagon:{n:'Apagón',e:'🔦',d:1,when:'night',frac:.95,wakes:1,where:()=>({x:IFOUNT.x,y:IFOUNT.y}),news:()=>'¡Se ha ido la luz en toda la isla! 🔦 Los vecinos han sacado linternas',
+  role:(ev,I,r)=>({...iRing(I.P,I,r.k,260,130),act:'idle'}),mod(ev,I,r,el){const j=I.pl.indexOf(r.k);if(j<0)return null;return {ic:'🔦',emo:el<6?'susto':'contento',say:(el+j)%7<1.5?['¿Quién ha apagado la luz?','¡No veo nada! 😱','¡Uuuuh, qué miedo!','¡Contemos historias!'][j%4]:null}},
+  screen(c,ev,I,el,t,W,H){const a=Math.min(1,el/1.5)*Math.min(1,(24-el)/2);if(a<=0)return;c.save();c.globalAlpha=a*.82;c.fillStyle='#03050c';c.beginPath();c.rect(0,0,W,H);const cam=ISL.cam;for(const k in ISL.st){const s=ISL.st[k];if(s.hidden)continue;const x=(s.x-cam.x)*cam.z,y=(s.y-40-cam.y)*cam.z;if(x<-100||y<-100||x>W+100||y>H+100)continue;c.moveTo(x+70*cam.z,y);c.arc(x,y,70*cam.z,0,6.283,true)}c.fill('evenodd');c.restore()},
+  say:['¡Linternas! 🔦','¡Uy!','¿Hola? ¿Hay alguien?'],sayK:['¡Apagón!']},
+ boda:{n:'¡Boda en la isla!',e:'💒',d:2,when:'day',frac:.9,where:()=>({x:ISTAGE.x,y:ISTAGE.y+120}),
+  news:I=>{const b=iBestOf(I.k);return `💒 ¡${iname(I.k)} y ${b?iname(b):'su media naranja'} se han casado en el escenario! Todos han tirado arroz`},
+  role:(ev,I,r)=>{const b=I.best||(I.best=iBestOf(I.k));if(r.k===I.k)return {x:I.P.x-40,y:I.P.y,act:'idle',face:1};if(r.k===b)return {x:I.P.x+40,y:I.P.y,act:'idle',face:-1};const j=I.pl.indexOf(r.k);return {x:I.P.x-260+(j%6)*104,y:I.P.y+150+Math.floor(j/6)*60,act:'idle',face:1}},
+  mod(ev,I,r,el){const b=I.best||(I.best=iBestOf(I.k));if(r.k===I.k||r.k===b){if(el>18&&el<24)return {say:'¡Sí, quiero! 💍',emo:'amor',ic:'💍'};if(el>24)return {emo:'amor',anim:'joy',ic:'💖'};return {emo:'contento'}}if(el>24)return {anim:'joy',emo:'feliz',say:Math.floor(el/3+I.pl.indexOf(r.k))%4===0?'¡Vivan los novios! 🎉':null};return {emo:'contento'}},
+  draw(c,ev,I,el,t){const x=I.P.x,y=I.P.y;c.save();c.strokeStyle='#ffb3cf';c.lineWidth=10;c.beginPath();c.arc(x,y-30,110,Math.PI*1.05,Math.PI*1.95);c.stroke();for(let i=0;i<9;i++){const a=Math.PI*1.05+i*.1;iEmo(c,i%2?'🌸':'🤍',x+Math.cos(a)*110,y-30+Math.sin(a)*110,18)}
+   if(el>24)for(let i=0;i<30;i++){const p=((el-24)*.6+ihf('ar',i))%1;c.fillStyle='#fffbe8';c.beginPath();c.arc(x-200+ihf('ax',i)*400,y-220+p*240,2.5,0,7);c.fill()}c.restore()},
+  say:['¡Qué bonito! 😭','¡Vivan los novios!','¡Que se besen! 💋','¡Arroz! 🍚'],sayK:['¡Nos casamos!']},
+ picnic:{n:'Gran picnic',e:'🧺',d:2,when:'day',frac:.8,where:R=>{const p=iSpot('bosque',R);return {x:p.x,y:p.y}},news:()=>'¡Picnic gigante en el bosque! 🧺 Ha sobrado hasta tarta',
+  role:(ev,I,r)=>({...iRing(I.P,I,r.k,150,70),act:'eat'}),mod(ev,I,r,el){const j=I.pl.indexOf(r.k);if(j<0)return null;return (el+j*1.3)%6<1.6?{say:['¡Pásame la sal!','¡Este bocadillo está riquísimo! 🥪','¿Quién ha traído la tarta? 🍰','¡Una hormiga! 🐜'][j%4],ic:'🍉'}:null},
+  ground(c,ev,I,el,t){const x=I.P.x,y=I.P.y;c.save();c.translate(x,y);c.fillStyle='#ff8f9e';c.fillRect(-90,-40,180,80);c.fillStyle='rgba(255,255,255,.75)';for(let i=0;i<6;i++){c.fillRect(-90+i*30,-40,15,80)}for(let i=0;i<3;i++)c.fillRect(-90,-40+i*27,180,13);c.restore();['🧺','🥪','🍉','🍰','🧃'].forEach((e,i)=>iEmo(c,e,x-60+i*30,y-6+(i%2)*14,20))},
+  say:['¡Al picnic!','¡Ñam ñam!','¡Qué día más bueno!'],sayK:['¡Traigo la cesta!']},
+ tormenta:{n:'Tormenta de verano',e:'⛈️',d:2,when:'any',frac:.95,where:()=>({x:IFOUNT.x,y:IFOUNT.y}),news:()=>'¡Ha caído una tormenta de verano! ⛈️ Todo el mundo ha corrido a resguardarse',
+  role:(ev,I,r,i)=>{const h=ISL.houses[r.k];if(i&&h)return {x:h.x,y:h.y+36,act:'idle',run:1};return {...iRing({x:ICAFE.x,y:ICAFE.y+90},I,r.k,140,50),act:'idle',run:1}},
+  mod(ev,I,r,el){const f=Math.floor(el/3.7)%5;if(f===2&&el%3.7<.6)return {anim:'shiver',emo:'susto',say:'¡¡Un rayo!! ⚡'};return {ic:'☔',emo:'contento'}},
+  screen(c,ev,I,el,t,W,H){const a=Math.min(1,el/3)*Math.min(1,(48-el)/3);if(a<=0)return;c.save();c.fillStyle=`rgba(30,40,70,${.28*a})`;c.fillRect(0,0,W,H);c.strokeStyle=`rgba(200,220,255,${.55*a})`;c.lineWidth=1.4;for(let i=0;i<90;i++){const x=(ihf('rx',i)*W+t*60)%W,y=(ihf('ry',i)*H+t*(500+ihf('rv',i)*300))%H;c.beginPath();c.moveTo(x,y);c.lineTo(x-4,y+14);c.stroke()}
+   const f=Math.floor(el/3.7)%5,ph=el%3.7;if(f===2&&ph<.35){c.fillStyle=`rgba(255,255,255,${.6*(1-ph/.35)})`;c.fillRect(0,0,W,H);c.strokeStyle='#fffbd0';c.lineWidth=4;c.beginPath();let x=W*.6,y=0;c.moveTo(x,y);for(let k=0;k<6;k++){x+=(ihf('lz',k,Math.floor(el))-.5)*80;y+=H/12;c.lineTo(x,y)}c.stroke()}c.restore()},
+  say:['¡Que llueve! ☔','¡Al café, rápido!','¡Me estoy empapando!'],sayK:['¡Se acerca una tormenta!']},
+ pesca:{n:'Concurso de pesca',e:'🎣',d:2,when:'day',frac:.75,where:()=>({x:ILM.lago.x,y:ILM.lago.y}),news:I=>`¡${iname(I.k)} ha ganado el concurso de pesca del lago! 🎣🐟`,
+  role:(ev,I,r)=>{const j=I.pl.indexOf(r.k),n=Math.max(1,I.pl.length),a=j/n*6.283;return {x:I.P.x+Math.cos(a)*(ILM.lago.rx+30),y:I.P.y+Math.sin(a)*(ILM.lago.ry+24),act:'idle',face:Math.cos(a)>0?-1:1}},
+  mod(ev,I,r,el){const j=I.pl.indexOf(r.k);if(j<0)return null;if(el>40)return r.k===I.k?{say:'¡He ganado! 🏆🐟',anim:'joy',emo:'feliz',ic:'🏆'}:{emo:'contento'};const ph=(el+j*2.1)%9;return ph<1.4?{say:['¡Pica, pica!','¡Una bota! 👢','¡Un pez enorme! 🐟','Nada… 😑','¡Un pulpo! 🐙'][(j+Math.floor(el/9))%5],anim:'joy',ic:'🎣'}:{ic:'🎣'}},
+  draw(c,ev,I,el,t){for(let i=0;i<5;i++){const a=t*.4+i*1.25,x=I.P.x+Math.cos(a)*ILM.lago.rx*.5,y=I.P.y+Math.sin(a)*ILM.lago.ry*.5;if(Math.sin(t*2+i)>.6)iEmo(c,'🐟',x,y-Math.abs(Math.sin(t*4+i))*18,18)}},
+  say:['¡Silencio, que se espantan!','¡Ha picado!','¡Mira qué pez!'],sayK:['¡Hoy pesco el más grande!']},
+ eclipse:{n:'Eclipse',e:'🌑',d:1,when:'day',frac:.95,where:()=>({x:IFOUNT.x,y:IFOUNT.y}),news:()=>'¡Ha habido un eclipse de sol! 🌑 Por unos segundos se ha hecho de noche',
+  role:(ev,I,r)=>({...iRing(I.P,I,r.k,300,140),act:'idle'}),mod(ev,I,r,el){const j=I.pl.indexOf(r.k);if(j<0)return null;return {ic:'🕶️',emo:el<10?'sorpresa':'feliz',say:(el+j)%6<1.2?['¡Se ha hecho de noche! 🌑','¡No mires al sol sin gafas!','¡Qué pasada! 😮','¡Aaah, qué miedito!'][j%4]:null}},
+  screen(c,ev,I,el,t,W,H){const a=Math.sin(Math.min(1,el/24)*Math.PI);c.save();c.fillStyle=`rgba(5,8,25,${.7*a})`;c.fillRect(0,0,W,H);const x=W*.78,y=H*.2;c.fillStyle=`rgba(255,220,120,${.9})`;c.beginPath();c.arc(x,y,34,0,7);c.fill();c.fillStyle='#0a0d1c';c.beginPath();c.arc(x+68-136*Math.min(1,el/24),y,34,0,7);c.fill();c.restore()},
+  say:['¡Un eclipse!','¡Mirad el sol!','¡Qué oscuro!'],sayK:['¡Viene el eclipse!']}
+});
+Object.assign(EVF,{mercadillo:'contento',nevada:'sorpresa',fuegos:'sorpresa',pinata:'contento',apagon:'susto',boda:'amor',picnic:'feliz',tormenta:'susto',pesca:'contento',eclipse:'sorpresa'});
+/* actividades en pareja: no solo hablan, también hacen cosas juntos */
+function iPairActivity(a,b,R,rel){const A=iname(a),B=iname(b),P=L=>ipk(L,R());const k=P(['rps','rps','pilla','baile','selfie','chiste','secreto','comparte','pulso','broma','piropo','carrera','baile','chiste']);
+ if(k==='rps'){const O=['✊ ¡Piedra!','✋ ¡Papel!','✌️ ¡Tijera!'],x=Math.floor(R()*3),y=Math.floor(R()*3),win=x===y?-1:((x-y+3)%3===1?0:1);return {act:'rps',o:'bien',L:[[0,'¿Piedra, papel o tijera?'],[1,'¡Vale! Una, dos y…'],[0,O[x]],[1,O[y]],...(win<0?[[0,'¡Empate! 😂'],[1,'¡Otra vez!']]:[[win,'¡Gané! 🏆'],[1-win,P(['¡Noooo! 😫','¡La revancha!','Has hecho trampa 😤'])]])],win}}
+ if(k==='pilla')return {act:'pilla',o:'bien',L:[[0,`¡${B}, te pillo! 🏃`],[1,'¡No me pillas! 😝'],[0,'¡Ya casi!'],[1,'¡Jajaja, más rápido!'],[0,'¡Pillado! ✋']]};
+ if(k==='baile')return {act:'baile',o:'genial',L:[[0,'¿Bailamos? 💃'],[1,'¡Claro! 🕺'],[0,'¡Mira este paso!'],[1,'¡Qué arte! 🎶']]};
+ if(k==='selfie')return {act:'selfie',o:'genial',L:[[0,'¡Selfie! 📸'],[1,'¡Espera, que me peino!'],[0,'Di «patata»… ¡patata!'],[1,'¡Súbela a Burbu-JA! ✨']]};
+ if(k==='chiste'){const J=[['¿Qué le dice una burbuja a otra?','¡Pop-ular! 🫧'],['¿Por qué el libro de mates está triste?','¡Porque tiene muchos problemas! 📚'],['¿Qué hace una abeja en el gimnasio?','¡Zum-ba! 🐝'],['¿Cómo se dice pañuelo en japonés?','Saka-moko 🤧'],['¿Qué le dice un jardinero a otro?','¡Disfrutemos mientras podamos! 🌱'],['¿Qué hace un pez?','¡Nada! 🐟']],j=P(J);return {act:'chiste',o:'genial',L:[[0,'¿Te cuento un chiste?'],[1,'¡Venga!'],[0,j[0]],[1,'No sé… ¿qué?'],[0,j[1]],[1,P(['¡JAJAJA! 😂','Qué malo… 😑 jajaja','¡Me meo! 🤣'])]]}}
+ if(k==='secreto')return {act:'secreto',o:'genial',L:[[0,'¿Te cuento un secreto? 🤫'],[0,'(psss, psss, psss…)'],[1,'¡¿EN SERIO?! 😱'],[0,'¡Shhh! No se lo digas a nadie'],[1,'Mis labios están sellados 🤐']]};
+ if(k==='comparte'){const f=P(['🍕','🍩','🍉','🍦','🍪','🧃']);return {act:'comparte',o:'genial',L:[[0,`¿Quieres un poco? ${f}`],[1,'¡Gracias! ¡Qué rico! 😋'],[0,'¡Para eso están los amigos!']],food:f}}
+ if(k==='pulso'){const w=R()<.5?0:1;return {act:'pulso',o:'bien',L:[[0,'¿Echamos un pulso? 💪'],[1,'¡Prepárate a perder!'],[0,'Grrrr…'],[1,'¡Nnnngh!'],[w,'¡GANÉ! 💪🏆'],[1-w,P(['¡Me duele el brazo! 😵','¡Revancha mañana!'])]],win:w}}
+ if(k==='broma'){const mal=R()<.3;return {act:'broma',o:mal?'pelea':'genial',L:[[0,'Siéntate aquí, que se está muy cómodo 😇'],[1,'Vale…'],[1,'*¡PRRRRT!* 💨'],[0,'¡JAJAJA! ¡Cojín de pedos!'],[1,mal?'¡No tiene gracia! 😠':'¡JAJAJA! ¡Me la has colado! 😂']]}}
+ if(k==='piropo')return {act:'piropo',o:'genial',L:[[0,P(['¡Qué bien te queda eso hoy! ✨','¡Me encanta tu peinado!','¡Eres la persona más maja de la isla!'])],[1,'¡Ay, gracias! 🥰'],[1,'¡Tú también eres genial!']]};
+ return {act:'carrera',o:'bien',L:[[0,'¡Una carrera hasta allí! 🏁'],[1,'¡Preparados, listos…!'],[0,'¡YA!'],[1,'¡Voy a ganar!'],[R()<.5?0:1,'¡Primeeero! 🥇']]}}
+function iPairAct(s,pr,r,T,ts){const me=r.k===pr.a?0:1,e=T-ts,len=pr.L.length*3400;if(e<0||e>len+1500)return;const ph=e/1000;
+ switch(pr.act){
+  case 'rps':if(e>6800&&e<13600)s.ic=me?['✊','✋','✌️'][['✊ ¡Piedra!','✋ ¡Papel!','✌️ ¡Tijera!'].indexOf(pr.L[3][1])]:['✊','✋','✌️'][['✊ ¡Piedra!','✋ ¡Papel!','✌️ ¡Tijera!'].indexOf(pr.L[2][1])];if(e>13600&&pr.win!==undefined&&pr.win>=0){s.anim=pr.win===me?'joy':'angry';s.ic=pr.win===me?'🏆':'😫'}break;
+  case 'pilla':{const a=ph*2.2+(me?0:-.9),R=70;s.x=pr.mx+Math.cos(a)*R;s.y=pr.my+Math.sin(a)*R*.5;s.face=-Math.sin(a)>0?1:-1;s.walking=true;break}
+  case 'carrera':{const p=Math.min(1,Math.max(0,(e-6800)/5000)),sp=me?1:.93;if(e>6800){s.x=pr.mx+(me?-46:46)+Math.sin(p*sp*Math.PI)*260;s.walking=p<1;s.face=Math.cos(p*Math.PI)>0?1:-1}if(e>12000)s.ic='🏁';break}
+  case 'baile':s.anim='dance';s.ic='🎶';break;
+  case 'selfie':if(me===0)s.ic='📸';if(e>6800&&e<7600){s.emo='feliz';s.flash=1}break;
+  case 'chiste':if(e>len-3400){s.emo='risa';s.anim='joy'}break;
+  case 'secreto':if(e<6800){s.ic='🤫';if(me===0)s.x+=(me?-1:1)*20}break;
+  case 'comparte':s.ic=pr.food||'🍕';break;
+  case 'pulso':if(e>3400&&e<13600){s.anim='shiver';s.ic='💪'}else if(e>=13600)s.anim=pr.win===me?'joy':'angry';break;
+  case 'broma':if(e>6800&&e<10200&&me===1){s.ic='💨';s.anim='shiver'}break;
+  case 'piropo':if(me===1)s.ic='🥰';break}}
 
 /* ---------- ruleta de la suerte ---------- */
 const WHEEL=[[5,'#5ec8f5'],[10,'#ffd23f'],[3,'#a8f05a'],[25,'#ff6fa8'],[8,'#9b74ee'],[50,'#ff8a3d'],[15,'#3fe0d0'],[5,'#ffe14d']];
