@@ -1221,7 +1221,7 @@ body.isla-full .about{display:none!important}
 .clhd{position:absolute;left:0;right:0;top:0;z-index:3;display:flex;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top)) 10px 10px;background:linear-gradient(rgba(0,0,0,.55),transparent)}.clhd .ib{color:#fff;background:rgba(255,255,255,.15);font-size:18px}
 .cltabs{flex:1;display:flex;justify-content:center;gap:14px}.cltabs button{color:rgba(255,255,255,.7);font-weight:900;font-size:15px;padding:4px 2px;border-bottom:2px solid transparent}.cltabs button.on{color:#fff;border-color:#fff}
 .clfeed{flex:1;position:relative;overflow:hidden;touch-action:pan-x;overscroll-behavior:contain;user-select:none;-webkit-user-select:none;cursor:grab}.clfeed:active{cursor:grabbing}.cltrack{will-change:transform}.cltrack>.clip{height:var(--clh,100vh)}
-.clipsv.away{display:none}.clipsv.back{animation:clback .4s ease}@keyframes clback{from{opacity:0;transform:scale(.96)}}
+.clipsv.away{display:none}.clmemo{display:flex;width:max-content;align-items:center;gap:4px;margin-bottom:6px;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;background:rgba(255,255,255,.22);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.35);animation:clmm 2.4s ease-in-out infinite}@keyframes clmm{50%{background:rgba(255,215,120,.35)}}.clstory>*{width:100%!important;height:100%!important;max-width:none!important;aspect-ratio:auto!important;border-radius:0!important}.clstory img,.clstory video{object-fit:cover;width:100%;height:100%}.clipsv.back{animation:clback .4s ease}@keyframes clback{from{opacity:0;transform:scale(.96)}}
 .clip video{pointer-events:none}.clip.paused::after{content:'▶';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:64px;color:#fff;opacity:.85;text-shadow:0 4px 18px rgba(0,0,0,.5);pointer-events:none;animation:clpz .2s ease}@keyframes clpz{from{transform:translate(-50%,-50%) scale(1.5);opacity:0}}
 .clprog{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.18);z-index:2}.clprog b{display:block;height:100%;width:0;background:linear-gradient(90deg,#7fe3ff,#fff);transition:width .25s linear}
 .clheart{position:absolute;z-index:5;font-size:84px;font-style:normal;pointer-events:none;transform:translate(-50%,-60%) rotate(var(--r));animation:clh .95s cubic-bezier(.2,.9,.3,1.2) forwards;filter:drop-shadow(0 6px 16px rgba(255,40,90,.5))}@keyframes clh{0%{opacity:0;transform:translate(-50%,-60%) rotate(var(--r)) scale(.3)}18%{opacity:1;transform:translate(-50%,-60%) rotate(var(--r)) scale(1.15)}35%{transform:translate(-50%,-60%) rotate(var(--r)) scale(.95)}70%{opacity:1}100%{opacity:0;transform:translate(-50%,-160%) rotate(var(--r)) scale(1.3)}}
@@ -4276,7 +4276,7 @@ Object.assign(NET,{A:null,cid:{},key:{},mem:{},lr:{},upc:{},profT:0,lastProf:'',
   likes:{INSERT:r=>{if(r.user_id!==me&&S.posts.some(p=>p.id===r.post_id))NET.refreshPost(r.post_id).then(()=>setTimeout(rwCheck,300))},DELETE:r=>{if(r.post_id&&S.posts.some(p=>p.id===r.post_id))NET.refreshPost(r.post_id)}},
   comments:{INSERT:r=>{if(r.user_id!==me&&S.posts.some(p=>p.id===r.post_id))NET.refreshPost(r.post_id).then(()=>{if(comFor===r.post_id){if($('#shade.open')&&$('#sheet .cml'))showComments(comFor);else if(S.view==='post'&&S.arg===comFor&&!$('#shade.open'))comRefresh(true)}setTimeout(rwCheck,300)})}},
   poll_votes:{INSERT:r=>NET.refreshPost(r.post_id),UPDATE:r=>NET.refreshPost(r.post_id)},
-  stories:{INSERT:async r=>{if(r.user_id===me)return;await NET.loadProfiles([r.user_id]);if(!S.stories.some(s=>s.id===r.id))S.stories.push({...fromW(r.body),id:r.id,u:r.user_id,t:tms(r.created_at),remote:1});if(S.view==='home')render(true)},DELETE:r=>{S.stories=S.stories.filter(s=>s.id!==r.id)}},
+  stories:{INSERT:async r=>{if(r.user_id===me)return;await NET.loadProfiles([r.user_id]);if(!S.stories.some(s=>s.id===r.id))S.stories.push({...fromW(r.body),id:r.id,u:r.user_id,t:tms(r.created_at),remote:1});if(S.view==='home')render(true)},DELETE:r=>{S.stories=S.stories.filter(s=>s.id!==r.id);if(S.storyArch)S.storyArch=S.storyArch.filter(s=>s.id!==r.id)}},
   follows:{INSERT:r=>{if(r.followee===me){S.nFol=(S.nFol||0)+1;NET.loadProfiles([r.follower])}},DELETE:r=>{if(r.followee===me)S.nFol=Math.max(0,(S.nFol||0)-1)}},
   notifications:{INSERT:async r=>{if(r.user_id!==me)return;await NET.loadProfiles([r.from_user]);const n=NET.rowNotif(r);S.notifs.unshift(n);if(HEARTP[n.k]){const w=heartAward(n);if(w){S.pearls=S.pearls;renderTop();snd('coin')}if(n.k==='slike'&&$('#story.open')&&sList[si]&&sList[si].id===n.pid){const hc=$('#story .shc');if(hc)hc.textContent=heartsOf('slike',n.pid)}}else if(n.pid)NET.refreshPost(n.pid).catch(()=>{});notifPop(n.u,info(n.u).name,ntxt(n),()=>go('notifs'));snd('pop');renderTop();if(S.view==='notifs')render(true);save()}},
   profiles:{UPDATE:r=>{if(r.id===me)return;if(CT[r.id]){NET.putProfile(r);refreshLists();if(S.view==='user'&&S.arg===r.id)render(true)}},INSERT:r=>{}},
@@ -6155,10 +6155,22 @@ const CLPOLL=[['🍓 Fresa','🍌 Plátano'],['🏖️ Playa','🏔️ Montaña'
 const CL={items:[],el:null,io:null,muted:true,vq:[],busy:{},pg:{nasa:{},pix:{}},postIdx:0,n:0,nEl:0};
 function clipsOpen(){if($('#clipsv'))return;const o=document.createElement('div');o.id='clipsv';o.className='clipsv';
  o.innerHTML=`<div class="clhd"><button class="ib clx" data-act="clipsx" aria-label="Cerrar">${ic('close')}</button><div class="cltabs"><button data-act="clipsfeed" data-v="todos">Para ti</button><button data-act="clipsfeed" data-v="sig">Siguiendo</button><button class="on">🫧 Clips</button></div><button class="ib clmute" data-act="clipsmute" aria-label="Sonido">${CL.muted?'🔇':'🔊'}</button></div><div class="clfeed" id="clfeed"><div class="cltrack" id="cltrack"></div></div>`;
- $('#app').appendChild(o);CL.feed=$('#clfeed');CL.el=$('#cltrack');CL.items=[];CL.nEl=0;CL.postIdx=0;CL.cur=0;CL.away=false;CL.ret=null;CL.actEl=null;
+ $('#app').appendChild(o);CL.feed=$('#clfeed');CL.el=$('#cltrack');CL.items=[];CL.nEl=0;CL.postIdx=0;CL.cur=0;CL.memo={};storyArchive();CL.away=false;CL.ret=null;CL.actEl=null;
  clipsSize();clipsBind();clipsFetchVideos();clipsMore();clipsMore();clipsGo(0,false);requestAnimationFrame(()=>o.classList.add('on'));
  if((S.clipHint||0)<3){S.clipHint=(S.clipHint||0)+1;save();setTimeout(clipsHint,900)}}
 function clipsClose(){const o=$('#clipsv');CL.ret=null;clearInterval(CL.retT);CL.away=false;const r=$('#ilret');if(r)r.remove();if(!o)return;o.querySelectorAll('video').forEach(v=>{v.pause();v.removeAttribute('src');v.load()});o.remove();CL.el=null;CL.feed=null}
+/* recuerdos: publicaciones antiguas e historias que ya caducaron */
+function storyArchive(){const A=S.storyArch=S.storyArch||[],ids=new Set(A.map(x=>x.id));let ch=0;
+ for(const st of S.stories||[]){if(!st||!st.id||ids.has(st.id))continue;const big=['img','vid','poster'].some(f=>typeof st[f]==='string'&&st[f].startsWith('data:')&&st[f].length>120000);if(big)continue;const c={...st};delete c.views;A.push(c);ids.add(st.id);ch=1}
+ if(A.length>70){A.sort((a,b)=>b.t-a.t);A.length=70;ch=1}if(ch)save()}
+function clipMemo(){const now=Date.now(),M=CL.memo=CL.memo||{};
+ const ok=id=>M[id]==null||CL.nEl-M[id]>30,ST=(S.storyArch||[]).filter(x=>now-x.t>=D&&ok(x.id)&&!(S.hidden||{})[x.id]);
+ const shown=new Set(S.posts.filter(p=>!S.hidden[p.id]).sort((a,b)=>b.t-a.t).slice(0,CL.postIdx).map(p=>p.id));
+ const PO=S.posts.filter(p=>!S.hidden[p.id]&&ok(p.id)&&(now-p.t>2*D||shown.has(p.id))&&p.kind!=='poll');
+ if(!ST.length&&!PO.length)return null;
+ const useS=ST.length&&(!PO.length||Math.random()<.5);
+ if(useS){const x=ST[Math.floor(Math.random()*ST.length)];M[x.id]=CL.nEl;return {k:'story',s:x}}
+ const old=PO.filter(p=>now-p.t>2*D),L=old.length&&Math.random()<.75?old:PO;const p=L[Math.floor(Math.random()*L.length)];M[p.id]=CL.nEl;return {k:'post',p,memo:1}}
 /* deslizar: motor propio (dedo, ratón, rueda y teclado) */
 const clipsH=()=>CL.feed&&CL.feed.clientHeight||innerHeight;
 function clipsSize(){if(CL.feed)CL.feed.style.setProperty('--clh',clipsH()+'px')}
@@ -6193,6 +6205,7 @@ function clipsTap(e){if(e.target.closest('button,a,input,.clside'))return;const 
 function clipsHeart(e,d){const b=d.querySelector('[data-act=clipslike]');if(b&&!b.classList.contains('on'))clipsAct('clipslike',b);else snd('pop');const r=CL.feed.getBoundingClientRect(),h=document.createElement('i');h.className='clheart';h.textContent='❤️';h.style.left=(e.clientX-r.left)+'px';h.style.top=(e.clientY-r.top)+'px';h.style.setProperty('--r',(Math.random()*36-18).toFixed(0)+'deg');CL.feed.appendChild(h);setTimeout(()=>h.remove(),950)}
 function clipsHint(){if(!CL.feed||CL.cur>0||CL.away)return;const h=document.createElement('div');h.className='clhint';h.innerHTML='<i>☝️</i><b>Desliza hacia arriba</b><small>Toca dos veces para dar me gusta</small>';CL.feed.appendChild(h);
  clipsPos(-70,true);setTimeout(()=>{if(CL.cur===0&&!CL.drag)clipsPos(0,true)},450);setTimeout(()=>{h.classList.add('out');setTimeout(()=>h.remove(),400)},2600)}
+try{if(NET.loadStories&&!NET._lsArch){const _ls=NET.loadStories;NET._lsArch=1;NET.loadStories=async function(){try{storyArchive()}catch(e){}const r=await _ls.apply(this,arguments);try{storyArchive()}catch(e){}return r}}}catch(e){}
 /* ir a la isla desde un clip y volver solo */
 function clipsToIsla(b){const sec=b.closest('.clip'),it=sec&&CL.items[+sec.dataset.i],o=$('#clipsv');if(!o){islaOpen();return}
  CL.away=true;o.classList.add('away');o.querySelectorAll('video').forEach(v=>v.pause());CL.actEl=null;
@@ -6234,13 +6247,14 @@ function clipGen(){const r=Math.random();
  if(r<.85){const i=Math.floor(Math.random()*CLPOLL.length);return {k:'poll',i}}
  return {k:'pop'}}
 function clipsMore(){if(!CL.el)return;clipsFetchVideos();const posts=S.posts.filter(p=>!S.hidden[p.id]).sort((a,b)=>b.t-a.t);
- for(let n=0;n<5;n++){let it;if(CL.postIdx<posts.length&&(n%2===0||!CL.vq.length)){it={k:'post',p:posts[CL.postIdx++]}}else if(CL.vq.length&&Math.random()<.72){it=CL.vq.splice(Math.floor(Math.random()*Math.min(4,CL.vq.length)),1)[0]}else it=clipGen();clipsAdd(it)}}
-function clipsAdd(it){const i=CL.nEl++,d=document.createElement('section');d.className='clip cl-'+it.k;d.dataset.i=i;CL.items[i]=it;const liked=(S.clipLikes||{})[it.src||it.k+i];
- const side=`<div class="clside">${it.k==='post'?`<button data-act="user" data-id="${it.p.u}" class="clav">${av(it.p.u,'s',{noframe:1})}</button>`:''}<button data-act="clipslike" data-i="${i}" class="${liked?'on':''}"><i>❤️</i><small>Me gusta</small></button>${it.link?`<button data-act="clipsshare" data-i="${i}"><i>↗️</i><small>Ver origen</small></button>`:''}${it.k==='post'?`<button data-act="clipspost" data-i="${i}"><i>💬</i><small>Abrir</small></button>`:''}</div>`;
+ for(let n=0;n<5;n++){let it;if(CL.postIdx<posts.length&&(n%2===0||!CL.vq.length)){it={k:'post',p:posts[CL.postIdx++]}}else if(Math.random()<.16&&(it=clipMemo())){}else if(CL.vq.length&&Math.random()<.72){it=CL.vq.splice(Math.floor(Math.random()*Math.min(4,CL.vq.length)),1)[0]}else it=clipGen();clipsAdd(it)}}
+function clipsAdd(it){const i=CL.nEl++,d=document.createElement('section');d.className='clip cl-'+it.k;d.dataset.i=i;CL.items[i]=it;const liked=(S.clipLikes||{})[it.src||(it.p&&it.p.id)||(it.s&&it.s.id)||it.k+i];
+ const side=`<div class="clside">${it.k==='post'?`<button data-act="user" data-id="${it.p.u}" class="clav">${av(it.p.u,'s',{noframe:1})}</button>`:''}${it.k==='story'?`<button data-act="user" data-id="${it.s.u}" class="clav">${av(it.s.u,'s',{noframe:1})}</button>`:''}<button data-act="clipslike" data-i="${i}" class="${liked?'on':''}"><i>❤️</i><small>Me gusta</small></button>${it.link?`<button data-act="clipsshare" data-i="${i}"><i>↗️</i><small>Ver origen</small></button>`:''}${it.k==='post'?`<button data-act="clipspost" data-i="${i}"><i>💬</i><small>Abrir</small></button>`:''}</div>`;
  const h=clipBody(it,i);
  d.innerHTML=h+side+(it.k==='nasa'||it.k==='pix'?'<div class="clprog"><b></b></div>':'');CL.el.appendChild(d);const v=d.querySelector('video');if(v){v.addEventListener('error',()=>{if(it.k==='nasa'&&!v.dataset.alt&&/~mobile\.mp4$/.test(v.src)){v.dataset.alt=1;v.src=v.src.replace('~mobile.mp4','~orig.mp4');if(d.classList.contains('act'))v.play().catch(()=>{});return}d.classList.add('clerr')});const pb=d.querySelector('.clprog b');v.addEventListener('timeupdate',()=>{if(v.duration)pb.style.width=(v.currentTime/v.duration*100)+'%'})}}
 function clipBody(it,i){let h='';
- if(it.k==='post'){const p=it.p;h=`<div class="clmedia clpost">${media(p,'cl'+p.id+i)}</div><div class="clinfo"><b>${esc(info(p.u).name)}</b><p>${esc(p.cap||'').slice(0,180)}</p><small>🫧 Publicado en Burbu-JA · ${ago(p.t)}</small></div>`}
+ if(it.k==='post'){const p=it.p;h=`<div class="clmedia clpost">${media(p,'cl'+p.id+i)}</div><div class="clinfo"><b>${esc(info(p.u).name)}</b><p>${esc(p.cap||'').slice(0,180)}</p><small>🫧 Publicado en Burbu-JA · ${ago(p.t)}</small></div>`;if(it.memo)h=h.replace('<div class="clinfo">',`<div class="clinfo"><span class="clmemo">📅 Recuerdo · ${ago(p.t)}</span>`)}
+ else if(it.k==='story'){const st=it.s;h=`<div class="clmedia clpost clstory">${media(st,'cls'+st.id+i)}</div><div class="clinfo"><span class="clmemo">⏳ Historia que ya se fue</span><b>${esc(info(st.u).name)}</b>${st.x?`<p>${esc(st.x).slice(0,180)}</p>`:''}<small>📸 Historia de ${ago(st.t)}</small></div>`}
  else if(it.k==='nasa'||it.k==='pix')h=`<video class="clvid" src="${esc(it.src)}" ${it.poster?`poster="${esc(it.poster)}"`:''} loop playsinline muted preload="metadata"></video><div class="clinfo"><b>${esc(it.title)}</b>${it.desc?`<p>${esc(it.desc)}</p>`:''}<small>${it.k==='nasa'?'🚀':'🎞️'} ${esc(it.credit)}</small></div>`;
  else if(it.k==='isla')h=`<div class="clgen clisla"><span class="cllive">● EN DIRECTO DESDE LA ISLA</span><div class="clfaces">${it.ks.slice(0,3).map((k,j)=>`<span style="animation-delay:${j*.25}s">${CT[k]||k==='yo'?av(k,'xl',{noframe:1}):'🫧'}</span>`).join('')}</div><i class="clic">${it.ic||'📡'}</i><p>${esc(it.x)}</p><button class="btn g" data-act="clipsisla">🏝️ Ir a la isla</button></div>`;
  else if(it.k==='dato'){const T=ITEMAS[it.t];h=`<div class="clgen cldato"><span class="cltag">${T.e} ${esc(T.n)} · ¿Sabías que…?</span><i class="clic big">${T.e}</i><p>¿Sabías que ${esc(it.f)}?</p><small>🧠 Los vecinos de la isla también aprenden cosas como esta</small></div>`}
@@ -6252,7 +6266,7 @@ function clipsAct(a,b){
  if(a==='clipsx'){clipsClose();return true}
  if(a==='clipsfeed'){clipsClose();S.feed=b.dataset.v;render();return true}
  if(a==='clipsmute'){CL.muted=!CL.muted;b.textContent=CL.muted?'🔇':'🔊';document.querySelectorAll('#clipsv .clip.act video').forEach(v=>v.muted=CL.muted);return true}
- if(a==='clipslike'){const it=CL.items[b.dataset.i];if(!it)return true;const k=it.src||(it.p&&it.p.id)||it.k+b.dataset.i;S.clipLikes=S.clipLikes||{};if(S.clipLikes[k])delete S.clipLikes[k];else{S.clipLikes[k]=1;snd('pop')}b.classList.toggle('on');if(it.k==='post'&&!it.p.liked)like(it.p.id);save();return true}
+ if(a==='clipslike'){const it=CL.items[b.dataset.i];if(!it)return true;const k=it.src||(it.p&&it.p.id)||(it.s&&it.s.id)||it.k+b.dataset.i;S.clipLikes=S.clipLikes||{};if(S.clipLikes[k])delete S.clipLikes[k];else{S.clipLikes[k]=1;snd('pop')}b.classList.toggle('on');if(it.k==='post'&&!it.p.liked)like(it.p.id);save();return true}
  if(a==='clipsshare'){const it=CL.items[b.dataset.i];if(it&&it.link)window.open(it.link,'_blank','noopener');return true}
  if(a==='clipspost'){const it=CL.items[b.dataset.i];if(it){clipsClose();go('post',it.p.id)}return true}
  if(a==='clipsisla'){clipsToIsla(b);return true}
@@ -6950,7 +6964,7 @@ document.addEventListener('click',e=>{
  else if(a==='snext'){if(Date.now()-downAt<350)showStory(si+1)}
  else if(a==='sprev'){if(Date.now()-downAt<350)showStory(si-1)}
  else if(a==='closestory')closeStory();
- else if(a==='delstory'){if(sMode==='hl'){S.hl=S.hl.filter(x=>x.id!==hlId);closeStory();toast('Destacada borrada');render(true);return}const ds=S.stories.find(s=>s.id===id);if(NET.on&&ds&&ds.remote)NET.delStory(id);S.stories=S.stories.filter(s=>s.id!==id);closeStory();toast('Historia borrada')}
+ else if(a==='delstory'){if(sMode==='hl'){S.hl=S.hl.filter(x=>x.id!==hlId);closeStory();toast('Destacada borrada');render(true);return}const ds=S.stories.find(s=>s.id===id);if(NET.on&&ds&&ds.remote)NET.delStory(id);S.stories=S.stories.filter(s=>s.id!==id);if(S.storyArch)S.storyArch=S.storyArch.filter(s=>s.id!==id);closeStory();toast('Historia borrada')}
  else if(a==='slike'){storyLike()}
  else if(a==='sreact'){const s=sList[si];pushMsg(s.u,{f:'yo',x:`Reaccionó a tu historia: :${v}:`});stat('msgs');snd('like');const f=document.createElement('span');f.className='flyE';f.innerHTML=aeHTML(v);f.style.left=(20+Math.random()*60)+'%';$('#story').appendChild(f);setTimeout(()=>f.remove(),1400);autoReply(s.u,null)}
  /* chats */
