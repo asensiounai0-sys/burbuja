@@ -189,7 +189,8 @@ create policy "ver votos"          on public.poll_votes for select to authentica
 create policy "votar"              on public.poll_votes for insert to authenticated with check (user_id = auth.uid());
 create policy "cambiar voto"       on public.poll_votes for update to authenticated using (user_id = auth.uid()) with check (user_id = auth.uid());
 -- historias (duran 24 horas)
-create policy "ver historias"      on public.stories for select to authenticated using (created_at > now() - interval '24 hours');
+-- Las historias se guardan para siempre en el perfil de cada uno (la app solo enseña arriba las de las últimas 24 h)
+create policy "ver historias"      on public.stories for select to authenticated using (true);
 create policy "subir historia"     on public.stories for insert to authenticated with check (user_id = auth.uid());
 create policy "borrar historia"    on public.stories for delete to authenticated using (user_id = auth.uid());
 -- notificaciones
