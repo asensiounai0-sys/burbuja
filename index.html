@@ -1578,6 +1578,29 @@ button.d3sb:active{transform:translateY(1px)}
 .d3orb span{display:grid;place-items:center;width:100%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#2a1a7a,#120540);color:#dcd2ff;font-size:clamp(12px,3.6vw,15px);font-weight:900;text-align:center;line-height:1.15;padding:8px;text-shadow:0 0 8px #8f6bff}
 .d3orb.shk{animation:d3shk .8s}@keyframes d3shk{20%{transform:translate(-8px,2px) rotate(-6deg)}40%{transform:translate(8px,-2px) rotate(6deg)}60%{transform:translate(-6px,1px) rotate(-4deg)}80%{transform:translate(5px,0) rotate(3deg)}}
 .d3bola small{font-size:12px;font-weight:800;color:#777}
+
+/* barra de los accesos rápidos */
+.qwrap{position:relative}
+.qwrap .qrow{padding-bottom:6px}
+.qbar{position:relative;height:9px;margin:0 22px 12px;border-radius:99px;background:light-dark(rgba(0,90,160,.13),rgba(255,255,255,.14));box-shadow:inset 0 1px 2px rgba(0,40,90,.15);cursor:pointer;touch-action:none}
+.qbar i{position:absolute;top:0;bottom:0;left:0;width:30%;border-radius:99px;background:linear-gradient(180deg,#fff 0%,var(--a3) 30%,var(--a1) 70%,var(--a2));border:1px solid rgba(255,255,255,.9);box-shadow:0 1px 4px rgba(0,60,120,.35);transition:height .15s,top .15s}
+.qbar::before{content:"";position:absolute;inset:-10px 0}
+.qbar.drag i,.qbar:hover i{top:-2px;bottom:-2px}
+.qbar.full{visibility:hidden;height:4px}
+body.ds3 .qbar{background:#dcdcdc;box-shadow:inset 0 1px 3px rgba(0,0,0,.2)}body.ds3 .qbar i{background:linear-gradient(180deg,#fff,#cfcfcf);border:1.5px solid #a9a9a9}
+
+/* 🆕 novedades */
+.nwhero{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,light-dark(#fffbe6,#3a3410),light-dark(#ffeaa8,#2a2408))}
+.nwbig{font-size:40px;line-height:1}
+.nwc{position:relative}
+.nwc.new{border-color:#ffc83d;box-shadow:0 0 0 2px rgba(255,200,61,.45),0 6px 20px rgba(0,70,130,.12)}
+.nwh{display:flex;align-items:center;gap:8px}
+.nwh b{font-size:16px;font-weight:900}
+.nwe{font-size:22px;line-height:1}
+.nwv{font-size:11.5px;font-weight:900;color:var(--soft);background:var(--glass);border:1.5px solid var(--line);padding:2px 8px;border-radius:99px}
+.nwnew{font-size:10.5px;font-weight:900;color:#fff;background:linear-gradient(180deg,#ff7a8a,#e8304a);padding:2px 8px;border-radius:99px;letter-spacing:.5px;animation:qdp 1.6s infinite}
+.nwc ul{margin:8px 0 0;padding:0 0 0 4px;list-style:none;display:flex;flex-direction:column;gap:5px}
+.nwc li{font-size:14px;font-weight:700;color:var(--ink);line-height:1.35}
 </style>
 </head>
 <body>
@@ -3803,7 +3826,7 @@ const unreadN=()=>Object.entries(S.unread).reduce((a,[k,v])=>a+(S.meta[k]?.mute|
 const notifN=()=>S.notifs.filter(n=>!n.read).length;
 function renderTop(){
  const V=S.view,n=unreadN(),nn=notifN(),pp=`<button class="ppill" data-act="go" data-v="shop" aria-label="Tienda: tienes ${S.pearls} perlas" title="Tienda de perlas"><span class="pearl"></span>${S.pearls}<span class="ppplus" aria-hidden="true">+</span></button>`;
- const T={feed:'Publicaciones',people:'Personas',folist:(()=>{const k=String(S.arg||'').split('|')[0];return k==='yo'?'Tus seguidores':k?info(k).name:''})(),studio:'Estudio de stickers',post:'Publicación',char:'Mi personaje',explore:'Explorar',create:'Crear',chats:'Chats',notifs:'Actividad',shop:'Tienda de perlas',settings:'Ajustes',tag:'#'+(S.arg||''),user:S.arg?info(S.arg).name:''};
+ const T={news:'Novedades',feed:'Publicaciones',people:'Personas',folist:(()=>{const k=String(S.arg||'').split('|')[0];return k==='yo'?'Tus seguidores':k?info(k).name:''})(),studio:'Estudio de stickers',post:'Publicación',char:'Mi personaje',explore:'Explorar',create:'Crear',chats:'Chats',notifs:'Actividad',shop:'Tienda de perlas',settings:'Ajustes',tag:'#'+(S.arg||''),user:S.arg?info(S.arg).name:''};
  let h;
  if(V==='home')h=`<div class="logo"><span class="orb"></span>${esc(S.set.appName||'Burbu-JA')}</div><span class="sp"></span>${pp}<button class="ib" data-act="go" data-v="notifs" aria-label="Actividad" title="Actividad">${ic('bell')}${nn?`<span class="badge">${nn>9?'9+':nn}</span>`:''}</button>`;
  else if(V==='profile')h=`<h2>@${esc(S.me.user)}</h2><span class="sp"></span>${pp}<button class="ib" data-act="go" data-v="settings" aria-label="Ajustes" title="Ajustes">${ic('gear')}</button>`;
@@ -3815,7 +3838,7 @@ function renderTop(){
 function renderTabs(){const n=unreadN(),T=[['home','home','Inicio'],['explore','explore','Explorar'],['create','plus','Crear'],['chats','chat','Chats'],['profile','user','Perfil']],cur=TABV[S.view]?S.view:S.tab;
  $('#tabs').innerHTML=T.map(([v,i,l])=>`<button class="tab ${cur===v?'on':''} ${v==='create'?'mid':''}" data-act="tab" data-v="${v}" aria-current="${cur===v}">${ic(i)}<span>${l}</span>${v==='chats'&&n?`<span class="badge">${n}</span>`:''}</button>`).join('')}
 function render(keep){const v=$('#view'),y=v.scrollTop;renderTop();renderTabs();
- const V=S.view;v.innerHTML=V==='home'?(S.set.ds3?vHome3():vHome()):V==='explore'?vExplore():V==='create'?vCreate():V==='chats'?vChats():V==='profile'?vProfile('yo'):V==='user'?vProfile(S.arg):V==='notifs'?vNotifs():V==='shop'?vShop():V==='settings'?vSettings():V==='tag'?vTag(S.arg):V==='char'?vChar():V==='people'?vPeople():V==='folist'?vFolist(S.arg):V==='studio'?vStudio():V==='post'?vPost(S.arg):vHome();
+ const V=S.view;v.innerHTML=V==='home'?(S.set.ds3?vHome3():vHome()):V==='explore'?vExplore():V==='create'?vCreate():V==='chats'?vChats():V==='profile'?vProfile('yo'):V==='user'?vProfile(S.arg):V==='notifs'?vNotifs():V==='shop'?vShop():V==='settings'?vSettings():V==='tag'?vTag(S.arg):V==='char'?vChar():V==='people'?vPeople():V==='folist'?vFolist(S.arg):V==='studio'?vStudio():V==='post'?vPost(S.arg):V==='news'?vNews():vHome();
  visitCheck();v.scrollTop=keep?y:0;if(!keep){v.classList.remove('enter');void v.offsetWidth;v.classList.add('enter')}if(V==='char')requestAnimationFrame(drawThumbs);if(V==='studio')requestAnimationFrame(stRender);if(V==='settings')permRefresh();requestAnimationFrame(songWatch);requestAnimationFrame(rwWatch);if(PSONG.key&&PSONG.key.startsWith('p:')&&!document.querySelector(`.post[data-pid="${PSONG.key.slice(2)}"]`))songStop();save()}
 
 /* ---------- inicio ---------- */
@@ -3838,12 +3861,12 @@ setInterval(()=>{let re=false;document.querySelectorAll('[data-cd]').forEach(el=
 function suggHTML(){const L=Object.keys(CT).filter(k=>!isBot(k)&&!S.follow[k]&&k!==(NET.uid||''));if(!L.length)return '';
  return `<div class="card"><h3>Sugerencias para ti</h3><div class="sugg">${L.map(k=>`<div class="su"><button data-act="user" data-id="${k}">${av(k,'l')}</button><b>${esc(CT[k].name)}</b><small>${CT[k].fol.toLocaleString('es-ES')} seguidores</small><button class="btn s" data-act="follow" data-id="${k}">Seguir</button></div>`).join('')}</div></div>`}
 /* ---------- interfaz: accesos rápidos, guía y mosaicos ---------- */
-const TSUB={feed:'Lo que publica la gente',explore:'Gente, juegos y la isla',create:'Foto, vídeo, texto o historia',chats:'Tus conversaciones',shop:'Gasta tus perlas en cosas chulas',settings:'Cuenta, aspecto, avisos y más',notifs:'Lo que ha pasado últimamente',people:'Busca y sigue a gente',studio:'Crea tus stickers y emojis',char:'Cámbiale el look a tu burbuja'};
+const TSUB={news:'Lo nuevo de cada actualización',feed:'Lo que publica la gente',explore:'Gente, juegos y la isla',create:'Foto, vídeo, texto o historia',chats:'Tus conversaciones',shop:'Gasta tus perlas en cosas chulas',settings:'Cuenta, aspecto, avisos y más',notifs:'Lo que ha pasado últimamente',people:'Busca y sigue a gente',studio:'Crea tus stickers y emojis',char:'Cámbiale el look a tu burbuja'};
 const sectH=(e,t,sub)=>`<div class="secth"><span class="sece">${e}</span><b>${t}</b>${sub?`<small>${sub}</small>`:''}</div>`;
 function islaN(){return (ISL.R&&ISL.R.length)||new Set(S.posts.map(p=>p.u)).size}
 function quickRow(){const wr=typeof wheelReady==='function'&&wheelReady(),dr=typeof canDaily==='function'&&canDaily();
- const T=[...(S.set.d3found||S.set.d3used?[['d3on','','🎮','Consola','#d6f3ff','#2a8fc4']]:[]),['isla','','🏝️','Isla','#9af0c0','#1fae6e'],['clipsopen','','🎬','Clips','#ffc2ec','#c04fd6'],['wheel','','🎡','Ruleta','#ffe39a','#f08a1c',wr],['game','','🎈','Pop','#b8ecff','#1e8fd6'],['go','char','🧸','Personaje','#ffd6c2','#e86a4a'],['go','studio','✨','Stickers','#e3d2ff','#7b55e0'],['go','shop','🛍️','Tienda','#ffd0e0','#e0407a',dr]];
- return `<div class="qrow" role="list" aria-label="Accesos rápidos">${T.map(([a,v,e,l,c1,c2,dot])=>`<button class="qt" role="listitem" data-act="${a}"${v?` data-v="${v}"`:''} style="--q1:${c1};--q2:${c2}" aria-label="${l}"><i>${e}</i><b>${l}</b>${dot?'<span class="qdot"></span>':''}</button>`).join('')}<a class="qt" role="listitem" href="${CA_URL}" target="_blank" rel="noopener" style="--q1:#bfe6ff;--q2:#2a7fd0" aria-label="Ciudad Aero"><i>🏙️</i><b>Ciudad Aero</b></a></div>`}
+ const T=[['go','news','🆕','Novedades','#fff1b0','#ef9a12',typeof newsUnseen==='function'&&newsUnseen()>0],...(S.set.d3found||S.set.d3used?[['d3on','','🎮','Consola','#d6f3ff','#2a8fc4']]:[]),['isla','','🏝️','Isla','#9af0c0','#1fae6e'],['clipsopen','','🎬','Clips','#ffc2ec','#c04fd6'],['wheel','','🎡','Ruleta','#ffe39a','#f08a1c',wr],['game','','🎈','Pop','#b8ecff','#1e8fd6'],['go','char','🧸','Personaje','#ffd6c2','#e86a4a'],['go','studio','✨','Stickers','#e3d2ff','#7b55e0'],['go','shop','🛍️','Tienda','#ffd0e0','#e0407a',dr]];
+ return `<div class="qwrap"><div class="qrow" role="list" aria-label="Accesos rápidos">${T.map(([a,v,e,l,c1,c2,dot])=>`<button class="qt" role="listitem" data-act="${a}"${v?` data-v="${v}"`:''} style="--q1:${c1};--q2:${c2}" aria-label="${l}"><i>${e}</i><b>${l}</b>${dot?'<span class="qdot"></span>':''}</button>`).join('')}<a class="qt" role="listitem" href="${CA_URL}" target="_blank" rel="noopener" style="--q1:#bfe6ff;--q2:#2a7fd0" aria-label="Ciudad Aero"><i>🏙️</i><b>Ciudad Aero</b></a></div><div class="qbar" role="scrollbar" aria-label="Desplazar los accesos rápidos" aria-orientation="horizontal"><i></i></div></div>`}
 function gdSet(k){S.set.gd=S.set.gd||{};if(!S.set.gd[k]){S.set.gd[k]=1;try{save()}catch(e){}}}
 function guideCard(){if(S.set.guideHide)return '';const g=S.set.gd||{};
  const st=[['char','🧸','Crea tu personaje','go','char',!!g.char],['post','📸','Publica algo','tab','create',S.posts.some(p=>p.u==='yo')],['chat','💬','Habla con alguien','tab','chats',!!g.chat],['isla','🏝️','Visita la isla','isla','',!!g.isla]];
@@ -4113,7 +4136,7 @@ function vSettings(){const s=S.set,cOwn=owns('theme','custom'),bOwn=owns('bub','
  <span class="lb">Columnas de la cuadrícula</span>${segw('me.cols',[['2','2'],['3','3'],['4','4']])}
  <span class="lb">Forma de las miniaturas</span>${segw('me.gshape',[['cuadrado','Cuadradas'],['redondo','Redondeadas'],['circulo','Círculos']])}</div>
  <div class="setsec" id="s-son"><h3>${ic('volume')}Sonido y actividad</h3>${tgl('sound','Sonidos','Burbujeos al enviar, dar me gusta y ganar perlas')}${tgl('haptics','Vibración','Una vibración suave al tocar cosas (en móviles compatibles)')}${tgl('life','Actividad de amigos','Tus amigos escriben, reaccionan y te siguen de vez en cuando')}${tgl('online','Mostrar que estoy en línea')}</div>
- ${d3Sec()}<div class="setsec"><h3>${ic('sparkle')}Acerca de Burbu-JA</h3><div class="about2"><span class="orb" style="width:54px;height:54px"></span><div><b>${esc(S.set.appName||'Burbu-JA')} 4.0</b><p class="muted">Red social de prueba con estética Frutiger Aero. Emojis, stickers, personajes y Pop de burbujas de Ciudad Aero.</p><p class="muted">${S.posts.filter(x=>x.u==='yo').length} publicaciones · ${Object.values(S.chats).reduce((a,c)=>a+c.filter(m=>m.f==='yo').length,0)} mensajes enviados · ${(S.outfits||[]).length} conjuntos</p></div></div></div>
+ ${d3Sec()}<div class="setsec"><h3>${ic('sparkle')}Acerca de Burbu-JA</h3><div class="about2"><span class="orb" style="width:54px;height:54px"></span><div><b>${esc(S.set.appName||'Burbu-JA')} ${typeof APPV!=='undefined'?APPV:''}</b><p class="muted">Red social de prueba con estética Frutiger Aero. Emojis, stickers, personajes y Pop de burbujas de Ciudad Aero.</p><p class="muted">${S.posts.filter(x=>x.u==='yo').length} publicaciones · ${Object.values(S.chats).reduce((a,c)=>a+c.filter(m=>m.f==='yo').length,0)} mensajes enviados · ${(S.outfits||[]).length} conjuntos</p><button class="btn gh s" data-act="go" data-v="news" style="margin-top:6px">🆕 Ver novedades</button></div></div></div>
  <div class="setsec"><h3>${ic('trash')}Datos</h3><p class="muted" style="margin:10px 0">Todo, también tus imágenes, se guarda solo en este navegador.</p><button class="btn r w" data-act="reset">Restablecer Burbu-JA</button></div><div style="height:12px"></div>`}
 function setVal(k,v){if(k.startsWith('me.'))S.me[k.slice(3)]=v;else S.set[k]=v}
 
@@ -9027,13 +9050,14 @@ function d3Apps(){const n=unreadN(),nn=notifN(),wr=wheelReady(),ni=islaN(),B=S.s
  {k:'profile',e:'🙂',n:'Mi perfil',d:'@'+(S.me.user||'tu_usuario'),a:'tab',v:'profile',c:['#e3f0ff','#3b74d4']},
  {k:'notifs',e:'🔔',n:'Actividad',d:nn?`${nn} aviso${nn>1?'s':''} nuevo${nn>1?'s':''}`:'Lo que ha pasado últimamente',a:'go',v:'notifs',c:['#fff8c8','#e2b400'],b:nn},
  {k:'ca',e:'🏙️',n:'Ciudad Aero',d:'Pasea y juega con tu personaje',href:CA_URL,c:['#dcefff','#2a6fc6']},
+ {k:'news',e:'🆕',n:'Novedades',d:typeof newsUnseen==='function'&&newsUnseen()>0?'¡Hay cambios nuevos que aún no has visto!':'Lo nuevo de cada actualización',a:'go',v:'news',c:['#fff1b0','#ef9a12'],b:typeof newsUnseen==='function'&&newsUnseen()>0?'!':0},
  {k:'settings',e:'⚙️',n:'Ajustes',d:'Cuenta, aspecto, sonido… y este modo',a:'go',v:'settings',c:['#f0f0f0','#7d7d7d']},
  {k:'normal',e:'↩️',n:'Volver al modo normal',d:'Sal del modo consola y vuelve a Burbu-JA de siempre',a:'d3normal',c:['#ffffff','#9aa4ae']}]}
 const d3Ico=o=>`<span class="d3ic" style="--c1:${o.c[0]};--c2:${o.c[1]}">${o.img?`<img src="${o.img}" alt="">`:`<i>${o.e}</i>`}</span>`;
 function d3Time(){const d=new Date();return {t:d.toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'}),d:d.toLocaleDateString('es-ES',{weekday:'short'}).replace('.','')+' '+String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')}}
 function d3Open(o){if(!o)return '';const at=o.href?`href="${o.href}" target="_blank" rel="noopener"`:`data-act="${o.a}"${o.v?` data-v="${o.v}"`:''}`,tg=o.href?'a':'button';return `<${tg} class="d3open" id="d3open" ${at}><span class="d3abtn">A</span>Abrir <b>${esc(o.n)}</b></${tg}>`}
 function d3Banner(o){return `<div class="d3lay d3l0"><span></span><span></span><span></span><span></span><span></span></div><div class="d3lay d3l1">${d3Ico(o)}</div><div class="d3lay d3l2"><b>${esc(o.n)}</b><small>${o.d}</small></div>`}
-const D3SH={feed:'Publicaciones',chats:'Chats',create:'Cámara',isla:'Isla',clips:'Clips',explore:'Explorar',wheel:'Ruleta',game:'Pop',char:'Personaje',studio:'Stickers',shop:'Tienda',profile:'Mi perfil',notifs:'Actividad',ca:'Ciudad Aero',settings:'Ajustes',mem:'Memoria',topo:'Topo',simon:'Simón',esq:'Esquiva',draw:'Dibujo',log:'Registro',normal:'Modo normal',mini:'Mini isla',snake:'Serpiente',refl:'Reflejos',puz:'Puzle',piano:'Piano',bola:'Bola mágica',fish:'Pecera'};
+const D3SH={feed:'Publicaciones',chats:'Chats',create:'Cámara',isla:'Isla',clips:'Clips',explore:'Explorar',wheel:'Ruleta',game:'Pop',char:'Personaje',studio:'Stickers',shop:'Tienda',profile:'Mi perfil',notifs:'Actividad',ca:'Ciudad Aero',settings:'Ajustes',mem:'Memoria',topo:'Topo',simon:'Simón',esq:'Esquiva',draw:'Dibujo',log:'Registro',normal:'Modo normal',mini:'Mini isla',news:'Novedades',snake:'Serpiente',refl:'Reflejos',puz:'Puzle',piano:'Piano',bola:'Bola mágica',fish:'Pecera'};
 /* cuadrícula horizontal: el tamaño de los iconos se ajusta al alto disponible */
 function d3Fit(){const g=document.querySelector('.d3grid');if(!g)return;const h=g.clientHeight;if(!h)return;const pref=S.set.d3size||'m',L=18,G=8,P=20;let R=pref==='l'?3:pref==='s'?5:4,ts=0;
  for(;R>=1;R--){ts=Math.floor((h-P-(R-1)*G)/R-L);if(ts>=46||R===1)break}
@@ -9429,6 +9453,42 @@ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest
 
 /* acceso rápido para volver al modo consola desde el modo normal */
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-act="d3on"]');if(!b)return;e.stopPropagation();e.preventDefault();S.set.ds3=1;S.set.d3found=1;try{save()}catch(x){}applyS();go('home');setTimeout(d3Boot,30)},true);
+
+/* barra para desplazar los accesos rápidos (se ve también en el móvil) */
+function qbarSync(r){const w=r.closest('.qwrap'),b=w&&w.querySelector('.qbar'),t=b&&b.firstElementChild;if(!t)return;const sw=r.scrollWidth,cw=r.clientWidth,max=sw-cw;b.classList.toggle('full',max<=2);const fw=Math.max(14,cw/sw*100);t.style.width=fw+'%';t.style.left=(max>0?r.scrollLeft/max*(100-fw):0)+'%'}
+function qbarAll(){document.querySelectorAll('.qrow').forEach(qbarSync)}
+document.addEventListener('scroll',e=>{const r=e.target;if(r&&r.classList&&r.classList.contains('qrow'))qbarSync(r)},true);
+addEventListener('resize',qbarAll);
+{const _r=render;render=function(){const x=_r.apply(this,arguments);requestAnimationFrame(qbarAll);return x}}
+{let D=null;const go=(e,b)=>{const r=b.closest('.qwrap').querySelector('.qrow'),R=b.getBoundingClientRect(),t=b.firstElementChild,fw=t.offsetWidth/R.width;let f=((e.clientX-R.left)/R.width-(D&&D.off!=null?D.off:fw/2))/(1-fw);f=Math.max(0,Math.min(1,f));r.scrollLeft=f*(r.scrollWidth-r.clientWidth)};
+ document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('.qbar');if(!b)return;e.preventDefault();const t=b.firstElementChild,R=b.getBoundingClientRect(),tr=t.getBoundingClientRect();D={b,off:e.target===t?(e.clientX-tr.left)/R.width:null};try{b.setPointerCapture(e.pointerId)}catch(x){}const r=b.closest('.qwrap').querySelector('.qrow');r.style.scrollBehavior='auto';go(e,b);b.classList.add('drag')});
+ document.addEventListener('pointermove',e=>{if(D)go(e,D.b)});
+ document.addEventListener('pointerup',()=>{if(D){D.b.classList.remove('drag');D=null}});}
+document.addEventListener('wheel',e=>{const r=e.target.closest&&e.target.closest('.qrow');if(!r||Math.abs(e.deltaY)<=Math.abs(e.deltaX))return;const max=r.scrollWidth-r.clientWidth;if(max<=0)return;r.scrollLeft+=e.deltaY;e.preventDefault()},{passive:false});
+/* ---------- 🆕 novedades: lo nuevo de cada actualización ---------- */
+/* añade una entrada nueva ARRIBA en cada versión; [texto, 1] = cambio secreto del modo consola */
+const NEWS=[
+ {v:'v102',e:'🆕',t:'Sección de novedades',L:[['🆕 Nueva burbuja «Novedades» en Inicio: aquí verás lo nuevo de cada actualización'],['🔴 Un punto rojo te avisa cuando hay cambios que aún no has visto']]},
+ {v:'v101',e:'↔️',t:'Barra en los accesos rápidos',L:[['↔️ Barra para desplazar los accesos rápidos de Inicio (se puede arrastrar o tocar)'],['🖱️ En ordenador también se mueven con la rueda del ratón']]},
+ {v:'v100',e:'🎮',t:'Acceso directo secreto',L:[['🎮 Burbuja «Consola» en los accesos rápidos para entrar de un toque',1]]},
+ {v:'v99',e:'🏝️',t:'Mini isla y más apps',L:[['🏝️ Mini isla propia sin límite de decoración ni de personajes',1],['🐍 Serpiente, ⚡ Reflejos y 🧩 Puzle deslizante',1],['🎹 Piano, 🔮 Bola mágica y 🐠 Pecera',1]]},
+ {v:'v98',e:'🎤',t:'Voces para los vídeos',L:[['🎤 Nueva pestaña «Voz» al editar un vídeo: 22 voces'],['😂 Voces graciosas: ardilla, helio, pato, robot, mareado, clones…'],['🎭 Personajes y ambientes: monstruo, fantasma, eco, catedral, radio, bajo el agua…'],['🃏 Minijuegos exclusivos, ✏️ bloc de dibujo y 📊 registro de actividad',1],['↩️ Botón para volver al modo normal',1]]},
+ {v:'v97',e:'↔️',t:'Menú más cómodo',L:[['↔️ Menú de iconos horizontal que cabe en la pantalla',1],['🔍 Tamaño de los iconos ajustable',1]]},
+ {v:'v96',e:'🤫',t:'Un secreto',L:[['🤫 Hay un ajuste escondido en Ajustes… ¿lo encontrarás?'],['🎮 Modo consola portátil con dos pantallas, efecto 3D y sonidos',1]]},
+ {v:'v95',e:'✨',t:'Interfaz más clara',L:[['🧭 Barra de abajo con 5 pestañas más grandes'],['🫧 Accesos rápidos en Inicio y guía de primeros pasos'],['🎮 Explorar en mosaicos de colores con títulos por secciones'],['🌙 Arreglos en el modo oscuro y en la cabecera de los chats']]},
+ {v:'v94',e:'👥',t:'Eventos sin aglomeraciones',L:[['👥 Máximo 10 personas por evento en la isla'],['🧺 Los demás se reparten en otro evento de la isla o siguen a lo suyo'],['🌪️ Los eventos generales (tornado, agujero negro…) siguen afectando a todos']]},
+ {v:'v93',e:'🌪️',t:'Isla más viva',L:[['🎨 Las 8 zonas de la isla decoradas'],['🌑 Sin sombras pixeladas de lejos'],['🌪️ Tornado y agujero negro más largos; el agujero persigue y crece'],['🎉 Varios eventos a la vez, mariposas, mascotas, barcos y pájaros']]},
+ {v:'v92',e:'🎪',t:'Eventos renovados',L:[['🎪 16 eventos mejorados y 8 eventos nuevos en la isla'],['✅ Ahora pasa de verdad lo que dicen los eventos']]},
+ {v:'v91',e:'🔥',t:'Percances',L:[['🔥 12 cosas nuevas que les pueden pasar a los personajes: quemarse, congelarse, empaparse…']]},
+ {v:'v90',e:'💬',t:'Interacciones nuevas',L:[['💬 Lo que dicen los personajes pasa de verdad (sentarse en un banco, jugar…)'],['😂 Interacciones nuevas y graciosas con muchos más diálogos']]}
+];
+const APPV=NEWS[0].v;
+function newsUnseen(){const i=NEWS.findIndex(n=>n.v===S.set.newsSeen);return i<0?1:i}
+function vNews(){const u=newsUnseen(),sec=!!S.set.d3found;
+ const html=`<div class="card nwhero"><span class="nwbig">🆕</span><div style="flex:1;min-width:0"><h3>Novedades de ${esc(S.set.appName||'Burbu-JA')}</h3><p>Versión actual: <b>${APPV}</b>. Cada vez que se actualice la app, los cambios aparecerán aquí.</p></div></div>
+ ${NEWS.map((n,i)=>{const L=n.L.filter(([t,s])=>!s||sec),hid=!L.length;if(hid)L.push(['🤫 Mejoras secretas… quizá encuentres algo escondido en Ajustes']);return `<div class="card nwc ${i<u?'new':''}"><div class="nwh"><span class="nwe">${hid?'🤫':n.e}</span><b>${esc(hid?'Algo secreto…':n.t)}</b><span class="sp"></span>${i<u?'<span class="nwnew">NUEVO</span>':''}<span class="nwv">${n.v}</span></div><ul>${L.map(([t])=>`<li>${esc(t)}</li>`).join('')}</ul></div>`}).join('')}<div style="height:10px"></div>`;
+ if(S.set.newsSeen!==APPV){S.set.newsSeen=APPV;try{save()}catch(e){}}return html}
+{let chk=false;const _r=render;render=function(){const x=_r.apply(this,arguments);if(!chk){chk=true;if(S.set.newsSeen!==APPV&&S.view!=='news')setTimeout(()=>{if(S.set.newsSeen!==APPV)toast(`✨ ¡${S.set.appName||'Burbu-JA'} se ha actualizado! Mira las Novedades 🆕`)},2800)}return x}}
 /* ---------- ruleta de la suerte ---------- */
 const WHEEL=[[5,'#5ec8f5'],[10,'#ffd23f'],[1,'#c8d0dc'],[3,'#a8f05a'],[25,'#ff6fa8'],[100,'#ff3a5a'],[8,'#9b74ee'],[2,'#7fd6ff'],[50,'#ff8a3d'],[15,'#3fe0d0'],[67,'#ffe14d']];
 const wheelLeft=()=>Math.max(0,3600000-(Date.now()-(S.wheelT||0)));const wheelReady=()=>wheelLeft()<=0;
