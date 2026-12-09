@@ -1,5 +1,5 @@
 /* Burbu-JA · service worker: funciona sin conexión y gestiona las notificaciones */
-const CACHE='burbuja-v81';
+const CACHE='burbuja-v91';
 const FILES=['./','./index.html','./config.js','./ca_char.js','./ca_world.js','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).catch(()=>{}));self.skipWaiting()});
 const MC='burbuja-media';
