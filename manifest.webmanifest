@@ -1,12 +1,12 @@
 {
-  "name": "Burbu-JA",
-  "short_name": "Burbu-JA",
+  "name": "Burbuja",
+  "short_name": "Burbuja",
   "description": "Red social con fotos, historias y chats al estilo Frutiger Aero.",
   "lang": "es",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "orientation": "any",
+  "orientation": "portrait",
   "background_color": "#58c8f5",
   "theme_color": "#2aa8e8",
   "icons": [
@@ -27,35 +27,13 @@
       "purpose": "maskable"
     }
   ],
-  "id": "./",
-  "display_override": [
-    "window-controls-overlay",
-    "standalone"
-  ],
-  "categories": [
-    "social",
-    "entertainment"
-  ],
-  "shortcuts": [
-    {
-      "name": "Chats",
-      "url": "./#chats",
-      "icons": [
-        {
-          "src": "icon-192.png",
-          "sizes": "192x192"
-        }
-      ]
-    },
-    {
-      "name": "Tienda",
-      "url": "./#tienda",
-      "icons": [
-        {
-          "src": "icon-192.png",
-          "sizes": "192x192"
-        }
-      ]
+  "share_target": {
+    "action": "./",
+    "method": "GET",
+    "params": {
+      "title": "st",
+      "text": "sx",
+      "url": "su"
     }
-  ]
+  }
 }
