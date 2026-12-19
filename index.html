@@ -1980,7 +1980,7 @@ body.dark .bmlkst{background:rgba(255,255,255,.08)}
  <div class="petf" id="petf" role="button" aria-label="Tu mascota: tócala para que hable"><canvas id="petcv" width="150" height="130"></canvas><div class="petsay" id="petsay"></div></div>
  <section class="game" id="game" aria-label="Minijuego"></section>
 <section class="isla" id="isla" aria-label="Isla Burbu-JA"></section>
- <div id="splash"><span class="orb"></span><b id="splashn">burbuja</b></div>
+ <div id="splash"><span class="orb"></span><b id="splashn">Burbu-JA</b></div>
  <button class="notif glassy" id="notif"></button>
  <div class="toast glassy" id="toast" role="status"></div>
 </div>
@@ -4063,7 +4063,7 @@ async function camRecStart(){if(!CAM||CAM.rec||CAM.recStarting)return;if(!window
  const vs=rc.captureStream(30);let au=null;
  try{au=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}});au.getAudioTracks().forEach(t=>vs.addTrack(t))}catch(e){toast('Sin permiso de micrófono: se grabará sin sonido')}
  if(!CAM){au&&au.getTracks().forEach(t=>t.stop());return}
- const mime=camMime();let mr;try{mr=new MediaRecorder(vs,mime?{mimeType:mime,videoBitsPerSecond:2500000}:{})}catch(e){try{mr=new MediaRecorder(vs)}catch(er){CAM.recStarting=false;au&&au.getTracks().forEach(t=>t.stop());toast('No se ha podido empezar a grabar');return}}
+ const mime=camMime();let mr;try{mr=new MediaRecorder(vs,mime?{mimeType:mime,videoBitsPerSecond:1600000,audioBitsPerSecond:96000}:{})}catch(e){try{mr=new MediaRecorder(vs)}catch(er){CAM.recStarting=false;au&&au.getTracks().forEach(t=>t.stop());toast('No se ha podido empezar a grabar');return}}
  const ch=[];mr.ondataavailable=e=>{if(e.data&&e.data.size)ch.push(e.data)};
  mr.onstop=()=>{au&&au.getTracks().forEach(t=>t.stop());vs.getTracks().forEach(t=>t.stop());if(!CAM)return;const R=CAM.recDone;CAM.recDone=null;const type=(mr.mimeType||mime||'video/webm').split(';')[0];const blob=new Blob(ch,{type});
   if(!blob.size){toast('No se ha grabado nada');return}if(CAM.lastVid&&CAM.lastVid.url)URL.revokeObjectURL(CAM.lastVid.url);CAM.lastVid={blob,url:URL.createObjectURL(blob),dur:R.dur,poster:R.poster,ext:type.includes('mp4')?'mp4':'webm'};camReview(true)};
@@ -4340,8 +4340,12 @@ async function vidCompress(f,maxB){const url=URL.createObjectURL(f),v=document.c
  let raf=0;const draw=()=>{try{g.drawImage(v,0,0,W,H)}catch(e){}vidOverlay('Comprimiendo el vídeo… '+Math.round(v.currentTime/dur*100)+'%',v.currentTime/dur);if(VIDC.cancel){v.pause();try{rec.stop()}catch(e){}return}if(!v.ended)raf=requestAnimationFrame(draw)};draw();
  await new Promise(r=>{v.onended=r;const iv=setInterval(()=>{if(VIDC.cancel||v.ended){clearInterval(iv);r()}},300)});try{rec.state!=='inactive'&&rec.stop()}catch(e){}await stopped;cancelAnimationFrame(raf);try{ac&&ac.close()}catch(e){}URL.revokeObjectURL(url);
  if(VIDC.cancel)return null;const b=new Blob(chunks,{type:(rec.mimeType||mime||'video/webm').split(';')[0]});b.noAudio=!audio;return b}
-async function vidPrep(f){const maxB=VMAXB();if(f.size<=maxB)return f;if(f.size>800*1048576){toast('Ese vídeo es enorme (máximo 800 MB)');return null}
- if(!window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream){toast(`El vídeo pasa de ${Math.round(maxB/1048576)} MB y este navegador no puede comprimirlo`);return null}
+async function vidDur(f){return new Promise(r=>{try{const u=URL.createObjectURL(f),v=document.createElement('video');v.preload='metadata';v.muted=true;const end=d=>{URL.revokeObjectURL(u);r(d)};v.onloadedmetadata=()=>end(isFinite(v.duration)?v.duration:0);v.onerror=()=>end(0);setTimeout(()=>end(0),6000);v.src=u}catch(e){r(0)}})}
+async function vidPrep(f){let maxB=VMAXB();const canC=!!(window.MediaRecorder&&HTMLCanvasElement.prototype.captureStream);
+ /* online: los vídeos se dejan en ~1,7 Mbps (720p) para no gastar los datos del servidor */
+ if(ONLINE&&canC){const d=await vidDur(f);if(d>0){const tgt=Math.max(3*1048576,Math.round(d*1700000/8));if(f.size<=tgt*1.2)return f;maxB=Math.min(maxB,tgt)}}
+ if(f.size<=maxB)return f;if(f.size>800*1048576){toast('Ese vídeo es enorme (máximo 800 MB)');return null}
+ if(!canC){toast(`El vídeo pasa de ${Math.round(maxB/1048576)} MB y este navegador no puede comprimirlo`);return null}
  vidOverlay('Preparando la compresión…',0);try{const b=await vidCompress(f,maxB);vidOverlay(null);if(!b){toast('Compresión cancelada');return null}if(b.size>maxB){toast('No se ha podido dejar el vídeo lo bastante pequeño. Prueba con uno más corto');return null}toast(`¡Vídeo comprimido! ${Math.round(f.size/1048576)} MB → ${Math.round(b.size/1048576)} MB${b.noAudio?' (sin sonido)':''}`);return b}catch(e){vidOverlay(null);toast('No se pudo comprimir: '+(e.message||e));return null}}
 const onVidFiles=e=>{const fx=e.target.files[0];e.target.value='';if(!fx)return;vidPrep(fx).then(f=>{if(f)onVidFile1(f)})};
 const onVidFile1=f=>{if(!idb){toast('Este navegador no deja guardar vídeos');return}
@@ -4452,7 +4456,7 @@ function vSettings(){const s=S.set,cOwn=owns('theme','custom'),bOwn=owns('bub','
  <span class="lb">Interfaz</span><div class="uipick"><button class="uib ${!s.ui?'on':''}" data-act="uioff"><span class="uipv none">${ic('palette')}</span><small>Sin interfaz</small></button>${SCNV.map(([id,n])=>{const o=owns('ui',id);return `<button class="uib ${s.ui===id?'on':''}" data-act="${o?'equip':'go'}" data-c="ui" data-id="${id}" data-v="shop">${uiPrev(id)}${o?'':`<span class="lock">${ic('lock')}${ifxP(id)}</span>`}<small>${n}</small></button>`}).join('')}</div>
  
  <span class="lb">Modo</span>${segw('mode',[['auto','Automático'],['claro','Claro','sun'],['oscuro','Oscuro','moon']])}
- <label class="lb" for="appname">Nombre de la app</label><input class="field" id="appname" maxlength="14" value="${esc(s.appName)}" placeholder="burbuja">
+ <label class="lb" for="appname">Nombre de la app</label><input class="field" id="appname" maxlength="14" value="${esc(s.appName)}" placeholder="Burbu-JA">
  <span class="lb">Fuente</span><div class="segw fontw">${(fontAll(),FONTS).map(f=>opt('font',f,f).replace('<button','<button style="font-family:\''+f+'\'"')).join('')}</div>
  ${rngc('fs','Tamaño del texto',14,19)}
  <span class="lb">Estilo de las tarjetas</span>${segw('cs',[['cristal','Cristal'],['brillo','Brillo Aero'],['solido','Sólido']])}
@@ -7026,7 +7030,7 @@ const clipsH=()=>CL.feed&&CL.feed.clientHeight||innerHeight;
 function clipsSize(){if(CL.feed)CL.feed.style.setProperty('--clh',clipsH()+'px')}
 function clipsPos(dy,anim){if(!CL.el)return;CL.el.style.transition=anim?'transform .42s cubic-bezier(.17,.89,.26,1)':'none';CL.el.style.transform=`translate3d(0,${-CL.cur*clipsH()+dy}px,0)`}
 function clipsGo(n,anim){if(!CL.el)return;const k=CL.el.children;if(!k.length)return;n=Math.max(0,Math.min(k.length-1,n));if(n!==CL.cur&&anim!==false)try{navigator.vibrate&&navigator.vibrate(6)}catch(e){}CL.cur=n;clipsPos(0,anim!==false);clipsActive()}
-function clipsActive(){if(!CL.el)return;const k=CL.el.children,a=k[CL.cur];[...k].forEach((d,j)=>{const on=j===CL.cur&&!CL.away,v=d.querySelector('video');d.classList.toggle('act',on);if(v){if(Math.abs(j-CL.cur)<=1&&v.preload!=='auto')v.preload='auto';if(on){if(CL.actEl!==d){d.classList.remove('paused');v.muted=CL.muted;const p=v.play();if(p&&p.catch)p.catch(()=>{})}}else if(!v.paused)v.pause()}});CL.actEl=CL.away?null:a;
+function clipsActive(){if(!CL.el)return;const k=CL.el.children,a=k[CL.cur];[...k].forEach((d,j)=>{const on=j===CL.cur&&!CL.away,v=d.querySelector('video');d.classList.toggle('act',on);if(v){if((j===CL.cur||j===CL.cur+1)&&v.preload!=='auto')v.preload='auto';if(on){if(CL.actEl!==d){d.classList.remove('paused');v.muted=CL.muted;const p=v.play();if(p&&p.catch)p.catch(()=>{})}}else if(!v.paused)v.pause()}});CL.actEl=CL.away?null:a;
  if(a&&+a.dataset.i>=CL.nEl-4)clipsMore();clearTimeout(CL.trimT);CL.trimT=setTimeout(clipsTrim,600)}
 function clipsTrim(){if(!CL.el||CL.drag)return;const kids=CL.el.children;if(kids.length>36&&CL.cur>14){for(let i=0;i<10;i++){const k=kids[0];const v=k.querySelector('video');if(v){v.pause();v.removeAttribute('src')}k.remove()}CL.cur-=10;clipsPos(0,false)}}
 function clipsBind(){const f=CL.feed;let P=null;
@@ -9825,6 +9829,8 @@ document.addEventListener('wheel',e=>{const r=e.target.closest&&e.target.closest
 /* ---------- 🆕 novedades: lo nuevo de cada actualización ---------- */
 /* añade una entrada nueva ARRIBA en cada versión; [texto, 1] = cambio secreto del modo consola */
 const NEWS=[
+ {v:'v120',e:'🫧',t:'El logo pone Burbu-JA',L:[['🫧 Arriba en Inicio ya pone Burbu-JA (antes se quedaba «burbuja» si lo tenías guardado así)'],['📱 Si tienes la app instalada, también se llama Burbu-JA']]},
+ {v:'v119',e:'📶',t:'Burbu-JA gasta muchos menos datos',L:[['💾 Cada foto, vídeo y canción se descarga una sola vez y se queda guardada en tu móvil'],['🎞️ Los vídeos que subes se comprimen un poco más (se siguen viendo bien en el móvil) y pesan hasta 4 veces menos'],['🎥 La cámara y el editor graban vídeos más ligeros'],['🌐 Así el servidor no se queda sin datos y todo sigue funcionando']]},
  {v:'v118',e:'🔊',t:'La isla ahora suena',L:[['😱 Efectos de sonido en la isla: sustos, risas, besos, chapuzones, golpes, ¡tachán!, fotos…'],['🧊 Cada travesura suena a su manera: congelado, rayo, coco en la cabeza, chicle, picotazo de abeja, empapado, al barro…'],['🛸 Los eventos también: OVNI, meteorito, fantasma, fiesta, gatitos, ola gigante, cuentos de miedo…'],['🌿 Suenan de uno en uno y solo lo que ves. En 🔊 Sonido puedes ponerlos suaves o quitarlos (con el modo tranquilo se ponen suaves)']]},
  {v:'v117',e:'💥',t:'Más voces y efectos de sonido',L:[['🎤 13 voces nuevas: Demonio, Zombi, Dragón, Abuelito, Robot gigante, Astronauta, Hámster, Congelado, Coro de ángeles, Estrella del pop, Estadio, Dentro de una lata y Túnel del tiempo'],['💣 Nueva sección de Explosiones: megaexplosión, bomba con mecha, petardo, fuegos artificiales, misil y derrumbe (y la explosión de antes suena más fuerte)'],['⚔️ Más sonidos: espadazo, ninja, puñetazo, acelerón, portazo, chapuzón, pitido de censura, resbalón, eructo, sartenazo, ¡idea!, bum dramático, ¡susto!, hitmarker, teletransporte y magia'],['💥 Botón «Sonidos» en la barra del editor de vídeo para ponerlos sin buscar']]},
  {v:'v116',e:'🎥',t:'Grabar vídeos va mucho más fluido',L:[['🎥 La Cámara loca trabaja a 30 imágenes por segundo, como la cámara del móvil, en vez de gastar el doble o más'],['🙂 El detector de caras solo se enciende con los filtros que lo usan (máscaras, cara, interactivos)'],['📼 Los vídeos se graban en MP4 (H.264), que el móvil codifica con su chip y casi sin esfuerzo'],['💤 Mientras usas la cámara o el editor se para lo que hay detrás: la mini isla, el fondo y las animaciones']]},
@@ -10353,7 +10359,7 @@ function vpExport(){const P=vpPro(),mime=vpMime();P.sfx.forEach(x=>vsfxBuf(x.k))
   onEnd:()=>{setTimeout(()=>{try{mr&&mr.state!=='inactive'&&mr.stop()}catch(e){fail()}},120)}});
  const fail=m=>{try{R.stop()}catch(e){}ov.remove();P.X=null;if(!cancel)toast(m||'No se ha podido montar el vídeo 😕')};
  P.X={cancel:()=>{cancel=true;try{mr&&mr.stop()}catch(e){}fail()},stop:()=>{cancel=true;try{mr&&mr.stop()}catch(e){}try{R.stop()}catch(e){}}};
- R.start(E.ts).then(()=>{try{const st=new MediaStream([...R.cv.captureStream(30).getVideoTracks(),...R.out.stream.getAudioTracks()]);mr=new MediaRecorder(st,mime?{mimeType:mime,videoBitsPerSecond:3500000,audioBitsPerSecond:128000}:{});}catch(e){fail();return}
+ R.start(E.ts).then(()=>{try{const st=new MediaStream([...R.cv.captureStream(30).getVideoTracks(),...R.out.stream.getAudioTracks()]);mr=new MediaRecorder(st,mime?{mimeType:mime,videoBitsPerSecond:2000000,audioBitsPerSecond:96000}:{});}catch(e){fail();return}
   mr.ondataavailable=e=>{if(e.data&&e.data.size)ch.push(e.data)};
   mr.onstop=()=>{if(cancel)return;const dur=Math.max(.5,(performance.now()-t0)/1000),type=(mr.mimeType||mime||'video/webm').split(';')[0],blob=new Blob(ch,{type});R.kill();if(!blob.size){fail();return}
    const ext=/mp4/.test(type)?'mp4':'webm',ref=putBlob(new File([blob],'burbuja-pro.'+ext,{type}));if(!ref){fail('No se pudo guardar el vídeo');return}
@@ -12399,7 +12405,7 @@ setInterval(()=>{if(!S.set.life||!botsOn()||document.hidden||call)return;const r
   if(!S.meta[u]?.mute){snd('msg');sysMsg(u,u,info(u).name,m.x);notifPop(u,info(u).name,m.x,()=>openChat(u))}}
  refreshLists()},42000);
 const clk=()=>{$('#clock').textContent=new Date().toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'})};clk();setInterval(clk,15000);
-$('#splashn').textContent=S.set.appName||'Burbu-JA';
+if(/^\s*burbuja\s*$/i.test(S.set.appName||'')){S.set.appName='Burbu-JA';save()}$('#splashn').textContent=S.set.appName||'Burbu-JA';
 idbOpen().then(()=>{try{applyS()}catch(e){bootFail(e,1)}
  if(!TABV[S.view])S.view=S.tab||'home';
  S.tab=TABV[S.view]?S.view:'home';
